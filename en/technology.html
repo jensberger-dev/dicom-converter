@@ -95,9 +95,10 @@
   <p class="zurueck"><span class="sprache"><a href="../technik.html" hreflang="de" lang="de">DE</a> | <b>EN</b></span><a href="./">← back to the DICOM-Converter</a></p>
   <div class="label">For those interested · since DICOM-Converter 3.0.0.385</div>
   <h1>How the conversion became faster</h1>
-  <p class="lead">Five stages, measured with the ultrasound test set: 212 files, 15&nbsp;335 frames, Mac with an Apple chip and 10 cores.
-  After stages 1–4 all outputs are the same as before – movies in the video stream, everything else byte for byte. Stage&nbsp;5
-  encodes the movies with a faster setting: same size, image fidelity minimally lower.</p>
+  <p class="lead">Six stages. The first five are measured with the ultrasound test set: 212 files, 15&nbsp;335 frames, Mac with an Apple
+  chip and 10 cores. After stages 1–4 and 6 all outputs are the same as before – movies in the video stream, everything else byte for
+  byte. Stage&nbsp;5 encodes the movies with a faster setting: same size, image fidelity minimally lower. Stage&nbsp;6 (since
+  3.0.0.581) made above all CT, MRI, nuclear medicine and endoscopy about twice as fast.</p>
 
   <div class="zeiten" role="list" aria-label="Run time after each stage">
     <div class="zeile start" role="listitem"><span class="name">Starting point</span><span class="bahn"><span class="balken" style="width:72%"></span><span class="wert">6:04 min</span></span></div>
@@ -232,8 +233,9 @@
   <div class="legende"><span class="l-turn">Gate – strictly one after the other</span><span class="l-calc">Computing work – at the same time</span><span class="l-wait">waiting for the gate</span></div>
 
   <p>Ultrasound files leave the gate early: as soon as the output path is fixed (<code>claimAndRelease</code>), the next file may
-  enter while the first is still encoding. <b>CT, MRI and fluoroscopy</b> stay in the gate until the end of the file, because a series
-  is built from many files with shared state. That is why they hardly gain.</p>
+  enter while the first is still encoding. <b>CT, MRI and fluoroscopy</b> stayed in the gate until the end of the file up to 3.0.0.567,
+  because a series is built from many files with shared state; that is why they hardly gained. Since 3.0.0.581 only the series is
+  prepared there, the movie is made outside afterwards – see stage&nbsp;6.</p>
 
   <h3>Log and side effects in file order</h3>
   <p>Anything that only takes effect at the end of the run – PDF destinations, samples, folder date and Finder tags, glue candidates – is
@@ -280,10 +282,53 @@
     <tr><td class="z">2</td><td class="z">93 s</td><td class="z">432 s</td><td class="z">1.5 GB</td></tr>
     <tr><td class="z">3 (automatic up to 3.0.0.544)</td><td class="z">73 s</td><td class="z">439 s</td><td class="z">1.9–2.2 GB</td></tr>
     <tr><td class="z">4</td><td class="z">67 s</td><td class="z">453 s</td><td class="z">2.0–2.1 GB</td></tr>
-    <tr><td class="z">5 (now automatic from 10 cores)</td><td class="z">60 s</td><td class="z">470 s</td><td class="z">2.3 GB</td></tr>
+    <tr><td class="z">5 (automatic from 10 cores up to 3.0.0.567)</td><td class="z">60 s</td><td class="z">470 s</td><td class="z">2.3 GB</td></tr>
     <tr><td class="z">6</td><td class="z">58 s</td><td class="z">479 s</td><td class="z">2.5 GB</td></tr>
   </table></div>
-  <p>From five lanes on the gain becomes small, while the total computing work already rises by about 7&nbsp;%. CT, MRI and special cases: 3 → 5 lanes 120 → 113&nbsp;s and 55 → 38&nbsp;s, memory rose to at most 1.7&nbsp;GB. Outputs the same at every level. Since then the DICOM-Converter chooses 5 lanes from 10 cores, 4 from 8 cores, 2 from 6 cores.</p>
+  <p>From five lanes on the gain becomes small, while the total computing work already rises by about 7&nbsp;%. CT, MRI and special cases: 3 → 5 lanes 120 → 113&nbsp;s and 55 → 38&nbsp;s, memory rose to at most 1.7&nbsp;GB. Outputs the same at every level. Up to 3.0.0.567 the DICOM-Converter therefore chose 5 lanes from 10 cores, 4 from 8 cores, 2 from 6 cores.</p>
+
+  <h2><span class="nr">6</span>Relieving the gate <span class="label">since 3.0.0.581</span></h2>
+  <p>The closing block of the log (“cores on average”) showed it: with CT, MRI, nuclear medicine and endoscopy often only one or two of
+  ten cores were computing. Sampling during the conversion (<code>sample</code>) almost always found the lanes waiting in front of the
+  gate. Four causes:</p>
+  <ul>
+    <li><b>Series movies in the gate.</b> A CT or MRI movie was encoded inside the gate; while it was being made, all other lanes stood
+      still. Now <code>prepareSeries</code> only fixes order, name and output path in the gate; encoding happens outside afterwards
+      (<code>writeJob</code>) – several movies at the same time.</li>
+    <li><b>Nuclear medicine and endoscopy.</b> Text recognition, writing and checking of the screenshots also ran in the gate. Now the
+      file first claims its output name and leaves the gate (<code>claimAndRelease</code>); the expensive work follows outside.</li>
+    <li><b>Filter threads.</b> Every filter graph (libavfilter) started its own helper threads for all cores – at times 565 threads in
+      the process, and the lanes waited for them. With parallel conversion the filters now compute within the lane itself
+      (<code>setFilterThreads(1)</code>); the lanes are parallel anyway.</li>
+    <li><b>File headers one after another.</b> The preliminary pass read the DICOM headers file by file. Now it reads in up to eight
+      threads and then merges the results in file order.</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Test set (Mac, 10 cores)</th><th>before</th><th>after</th></tr>
+    <tr><td>CT, MRI, nuclear medicine, endoscopy (8679 files)</td><td class="z">113 s</td><td class="z">57–60 s</td></tr>
+    <tr><td>Ultrasound (218 files)</td><td class="z">64 s</td><td class="z">56–60 s</td></tr>
+    <tr><td>Dry run CT/MRI (reading and planning only)</td><td class="z">6.0 s</td><td class="z">3.9 s</td></tr>
+  </table></div>
+  <p>Memory use for the CT/MRI set rose from 2.0 to 2.8&nbsp;GB, because several series are in memory at the same time. Outputs and logs
+  stayed the same: video streams and images bit-identical, log line for line.</p>
+
+  <h3>More lanes since 3.0.0.581</h3>
+  <p>After relieving the gate, computers can take more lanes again. On the Mac with 10 cores:</p>
+  <div class="tab"><table>
+    <tr><th>Test set</th><th>5 lanes</th><th>7 lanes</th><th>Memory</th></tr>
+    <tr><td>Ultrasound</td><td class="z">57 s</td><td class="z">54 s</td><td class="z">2.5 → 2.9 GB</td></tr>
+    <tr><td>CT, MRI etc.</td><td class="z">55 s</td><td class="z">52 s</td><td class="z">2.8 → 3.0 GB</td></tr>
+  </table></div>
+  <p>In the Windows VM with 6 cores (x64 emulation – only the levels are comparable with each other, three rounds each):</p>
+  <div class="tab"><table>
+    <tr><th>Lanes</th><th>Ultrasound (34 files)</th><th>CT, MRI etc. (2392 files)</th></tr>
+    <tr><td class="z">2 (up to 3.0.0.567)</td><td class="z">52–55 s</td><td class="z">314–327 s</td></tr>
+    <tr><td class="z">3</td><td class="z">44–46 s</td><td class="z">269–290 s</td></tr>
+    <tr><td class="z">4</td><td class="z">42–56 s</td><td class="z">252–281 s</td></tr>
+  </table></div>
+  <p>Since 3.0.0.581 the DICOM-Converter therefore chooses <b>7 lanes from 10 cores, 4 with 8–9, 3 with 6–7 and 2 with 4–5 cores</b>;
+  below that it converts one file after another. The levels for 8–9 and 4–5 cores follow the same pattern and were not measured
+  separately. <code style="white-space:nowrap">--jobs</code> in the terminal sets the number.</p>
 
   <footer>Checked on the entire test collection (6.5&nbsp;GB, 758 outputs): old version = one after the other = at the same time, also
   with glue and the anonymization check, in the Windows VM and in the Intel part under Rosetta. All test data: 326&nbsp;s → 197&nbsp;s;

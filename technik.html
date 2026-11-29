@@ -95,9 +95,10 @@
   <p class="zurueck"><span class="sprache"><b>DE</b> | <a href="en/technology.html" hreflang="en" lang="en">EN</a></span><a href="./">← zurück zum DICOM-Converter</a></p>
   <div class="label">Für Interessierte · seit DICOM-Converter 3.0.0.385</div>
   <h1>Wie die Umwandlung schneller wurde</h1>
-  <p class="lead">Fünf Stufen, gemessen mit dem Ultraschall-Testsatz: 212 Dateien, 15&nbsp;335 Frames, Mac mit Apple-Chip und 10 Kernen.
-  Nach den Stufen 1–4 sind alle Ausgaben dieselben wie vorher – Filme im Videodatenstrom, alles andere Byte für Byte. Stufe&nbsp;5
-  kodiert die Filme mit einer schnelleren Einstellung: gleich groß, Bildtreue minimal geringer.</p>
+  <p class="lead">Sechs Stufen. Die ersten fünf sind gemessen mit dem Ultraschall-Testsatz: 212 Dateien, 15&nbsp;335 Frames, Mac mit
+  Apple-Chip und 10 Kernen. Nach den Stufen 1–4 und 6 sind alle Ausgaben dieselben wie vorher – Filme im Videodatenstrom, alles andere
+  Byte für Byte. Stufe&nbsp;5 kodiert die Filme mit einer schnelleren Einstellung: gleich groß, Bildtreue minimal geringer.
+  Stufe&nbsp;6 (seit 3.0.0.581) hat vor allem CT, MRT, Nuklearmedizin und Endoskopie etwa doppelt so schnell gemacht.</p>
 
   <div class="zeiten" role="list" aria-label="Laufzeit nach jeder Stufe">
     <div class="zeile start" role="listitem"><span class="name">Ausgangslage</span><span class="bahn"><span class="balken" style="width:72%"></span><span class="wert">6:04 min</span></span></div>
@@ -231,8 +232,9 @@
   <div class="legende"><span class="l-turn">Schleuse – streng nacheinander</span><span class="l-calc">Rechenarbeit – gleichzeitig</span><span class="l-wait">wartet auf die Schleuse</span></div>
 
   <p>Ultraschall-Dateien verlassen die Schleuse früh: Sobald der Ausgabepfad feststeht (<code>claimAndRelease</code>), darf die nächste
-  Datei hinein, während die erste noch kodiert. <b>CT, MRT und Durchleuchtung</b> bleiben bis zum Ende der Datei in der Schleuse, weil eine
-  Serie aus vielen Dateien mit gemeinsamem Zustand entsteht. Deshalb gewinnen sie kaum.</p>
+  Datei hinein, während die erste noch kodiert. <b>CT, MRT und Durchleuchtung</b> blieben bis 3.0.0.567 bis zum Ende der Datei in der
+  Schleuse, weil eine Serie aus vielen Dateien mit gemeinsamem Zustand entsteht; sie gewannen deshalb kaum. Seit 3.0.0.581 wird dort nur
+  noch die Serie vorbereitet, der Film entsteht danach außerhalb – siehe Stufe&nbsp;6.</p>
 
   <h3>Protokoll und Nebeneffekte in Dateireihenfolge</h3>
   <p>Was erst am Ende des Laufs wirkt – PDF-Ziele, Proben, Ordnerdatum und Finder-Tags, Glue-Kandidaten – sammelt jede Datei in einem eigenen
@@ -278,10 +280,54 @@
     <tr><td class="z">2</td><td class="z">93 s</td><td class="z">432 s</td><td class="z">1,5 GB</td></tr>
     <tr><td class="z">3 (bis 3.0.0.544 automatisch)</td><td class="z">73 s</td><td class="z">439 s</td><td class="z">1,9–2,2 GB</td></tr>
     <tr><td class="z">4</td><td class="z">67 s</td><td class="z">453 s</td><td class="z">2,0–2,1 GB</td></tr>
-    <tr><td class="z">5 (jetzt automatisch ab 10 Kernen)</td><td class="z">60 s</td><td class="z">470 s</td><td class="z">2,3 GB</td></tr>
+    <tr><td class="z">5 (automatisch ab 10 Kernen bis 3.0.0.567)</td><td class="z">60 s</td><td class="z">470 s</td><td class="z">2,3 GB</td></tr>
     <tr><td class="z">6</td><td class="z">58 s</td><td class="z">479 s</td><td class="z">2,5 GB</td></tr>
   </table></div>
-  <p>Ab fünf Spuren wird der Gewinn klein, die Rechenarbeit insgesamt steigt schon um etwa 7&nbsp;%. CT, MRT und Sonderfälle: 3 → 5 Spuren 120 → 113&nbsp;s bzw. 55 → 38&nbsp;s, der Speicher stieg dabei höchstens auf 1,7&nbsp;GB. Ausgaben bei allen Stufen gleich. Seither wählt der DICOM-Converter 5 Spuren ab 10 Kernen, 4 ab 8 Kernen, 2 ab 6 Kernen.</p>
+  <p>Ab fünf Spuren wird der Gewinn klein, die Rechenarbeit insgesamt steigt schon um etwa 7&nbsp;%. CT, MRT und Sonderfälle: 3 → 5 Spuren 120 → 113&nbsp;s bzw. 55 → 38&nbsp;s, der Speicher stieg dabei höchstens auf 1,7&nbsp;GB. Ausgaben bei allen Stufen gleich. Bis 3.0.0.567 wählte der DICOM-Converter daraufhin 5 Spuren ab 10 Kernen, 4 ab 8 Kernen, 2 ab 6 Kernen.</p>
+
+  <h2><span class="nr">6</span>Die Schleuse entlasten <span class="label">seit 3.0.0.581</span></h2>
+  <p>Am Schlussblock des Protokolls („Kerne im Mittel“) zeigte sich: Bei CT, MRT, Nuklearmedizin und Endoskopie rechneten oft nur ein bis
+  zwei von zehn Kernen. Eine Abtastung während der Umwandlung (<code>sample</code>) fand die Spuren fast immer wartend vor der Schleuse.
+  Vier Ursachen:</p>
+  <ul>
+    <li><b>Serienfilme in der Schleuse.</b> Ein CT- oder MRT-Film wurde innerhalb der Schleuse kodiert; solange er entstand, standen alle
+      anderen Spuren. Jetzt stellt <code>prepareSeries</code> in der Schleuse nur Reihenfolge, Name und Ausgabepfad fest, kodiert wird
+      danach außerhalb (<code>writeJob</code>) – mehrere Filme gleichzeitig.</li>
+    <li><b>Nuklearmedizin und Endoskopie.</b> Texterkennung, Schreiben und Prüfung der Bildschirmfotos liefen ebenfalls in der Schleuse.
+      Jetzt beansprucht die Datei zuerst ihren Ausgabenamen und verlässt die Schleuse (<code>claimAndRelease</code>), die teure Arbeit
+      folgt draußen.</li>
+    <li><b>Filter-Threads.</b> Jeder Filtergraph (libavfilter) startete eigene Hilfs-Threads für alle Kerne – zeitweise 565 Threads im
+      Prozess, die Spuren warteten auf sie. Bei gleichzeitiger Umwandlung rechnen die Filter jetzt in der Spur selbst
+      (<code>setFilterThreads(1)</code>); die Spuren sind ohnehin schon parallel.</li>
+    <li><b>Dateiköpfe nacheinander.</b> Der Vorab-Durchlauf las die DICOM-Köpfe Datei für Datei. Jetzt liest er in bis zu acht Threads und
+      führt die Ergebnisse danach in Dateireihenfolge zusammen.</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Testsatz (Mac, 10 Kerne)</th><th>vorher</th><th>nachher</th></tr>
+    <tr><td>CT, MRT, Nuklearmedizin, Endoskopie (8679 Dateien)</td><td class="z">113 s</td><td class="z">57–60 s</td></tr>
+    <tr><td>Ultraschall (218 Dateien)</td><td class="z">64 s</td><td class="z">56–60 s</td></tr>
+    <tr><td>Probelauf CT/MRT (nur lesen und planen)</td><td class="z">6,0 s</td><td class="z">3,9 s</td></tr>
+  </table></div>
+  <p>Der Speicherbedarf beim CT/MRT-Satz stieg von 2,0 auf 2,8&nbsp;GB, weil mehrere Serien gleichzeitig im Speicher liegen. Ausgaben und
+  Protokolle blieben gleich: Videoströme und Bilder bitgleich, Protokoll zeilengleich.</p>
+
+  <h3>Mehr Spuren seit 3.0.0.581</h3>
+  <p>Nach der Entlastung vertragen die Rechner wieder mehr Spuren. Auf dem Mac mit 10 Kernen:</p>
+  <div class="tab"><table>
+    <tr><th>Testsatz</th><th>5 Spuren</th><th>7 Spuren</th><th>Speicher</th></tr>
+    <tr><td>Ultraschall</td><td class="z">57 s</td><td class="z">54 s</td><td class="z">2,5 → 2,9 GB</td></tr>
+    <tr><td>CT, MRT u.&nbsp;a.</td><td class="z">55 s</td><td class="z">52 s</td><td class="z">2,8 → 3,0 GB</td></tr>
+  </table></div>
+  <p>In der Windows-VM mit 6 Kernen (x64-Emulation – nur die Stufen untereinander vergleichbar, je drei Runden):</p>
+  <div class="tab"><table>
+    <tr><th>Spuren</th><th>Ultraschall (34 Dateien)</th><th>CT, MRT u.&nbsp;a. (2392 Dateien)</th></tr>
+    <tr><td class="z">2 (bis 3.0.0.567)</td><td class="z">52–55 s</td><td class="z">314–327 s</td></tr>
+    <tr><td class="z">3</td><td class="z">44–46 s</td><td class="z">269–290 s</td></tr>
+    <tr><td class="z">4</td><td class="z">42–56 s</td><td class="z">252–281 s</td></tr>
+  </table></div>
+  <p>Seit 3.0.0.581 wählt der DICOM-Converter deshalb <b>7 Spuren ab 10 Kernen, 4 bei 8–9, 3 bei 6–7 und 2 bei 4–5 Kernen</b>;
+  darunter wandelt er nacheinander um. Die Stufen für 8–9 und 4–5 Kerne sind nach demselben Muster gewählt, nicht eigens gemessen.
+  <code style="white-space:nowrap">--jobs</code> im Terminal legt die Zahl fest.</p>
 
   <footer>Geprüft auf dem gesamten Testbestand (6,5&nbsp;GB, 758 Ausgaben): alte Version = nacheinander = gleichzeitig, auch mit Glue und
   Anonymisierungsprüfung, in der Windows-VM und im Intel-Teil unter Rosetta. Alle Testdaten: 326&nbsp;s → 197&nbsp;s; mit Glue und Prüfung
