@@ -51,7 +51,7 @@
   <li>Visits are <b>counted anonymously</b> (see section 4). Your IP address is not stored for this.</li>
   <li>The DICOM-Converter itself works exclusively on your computer. <b>Patient data are transmitted neither to this
       website nor to the publisher.</b> Only to find new versions does the program query this website at startup (see
-      section 3; can be switched off).</li>
+      section 3; can be switched off); installing a new version is counted (section 4).</li>
 </ul>
 
 <h3>3. Hosting and downloads (GitHub)</h3>
@@ -65,20 +65,26 @@ how often each file has been downloaded; this number contains no personal data.<
 <p><b>Checking for new versions in the program:</b> when the program window starts, the DICOM-Converter retrieves the file
 <i>aktuell.json</i> (version number and changes) from this website and, if you wish, downloads the new installer from
 GitHub Releases. GitHub processes the same technically necessary data as when the page is visited (IP address, time) as
-well as the program’s version number. No other information, patient data or files are transmitted, and the own counting
-service (section 4) is not used for this. The check can be switched off in the program under
+well as the program’s version number. No other information, patient data or files are transmitted. Only when you choose
+“Install now” and the new installer has been downloaded does the program report the update to the own counting service
+(section 4): old and new version number and the operating system. As with the clicks on the website, the counting
+service also derives the country, region and – where recognizable – the institution of the network; the IP address
+itself is not stored, and there is no identifier of the computer. The check can be
+switched off in the program under
 <i>Hilfe → Beim Start nach neuen Versionen suchen</i> (Help → check for new versions at startup). The legal basis is
 Art. 6(1)(f) GDPR (legitimate interest in informing users about new and improved versions).
 Further information: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 
 <h3>4. Anonymous visitor counting with the origin of the institution (Cloudflare)</h3>
-<p>To find out how often the page is visited and which installers are clicked, the page reports visits and clicks on the download buttons and the donation link to an own counting service
+<p>To find out how often the page is visited and which installers are clicked, the page reports visits and clicks on the download buttons and the donation link to an own counting service – as does
+the program for every update (section 3) –
 operated at <b>Cloudflare</b> (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA; certified under the
 EU-US Data Privacy Framework). Your IP address is only used briefly to derive the country, region and – where
 recognizable – the name of the network the access comes from (e.g. a university or hospital); access via internet
 providers for private customers is only counted as “private/provider”. For each event, only the day and time (to the minute), type of access,
 country, region, browser, operating system, the referring page and, where applicable, the name of the institution are
-stored – <b>not the IP address</b> and no cookies. We do not link this to individual
+stored – <b>not the IP address</b> and no cookies (for updates from the program, the version numbers instead of browser
+and referring page). We do not link this to individual
 persons. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in data-minimizing audience measurement, also to find
 out in which institutions the program is used). Further information:
 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>

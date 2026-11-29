@@ -1,7 +1,14 @@
 {
- "version": "3.0.0.586",
+ "version": "3.0.0.589",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.589",
+   "date": "29.11.2026",
+   "items": [
+    "Installiert man eine neue Version über das Programmfenster, zählt die Webseite das Update (Versionsnummern, System sowie Land, Region und gegebenenfalls Einrichtung des Netzes; keine Bilder oder Patientendaten)."
+   ]
+  },
   {
    "version": "3.0.0.586",
    "date": "29.11.2026",
@@ -396,17 +403,16 @@
     "Die vollständige Serienbeschreibung steht im Dateinamen.",
     "Handbuch und Kurzanleitung als PDF besser lesbar."
    ]
-  },
-  {
-   "version": "3.0.0.126",
-   "date": "21.10.2026",
-   "items": [
-    "Neu: „Patientenliste aus DICOM-Ordner erstellen (PDF und CSV)“ – wer wann mit welchem Gerät untersucht wurde.",
-    "Neue Geräte: GE LOGIQ E10, LOGIQ E9 und Venue."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.589",
+   "date": "29.11.2026",
+   "items": [
+    "Installing a new version from the program window is counted by the website (version numbers, system as well as country, region and, if recognisable, the institution of the network; no images or patient data)."
+   ]
+  },
   {
    "version": "3.0.0.586",
    "date": "29.11.2026",
@@ -801,76 +807,68 @@
     "The complete series description is in the file name.",
     "Manual and quick start guide as PDF are easier to read."
    ]
-  },
-  {
-   "version": "3.0.0.126",
-   "date": "21.10.2026",
-   "items": [
-    "New: “Patientenliste aus DICOM-Ordner erstellen (PDF und CSV)” (create patient list from a DICOM folder) – who was examined when and with which device.",
-    "New devices: GE LOGIQ E10, LOGIQ E9 and Venue."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/changes.txt",
-   "size": 238687,
-   "sha256": "37ec3278096266d2a83530a87e755438eab4f5e87fe45a0c4f904a507c5bce53"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/changes.txt",
+   "size": 240821,
+   "sha256": "7a8e56e4faa569b47eb527294fcb504e79399ef3738e66f0bfc875e0273f9e4c"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Handbuch.pdf",
-   "size": 277694,
-   "sha256": "3fa5a5cb67b4fe146bce9d1ec1d2e2958b908ced14087873f5373e72b3ba1b1f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Handbuch.pdf",
+   "size": 277832,
+   "sha256": "b541a77ce00d19511fa23554e204282ba56547e53a3a22b8885eff35d2a4d093"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 82344,
-   "sha256": "99b6bcd7eb70bdb2b835e40909e39d971d2a36925fb19bee993d7fd55f3d08ad"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 82480,
+   "sha256": "049929a10f3784f8bf9e7a7640d7a57fff14025be0b306d35e62daf501c8b1f0"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-macOS.pkg",
-   "size": 99234970,
-   "sha256": "ae09b077d9d2289a622a02728a27c67f305291a76365889b19be93258685d713"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-macOS.pkg",
+   "size": 99241125,
+   "sha256": "9ccb3e38225acd95efaea0230d857560c7d5e02096739e422df3dd817c9b8310"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Manual.pdf",
-   "size": 272306,
-   "sha256": "847d57cdbc2a5f6a608fa10c3f80309b3fa90b372938b34d1531b9e4e9cb2961"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Manual.pdf",
+   "size": 272489,
+   "sha256": "f4a56588e1ba33c535590f71eac9a155c7fad21920bd4f7a1abb18bb652f1d69"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Neuerungen.pdf",
-   "size": 66528,
-   "sha256": "bacb186456ea0893b9224adf918e8c50471b0725e242059defc5381edec2ba1c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Neuerungen.pdf",
+   "size": 66506,
+   "sha256": "c60469f0b796e4fb4b0974cc0befa7c82752bc181b3fe0a2524e16cba9b6487a"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 81203,
-   "sha256": "49ea85fddc4c0d4c094208e5e46bf86d37cf2ecc10e6cac9a2eb029ca498e024"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 81337,
+   "sha256": "2215961c06c53ad1dff7449d3ff6cd75795fe720b435d756b5a8cd1c1ffb462b"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Whats-New.pdf",
-   "size": 66058,
-   "sha256": "fbc75380bf019de67626b39f967ca7a82d316e4251369a1eb1bee4e7607721f5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Whats-New.pdf",
+   "size": 66022,
+   "sha256": "348e47897845e987e104e6496aa4f39e15bfa68002fa3a57315e2e6655d3dc04"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59366830,
-   "sha256": "20a4c945add72c699854b754eb207bd2cfb0e5aebe587e69d9255a88cf5c8814"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59364469,
+   "sha256": "79401200186643c297c5e0228a370f63bd361e48e0151b8a9b077c3e302443c8"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Windows-Setup.exe",
-   "size": 45209139,
-   "sha256": "3ac20c9d7c16020e4d36a3b113591bf103e41f3c33b41c9b615c3a344f453569"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Windows-Setup.exe",
+   "size": 45208700,
+   "sha256": "f8bb002e401e83cce68e5f8e81ddd25eedc03702e2d533227a24c125a120c97b"
   }
  ]
 }

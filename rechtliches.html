@@ -48,7 +48,7 @@
   <li>Aufrufe werden <b>anonym gezählt</b> (siehe Abschnitt 4). Ihre IP-Adresse wird dafür nicht gespeichert.</li>
   <li>Der DICOM-Converter selbst arbeitet ausschließlich auf Ihrem Rechner. <b>Patientendaten werden weder an diese
       Webseite noch an den Herausgeber übermittelt.</b> Nur um neue Versionen zu finden, fragt das Programm beim Start
-      diese Webseite ab (siehe Abschnitt 3; abschaltbar).</li>
+      diese Webseite ab (siehe Abschnitt 3; abschaltbar); installiert man eine neue Version, wird das gezählt (Abschnitt 4).</li>
 </ul>
 
 <h3>3. Hosting und Downloads (GitHub)</h3>
@@ -63,20 +63,26 @@ oft jede Datei heruntergeladen wurde; diese Zahl enthält keine personenbezogene
 <p><b>Suche nach neuen Versionen im Programm:</b> Beim Start des Programmfensters ruft der DICOM-Converter von dieser
 Webseite die Datei <i>aktuell.json</i> ab (Versionsnummer und Neuerungen) und lädt auf Wunsch das neue Installationsprogramm
 von GitHub Releases. Dabei verarbeitet GitHub dieselben technisch notwendigen Daten wie beim Aufruf der Seite (IP-Adresse,
-Zeitpunkt) sowie die Versionsnummer des Programms. Weitere Angaben, Patientendaten oder Dateien werden nicht übertragen,
-und der eigene Zähldienst (Abschnitt 4) wird dabei nicht verwendet. Die Suche lässt sich im Programm unter
+Zeitpunkt) sowie die Versionsnummer des Programms. Weitere Angaben, Patientendaten oder Dateien werden nicht übertragen.
+Nur wenn Sie „Jetzt installieren“ wählen und das neue Installationsprogramm geladen ist, meldet das Programm dem eigenen
+Zähldienst (Abschnitt 4) das Update: alte und neue Versionsnummer und das Betriebssystem. Wie bei den Klicks auf der
+Webseite leitet der Zähldienst daraus außerdem Land, Region und – soweit erkennbar – die Einrichtung des Netzes ab;
+die IP-Adresse selbst wird nicht gespeichert, eine Kennung des Rechners gibt es nicht.
+Die Suche lässt sich im Programm unter
 <i>Hilfe → Beim Start nach neuen Versionen suchen</i> abschalten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
 (berechtigtes Interesse, Anwender auf neue und verbesserte Versionen hinzuweisen).
 Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 
 <h3>4. Anonyme Besucherzählung mit Herkunft der Einrichtung (Cloudflare)</h3>
-<p>Um zu erfahren, wie oft die Seite aufgerufen und welche Installationsprogramme angeklickt werden, meldet die Seite Aufrufe und Klicks auf die Download-Knöpfe und den Spenden-Link an einen eigenen Zähldienst,
+<p>Um zu erfahren, wie oft die Seite aufgerufen und welche Installationsprogramme angeklickt werden, meldet die Seite Aufrufe und Klicks auf die Download-Knöpfe und den Spenden-Link an einen eigenen Zähldienst – ebenso
+das Programm jedes Update (Abschnitt 3) –,
 der bei <b>Cloudflare</b> betrieben wird (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA; zertifiziert nach
 dem EU-US Data Privacy Framework). Dabei wird Ihre IP-Adresse nur kurz verwendet, um daraus Land, Region und – soweit
 erkennbar – den Namen des Netzes abzuleiten, aus dem der Zugriff kommt (z.&nbsp;B. eine Universität oder Klinik); Zugänge über
 Internetanbieter für Privatkunden werden nur als „privat/Anbieter“ gezählt. Gespeichert werden je Ereignis nur Tag und Uhrzeit (auf die Minute), Art des
 Zugriffs, Land, Region, Browser, Betriebssystem, die verweisende Seite und gegebenenfalls der Name der Einrichtung –
-<b>nicht die IP-Adresse</b> und keine Cookies. Eine Zuordnung zu einzelnen Personen nehmen wir nicht vor.
+<b>nicht die IP-Adresse</b> und keine Cookies (bei Updates aus dem Programm statt Browser und verweisender Seite die
+Versionsnummern). Eine Zuordnung zu einzelnen Personen nehmen wir nicht vor.
 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer datensparsamen Reichweitenmessung, auch um
 zu erfahren, in welchen Einrichtungen das Programm genutzt wird). Weitere Informationen:
 <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
