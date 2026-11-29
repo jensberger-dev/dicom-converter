@@ -843,8 +843,8 @@
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
    "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Neuerungen.pdf",
-   "size": 66506,
-   "sha256": "c60469f0b796e4fb4b0974cc0befa7c82752bc181b3fe0a2524e16cba9b6487a"
+   "size": 67108,
+   "sha256": "d05faf05958e66a10a683bf0bc4e080c718d48762144b97db19725ae8de2918a"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
@@ -855,8 +855,8 @@
   {
    "name": "DICOM-Converter-Whats-New.pdf",
    "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.589/DICOM-Converter-Whats-New.pdf",
-   "size": 66022,
-   "sha256": "348e47897845e987e104e6496aa4f39e15bfa68002fa3a57315e2e6655d3dc04"
+   "size": 66150,
+   "sha256": "f8117ce071473e48ace13d9a30f3f2b8862651618a3fbde5defadcc4d019e17d"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
