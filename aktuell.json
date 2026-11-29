@@ -1,7 +1,17 @@
 {
- "version": "3.0.0.581",
+ "version": "3.0.0.586",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.586",
+   "date": "29.11.2026",
+   "items": [
+    "Die Prüfung der fertigen Filme las blasse, farbige Schrift (z. B. das Gerätelogo „Aplio i800“) teils falsch und meldete dann fälschlich „Name sichtbar“. Sie liest jetzt das Farbbild wie die Umwandlung selbst – genauer, auch bei IDs.",
+    "Die Texterkennung liest kleine, weiche Schrift genauer (Kanten werden vor dem Lesen geglättet). Sehr kleine, beschnittene Bilder, die bisher unverändert blieben, lassen sich damit teils nachträglich anonymisieren.",
+    "Beim Entfernen des Praxis-Zweitnamens wurden vereinzelt Nachbarstellen mit abgedeckt (Null-Marke der Tiefenskala, ein Feld im Ultraschallbild, der letzte Buchstabe des Erstnamens). Die Suche hält sich jetzt streng an die Zeile und ortet Satzzeichen im Bild selbst.",
+    "Nachträgliches Anonymisieren: Ein aus dem Bild gelesenes Untersuchungsdatum, das nach dem Dateidatum liegt, gilt als falsch gelesen. Die Datei wird trotzdem anonymisiert, behält aber ihren Namen und erscheint mit einem Hinweis. Ein Alter über 110 Jahre wird nicht mehr in den Namen übernommen. Als Untersuchungsdatum gilt das Datum direkt vor der Uhrzeit – war es unlesbar, landete bisher teils das Geburtsdatum im Namen."
+   ]
+  },
   {
    "version": "3.0.0.581",
    "date": "28.11.2026",
@@ -394,17 +404,19 @@
     "Neu: „Patientenliste aus DICOM-Ordner erstellen (PDF und CSV)“ – wer wann mit welchem Gerät untersucht wurde.",
     "Neue Geräte: GE LOGIQ E10, LOGIQ E9 und Venue."
    ]
-  },
-  {
-   "version": "3.0.0.121",
-   "date": "20.10.2026",
-   "items": [
-    "Windows: „Im Ordner zeigen“ funktioniert wieder.",
-    "Weniger technische Meldungen im Protokoll."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.586",
+   "date": "29.11.2026",
+   "items": [
+    "The check of finished movies sometimes misread pale coloured text (e.g. the device logo “Aplio i800”) and then wrongly reported “name visible”. It now reads the colour image like the conversion itself – more accurate, also for IDs.",
+    "Text recognition reads small, soft text more accurately (edges are smoothed before reading). Some very small, cropped images that used to stay unchanged can now be anonymised afterwards.",
+    "Removing the practice’s second name occasionally covered neighbouring spots as well (zero mark of the depth scale, a patch inside the ultrasound image, the last letter of the first name). The search now keeps strictly to the line and locates punctuation in the image itself.",
+    "Anonymising afterwards: an examination date read from the image that is later than the file date counts as misread. The file is still anonymised but keeps its name and is listed with a note. An age above 110 years is no longer put into the name. The examination date is the date right before the time – if it was unreadable, the date of birth could end up in the name."
+   ]
+  },
   {
    "version": "3.0.0.581",
    "date": "28.11.2026",
@@ -797,76 +809,68 @@
     "New: “Patientenliste aus DICOM-Ordner erstellen (PDF und CSV)” (create patient list from a DICOM folder) – who was examined when and with which device.",
     "New devices: GE LOGIQ E10, LOGIQ E9 and Venue."
    ]
-  },
-  {
-   "version": "3.0.0.121",
-   "date": "20.10.2026",
-   "items": [
-    "Windows: “Im Ordner zeigen” (show in folder) works again.",
-    "Fewer technical messages in the log."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/changes.txt",
-   "size": 234558,
-   "sha256": "ab48bb6aef5d9e215ad42909eb0098d88b5c9c3bee40a5a1473509499b2f925e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/changes.txt",
+   "size": 238687,
+   "sha256": "37ec3278096266d2a83530a87e755438eab4f5e87fe45a0c4f904a507c5bce53"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Handbuch.pdf",
-   "size": 277691,
-   "sha256": "7647aad1aaa096e4fa399c63a41d1701386866d0ba4463261b66579d5c18fa19"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Handbuch.pdf",
+   "size": 277694,
+   "sha256": "3fa5a5cb67b4fe146bce9d1ec1d2e2958b908ced14087873f5373e72b3ba1b1f"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 82341,
-   "sha256": "da76dbc98ec25ed51f2643ac2b0251748fd9c4a6e0f2016c3efd29e5459dacc0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 82344,
+   "sha256": "99b6bcd7eb70bdb2b835e40909e39d971d2a36925fb19bee993d7fd55f3d08ad"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-macOS.pkg",
-   "size": 99191770,
-   "sha256": "7fe24fb08bdbfa50bff482b061472b8d9738a1fa23267df5ff8a5186d6c99ec0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-macOS.pkg",
+   "size": 99234970,
+   "sha256": "ae09b077d9d2289a622a02728a27c67f305291a76365889b19be93258685d713"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Manual.pdf",
-   "size": 272305,
-   "sha256": "65ebec0b6b56eba5afd0d051e04c882a79149093fb85bdb5c9a305524624bd3f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Manual.pdf",
+   "size": 272306,
+   "sha256": "847d57cdbc2a5f6a608fa10c3f80309b3fa90b372938b34d1531b9e4e9cb2961"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Neuerungen.pdf",
-   "size": 66353,
-   "sha256": "00848795cc49ae8a648dd9a14de0fbc9a099e79658140cc8f4d3dae34e7e9bc4"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Neuerungen.pdf",
+   "size": 66528,
+   "sha256": "bacb186456ea0893b9224adf918e8c50471b0725e242059defc5381edec2ba1c"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 81201,
-   "sha256": "5ab80a57a207f60c764d2ad54c837aa45134c8e063436c6bd0cf8429c74372da"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 81203,
+   "sha256": "49ea85fddc4c0d4c094208e5e46bf86d37cf2ecc10e6cac9a2eb029ca498e024"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Whats-New.pdf",
-   "size": 65865,
-   "sha256": "0a3473b0cf39989027a58e4d43aeab0715ce920fc29cc018f0ce8a3f9232a411"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Whats-New.pdf",
+   "size": 66058,
+   "sha256": "fbc75380bf019de67626b39f967ca7a82d316e4251369a1eb1bee4e7607721f5"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59351245,
-   "sha256": "812bce05cf5972f99e76f8a8455304a35297fb172eb0e120f6cc34acbf7d4da2"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59366830,
+   "sha256": "20a4c945add72c699854b754eb207bd2cfb0e5aebe587e69d9255a88cf5c8814"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.581/DICOM-Converter-Windows-Setup.exe",
-   "size": 45200676,
-   "sha256": "e39bf6df3cc5ae5a0da39543ecaa1a139b275bd02881e2aa470badcf83d74dcb"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.586/DICOM-Converter-Windows-Setup.exe",
+   "size": 45209139,
+   "sha256": "3ac20c9d7c16020e4d36a3b113591bf103e41f3c33b41c9b615c3a344f453569"
   }
  ]
 }

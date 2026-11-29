@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.581 · Stand 28.11.2026 · für macOS und Windows</p>
+<p class="muted">Version 3.0.0.586 · Stand 29.11.2026 · für macOS und Windows</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -102,7 +102,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
     <span class="button soon" aria-disabled="true">Für Linux<small>kommt bald wieder …</small></span>
 </div>
 <p class="muted">Mac ab macOS 11 (Apple Silicon und Intel), von Apple signiert · Windows 10 oder 11 (64 Bit) · <a href="#voraussetzungen">Systemvoraussetzungen</a></p>
-<p class="muted">Version 3.0.0.581 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.586 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>Der DICOM-Converter ist kostenlos. Seine Weiterentwicklung kostet aber Geld – für das Apple-Entwicklerprogramm (damit der Mac das Programm ohne Warnung startet) und für den KI-Assistenten Claude, mit dem er entwickelt wird. Über eine Unterstützung freue ich mich sehr.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Unterstützen mit PayPal</a>
@@ -110,6 +110,13 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 
 
 <h2 id="neu">Neu in den letzten Versionen</h2>
+<h3>Version 3.0.0.586 <span class="muted">· 29.11.2026</span></h3>
+<ul>
+  <li>Die Prüfung der fertigen Filme las blasse, farbige Schrift (z. B. das Gerätelogo „Aplio i800“) teils falsch und meldete dann fälschlich „Name sichtbar“. Sie liest jetzt das Farbbild wie die Umwandlung selbst – genauer, auch bei IDs.</li>
+  <li>Die Texterkennung liest kleine, weiche Schrift genauer (Kanten werden vor dem Lesen geglättet). Sehr kleine, beschnittene Bilder, die bisher unverändert blieben, lassen sich damit teils nachträglich anonymisieren.</li>
+  <li>Beim Entfernen des Praxis-Zweitnamens wurden vereinzelt Nachbarstellen mit abgedeckt (Null-Marke der Tiefenskala, ein Feld im Ultraschallbild, der letzte Buchstabe des Erstnamens). Die Suche hält sich jetzt streng an die Zeile und ortet Satzzeichen im Bild selbst.</li>
+  <li>Nachträgliches Anonymisieren: Ein aus dem Bild gelesenes Untersuchungsdatum, das nach dem Dateidatum liegt, gilt als falsch gelesen. Die Datei wird trotzdem anonymisiert, behält aber ihren Namen und erscheint mit einem Hinweis. Ein Alter über 110 Jahre wird nicht mehr in den Namen übernommen. Als Untersuchungsdatum gilt das Datum direkt vor der Uhrzeit – war es unlesbar, landete bisher teils das Geburtsdatum im Namen.</li>
+</ul>
 <h3>Version 3.0.0.581 <span class="muted">· 28.11.2026</span></h3>
 <ul>
   <li>DICOM-Dateien mit kurzen, kleingeschriebenen Namen (z. B. „im0001“, „bild.xyz“) wurden beim Suchen übersehen – jetzt entscheidet allein der Inhalt, ob eine Datei DICOM ist, nicht Name oder Endung.</li>
@@ -126,6 +133,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   <li>Probelauf deutlich schneller (Testbestand ohne Ultraschall: 7 statt 66 Sekunden).</li>
   <li>Protokoll: Untersuchungen ohne Ausgabe (z. B. nur Übersichtsbilder) sagen das in einer Zeile, Berichte und andere Dateien ohne Bilder stehen unter „Sonstige“, ergänzte Gerätedaten werden einmal je Untersuchung gemeldet; unter der Ergebnistabelle steht, wie viele Kerne im Mittel genutzt wurden.</li>
 </ul>
+<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.544 <span class="muted">· 26.11.2026</span></h3>
 <ul>
   <li>Filme und Bilder – nachträglich anonymisieren: Bilder der Endosonographie (EUS) mit Fujifilm-Echoendoskop werden jetzt erkannt und anonymisiert – Name, Geburtsdatum, Patienten-ID und Auftragsnummer werden abgedeckt. Datum und Uhrzeit für den Dateinamen liest der DICOM-Converter auf großen Bildern jetzt zuverlässiger. Namen mit Akzenten (z. B. polnische oder französische) erkennt das nachträgliche Anonymisieren im Bild jetzt zuverlässiger.</li>
@@ -133,7 +141,6 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   <li>DICOM – konvertieren: Die Frage „Loops zusammenfügen?“ hat ein Häkchen „Nicht mehr fragen – immer so antworten“. Danach gilt die gewählte Antwort ohne Rückfrage; wieder fragen lassen: Programmfenster → Ablage (Windows: Datei) → Rückfragen wieder stellen.</li>
   <li>Mac: ⌘Q beendet den DICOM-Converter jetzt auch, wenn gerade ein Dialog offen ist (z. B. „Was ist neu?“ oder eine Meldung) – bisher tat ⌘Q dann nichts. Das Fortschrittsfenster (Rechtsklick im Finder) hat jetzt eine Menüleiste: ⌘Q beendet, ⌘W schließt das Fenster; ein laufender Vorgang wird dabei abgebrochen.</li>
 </ul>
-<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.521 <span class="muted">· 25.11.2026</span></h3>
 <ul>
   <li>Echokardiographie wird zuverlässiger erkannt: Neben dem Sektor-Schallkopf zählen jetzt auch eindeutige Angaben im DICOM-Kopf (z. B. Körperteil Herz, Untersuchungsgebiet Kardiologie, „Echo“ oder „TTE“ im Protokoll). Damit landen auch Echos von Philips EPIQ CVx, GE Vivid und GE Venue im Ordner „US &lt;Datum&gt; Echo“. Ein Sektor-Schallkopf allein reicht nicht mehr – es braucht einen zweiten Hinweis (z. B. CW-Doppler, Herz-Preset bei Canon, Herz-Anwendung bei GE oder ein anderes Echo-Bild der Untersuchung). Bilder mit Konvex- oder Linear-Schallkopf gelten nie als Echo, auch wenn im Kopf ein Herz-Protokoll steht.</li>
@@ -604,7 +611,7 @@ Weiterentwicklung unterstützen möchte, kann das gern über
 
 
 <p class="muted" style="margin-top:3em">Alle Bilder auf dieser Seite zeigen Testpatienten („Mustermann“), keine echten Patientendaten.<br>
-DICOM-Converter 3.0.0.581 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.586 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
