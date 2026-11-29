@@ -325,9 +325,19 @@
     <tr><td class="z">3</td><td class="z">44–46 s</td><td class="z">269–290 s</td></tr>
     <tr><td class="z">4</td><td class="z">42–56 s</td><td class="z">252–281 s</td></tr>
   </table></div>
-  <p>Seit 3.0.0.581 wählt der DICOM-Converter deshalb <b>7 Spuren ab 10 Kernen, 4 bei 8–9, 3 bei 6–7 und 2 bei 4–5 Kernen</b>;
-  darunter wandelt er nacheinander um. Die Stufen für 8–9 und 4–5 Kerne sind nach demselben Muster gewählt, nicht eigens gemessen.
-  <code style="white-space:nowrap">--jobs</code> im Terminal legt die Zahl fest.</p>
+  <p>Auf einem MacBook Air mit M3 (8 Kerne, ohne Lüfter; Ultraschall 218 Dateien, je zwei Läufe):</p>
+  <div class="tab"><table>
+    <tr><th>Spuren</th><th>kalt (4 min Pause davor)</th><th>warm (nach 30 min Dauerlast, mit CT/MRT)</th><th>Speicher</th></tr>
+    <tr><td class="z">4 (bis 3.0.0.589)</td><td class="z">51,0–51,6 s</td><td class="z">107 s</td><td class="z">2,2 GB</td></tr>
+    <tr><td class="z">5</td><td class="z">49,9–50,1 s</td><td class="z">102 s</td><td class="z"></td></tr>
+    <tr><td class="z">6</td><td class="z">48,6–49,0 s</td><td class="z">97 s</td><td class="z">2,7 GB</td></tr>
+  </table></div>
+  <p>Kalt ist das Air so schnell wie der Mac mit 10 Kernen; unter Dauerlast bremst es sich ohne Lüfter auf weniger als die Hälfte.
+  In beiden Fällen gewinnen 6 Spuren. Mehr als 7 Spuren bringen dagegen auch mit 10 Kernen nichts mehr (5 bis 9 Spuren: 53–62&nbsp;s) –
+  die Spuren warten dann nur noch auf die Filmkodierung, nicht mehr aufeinander.</p>
+  <p>Der DICOM-Converter wählt deshalb <b>7 Spuren ab 10 Kernen, 6 bei 8–9, 3 bei 6–7 und 2 bei 4–5 Kernen</b> (seit 3.0.0.581;
+  bei 8–9 Kernen bis 3.0.0.589 noch 4); darunter wandelt er nacheinander um. Die Stufe für 4–5 Kerne ist nach demselben Muster gewählt,
+  nicht eigens gemessen. <code style="white-space:nowrap">--jobs</code> im Terminal legt die Zahl fest.</p>
 
   <footer>Geprüft auf dem gesamten Testbestand (6,5&nbsp;GB, 758 Ausgaben): alte Version = nacheinander = gleichzeitig, auch mit Glue und
   Anonymisierungsprüfung, in der Windows-VM und im Intel-Teil unter Rosetta. Alle Testdaten: 326&nbsp;s → 197&nbsp;s; mit Glue und Prüfung

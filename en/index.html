@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.589 · as of 29.11.2026 · for macOS and Windows</p>
+<p class="muted">Version 3.0.0.593 · as of 29.11.2026 · for macOS and Windows</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -101,7 +101,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
     <span class="button soon" aria-disabled="true">For Linux<small>coming back soon …</small></span>
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.589 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.593 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -109,6 +109,10 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.593 <span class="muted">· 29.11.2026</span></h3>
+<ul>
+  <li>On computers with 8–9 cores (e.g. MacBook Air or Mac mini with an M chip) the DICOM-Converter now converts six instead of four files at the same time – about 5 % faster in the test, about 10 % under sustained load.</li>
+</ul>
 <h3>Version 3.0.0.589 <span class="muted">· 29.11.2026</span></h3>
 <ul>
   <li>Installing a new version from the program window is counted by the website (version numbers, system as well as country, region and, if recognisable, the institution of the network; no images or patient data).</li>
@@ -120,12 +124,12 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Removing the practice’s second name occasionally covered neighbouring spots as well (zero mark of the depth scale, a patch inside the ultrasound image, the last letter of the first name). The search now keeps strictly to the line and locates punctuation in the image itself.</li>
   <li>Anonymising afterwards: an examination date read from the image that is later than the file date counts as misread. The file is still anonymised but keeps its name and is listed with a note. An age above 110 years is no longer put into the name. The examination date is the date right before the time – if it was unreadable, the date of birth could end up in the name.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.581 <span class="muted">· 28.11.2026</span></h3>
 <ul>
   <li>DICOM files with short lower-case names (e.g. “im0001”, “image.xyz”) were overlooked when searching – now only the content decides whether a file is DICOM, not its name or extension.</li>
   <li>CT, MRI, nuclear medicine and endoscopy are converted about twice as fast: several series movies are now created at the same time, and text recognition runs side by side as well. Ultrasound becomes about 15 % faster. On computers with 10 or more cores, up to seven files are converted at the same time (five so far), three with 6–7 cores (two so far), two with 4–5 cores (one after the other so far). The results stay the same.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.567 <span class="muted">· 28.11.2026</span></h3>
 <ul>
   <li>Faster with large amounts: on computers with 10 or more cores the DICOM-Converter now converts up to five files at the same time (previously three), with 8–9 cores four. In a test with 218 ultrasound files 1:00 instead of 1:13 minutes, the results are the same.</li>
@@ -436,7 +440,7 @@ computer, and the patient data are shown in the image. The DICOM-Converter</p>
 
 <h3 id="schneller">Fast – even with large amounts</h3>
 <p>Today’s computers have several processor cores. The DICOM-Converter uses them and converts <b>several files at the same
-time</b> – up to seven on computers with 10 or more cores, four with 8–9 cores, three with 6–7 cores, two with 4–5 cores. Everything that depends on the order
+time</b> – up to seven on computers with 10 or more cores, six with 8–9 cores, three with 6–7 cores, two with 4–5 cores. Everything that depends on the order
 (e.g. two patients with the same name, joined loops, CT and MRI series) is still done strictly in sequence. That is why
 the result is <b>the same, frame for frame</b>, as when converting one after the other, and the log appears in the usual
 order. Many ultrasound images and movies gain the most; during the run the computer is more heavily loaded. In addition,
@@ -616,7 +620,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.589 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.593 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>

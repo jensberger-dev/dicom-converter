@@ -326,9 +326,19 @@
     <tr><td class="z">3</td><td class="z">44–46 s</td><td class="z">269–290 s</td></tr>
     <tr><td class="z">4</td><td class="z">42–56 s</td><td class="z">252–281 s</td></tr>
   </table></div>
-  <p>Since 3.0.0.581 the DICOM-Converter therefore chooses <b>7 lanes from 10 cores, 4 with 8–9, 3 with 6–7 and 2 with 4–5 cores</b>;
-  below that it converts one file after another. The levels for 8–9 and 4–5 cores follow the same pattern and were not measured
-  separately. <code style="white-space:nowrap">--jobs</code> in the terminal sets the number.</p>
+  <p>On a MacBook Air with M3 (8 cores, no fan; ultrasound 218 files, two runs each):</p>
+  <div class="tab"><table>
+    <tr><th>Lanes</th><th>cold (4 min pause before)</th><th>warm (after 30 min of sustained load, with CT/MRI)</th><th>Memory</th></tr>
+    <tr><td class="z">4 (up to 3.0.0.589)</td><td class="z">51.0–51.6 s</td><td class="z">107 s</td><td class="z">2.2 GB</td></tr>
+    <tr><td class="z">5</td><td class="z">49.9–50.1 s</td><td class="z">102 s</td><td class="z"></td></tr>
+    <tr><td class="z">6</td><td class="z">48.6–49.0 s</td><td class="z">97 s</td><td class="z">2.7 GB</td></tr>
+  </table></div>
+  <p>Cold, the Air is as fast as the Mac with 10 cores; under sustained load, without a fan, it slows itself down to less than half.
+  In both cases 6 lanes win. More than 7 lanes, on the other hand, no longer help even with 10 cores (5 to 9 lanes: 53–62&nbsp;s) –
+  the lanes then only wait for the video encoding, no longer for each other.</p>
+  <p>The DICOM-Converter therefore chooses <b>7 lanes from 10 cores, 6 with 8–9, 3 with 6–7 and 2 with 4–5 cores</b> (since 3.0.0.581;
+  with 8–9 cores still 4 up to 3.0.0.589); below that it converts one file after another. The level for 4–5 cores follows the same
+  pattern and was not measured separately. <code style="white-space:nowrap">--jobs</code> in the terminal sets the number.</p>
 
   <footer>Checked on the entire test collection (6.5&nbsp;GB, 758 outputs): old version = one after the other = at the same time, also
   with glue and the anonymization check, in the Windows VM and in the Intel part under Rosetta. All test data: 326&nbsp;s → 197&nbsp;s;
