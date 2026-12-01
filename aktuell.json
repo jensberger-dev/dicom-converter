@@ -1,7 +1,18 @@
 {
- "version": "3.0.0.593",
+ "version": "3.0.0.599",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.599",
+   "date": "01.12.2026",
+   "items": [
+    "Windows: „Im Ordner zeigen“ (Sichtprüfung, Hinweis auf neue Geräte, Protokoll) öffnet wieder den Explorer und markiert die Datei.",
+    "Der Hinweis auf neue Geräte nennt den richtigen Ort der ZIP-Datei („im Zielordner“ statt immer „in EXAMS“).",
+    "Bilder der ATL HDI 5000 (um 2000, z. B. in alten Vorträgen) werden erkannt und anonymisiert: Patientenname und Kennung verschwinden, Datum, Uhrzeit, Schallkopf und Messwerte bleiben.",
+    "Eine an ein Datum angehängte Kennung („01/08/13:112152“) gilt beim nachträglichen Anonymisieren nicht mehr als Untersuchungsdatum – der Dateiname bekommt das richtige Datum und kein falsches Alter.",
+    "Vergrößerte Gerätebilder (z. B. Bildschirmfotos oder vergrößert in einen Vortrag eingefügt) werden beim nachträglichen Anonymisieren und beim Reparieren von Vorträgen erkannt und abgedeckt; das Bild behält seine volle Größe."
+   ]
+  },
   {
    "version": "3.0.0.593",
    "date": "29.11.2026",
@@ -255,7 +266,8 @@
    "version": "3.0.0.308",
    "date": "07.11.2026",
    "items": [
-    "Rechtsklick-Menü neu geordnet: Die Einträge beginnen mit ihrer Gruppe – „DICOM“, „Filme“, „Versand“, „Vortrag“ – und stehen auf Mac und Windows gleich benannt in derselben Reihenfolge, z. B. „DICOM – konvertieren“, „Filme – reparieren“, „Versand – Dateinamen anonymisieren“. „Alte Filme in MP4 umwandeln“ heißt jetzt „Filme – in MP4 umwandeln (Platz sparen)“, „Alte Keynotes reparieren“ heißt „Vortrag – Keynotes reparieren“. Die alten Einträge verschwinden beim Update von selbst."
+    "Rechtsklick-Menü neu geordnet: Die Einträge beginnen mit ihrer Gruppe – „DICOM“, „Filme“, „Versand“, „Vortrag“ – und stehen auf Mac und Windows gleich benannt in derselben Reihenfolge, z. B. „DICOM – konvertieren“, „Filme – reparieren“, „Versand – Dateinamen anonymisieren“. „Alte Filme in MP4 umwandeln“ heißt jetzt „Filme – in MP4 umwandeln (Platz sparen)“, „Alte Keynotes reparieren“ heißt „Vortrag – Keynotes reparieren“. Die alten Einträge verschwinden beim Update von selbst.",
+    "Linux bekommt die neue Ordnung mit der nächsten Linux-Fassung; die Einträge stehen dann unter Skripte → DICOM-Converter 3."
    ]
   },
   {
@@ -336,11 +348,14 @@
    "version": "3.0.0.248",
    "date": "29.10.2026",
    "items": [
+    "Linux: Die Ergebnisse landen wie auf Mac und Windows im Ordner „EXAMS“ auf dem Schreibtisch (deutsch „Schreibtisch“), auch über das Rechtsklick-Menü.",
     "„Alte Keynotes reparieren“: übersichtliches Protokoll – welche Präsentation, welcher Film (z. B. „Film 3/24“) und was damit geschehen ist; keine technischen Meldungen mehr.",
     "„Alte Keynotes reparieren“: Reparierte Präsentationen heißen immer „… (repariert)“ und werden bei einem neuen Durchgang übersprungen – ein abgebrochener Durchgang lässt sich einfach neu starten.",
     "Behoben: Bei Philips-Filmen, deren alte Abdeckung ersetzt wird, wurde das PHILIPS-Logo mit abgedeckt.",
+    "Linux: Das Rechtsklick-Menü enthält nur noch dieselben Einträge wie auf Mac und Windows.",
+    "Behoben (Linux): Die Einträge im Rechtsklick-Menü zeigten statt des Fortschrittsfensters nur eine Fehlermeldung, und das Fortschrittsfenster blieb nach dem Ende auf „Läuft …“ stehen.",
     "Film beschleunigen, Beschneiden, In MP4 umwandeln und das Aufräumen leerer bzw. „zum Löschen“-Ordner gibt es nur noch im Terminal (dicomconverter), nicht mehr im Programmfenster – die Auswahl ist übersichtlicher.",
-    "Behoben: „Abbrechen“ im Fortschrittsfenster beendete auf dem Mac hängende Vorgänge nicht.",
+    "Behoben: „Abbrechen“ im Fortschrittsfenster beendete auf Mac und Linux hängende Vorgänge nicht.",
     "Behoben: Große Fotos (z. B. 4K-Aufnahmen eines Bildschirms) in Präsentationen oder Ordnern hielten die Erkennung des Ultraschallgeräts stundenlang auf."
    ]
   },
@@ -348,6 +363,7 @@
    "version": "3.0.0.235",
    "date": "28.10.2026",
    "items": [
+    "Neu: der DICOM-Converter für Linux (AppImage für x64- und ARM-Rechner) – mit Programmfenster, Befehl dicomconverter und Eintrag im Anwendungsmenü.",
     "Neu: „Was ist neu?“ im Menü Hilfe – die Änderungen jeder Version in Kürze. Nach einem Update erscheint die Übersicht einmal von selbst.",
     "Die Webseite zeigt die letzten Neuerungen gleich oben.",
     "Patientenordner beginnen mit der Art ihrer Ultraschall-Untersuchungen: „CEUS“, sonst „B-Bild“, sonst „Punktion“.",
@@ -392,17 +408,20 @@
     "Die Texterkennung liefert auf allen Rechnern dasselbe Ergebnis.",
     "Bei neuen Geräten nennt das Programm die Kontaktadresse dicom-converter@gmx.net."
    ]
-  },
-  {
-   "version": "3.0.0.150",
-   "date": "23.10.2026",
-   "items": [
-    "Neue, einheitliche Ordner: ein Ordner je Patient („NAME VORNAME ALTER“), darin der Ultraschall als „US <Datum> CEUS“, „… Punktion“ oder „… B-Bild“ sowie CT, MRT und Befunde.",
-    "Verschiedene Patienten mit gleichem Namen bekommen getrennte Ordner."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.599",
+   "date": "01.12.2026",
+   "items": [
+    "Windows: “Show in folder” (visual check, new-devices notice, log) opens Explorer again and selects the file.",
+    "The new-devices notice names the right location of the ZIP file (“in the destination folder” instead of always “in EXAMS”).",
+    "Images from the ATL HDI 5000 (around 2000, e.g. in old presentations) are recognised and anonymised: patient name and ID disappear, date, time, transducer and measurements stay.",
+    "An ID attached to a date (“01/08/13:112152”) no longer counts as the examination date when anonymising afterwards – the file name gets the right date and no wrong age.",
+    "Enlarged device images (e.g. screenshots, or enlarged when inserted into a presentation) are recognised and covered when anonymising afterwards and when repairing presentations; the image keeps its full size."
+   ]
+  },
   {
    "version": "3.0.0.593",
    "date": "29.11.2026",
@@ -656,7 +675,8 @@
    "version": "3.0.0.308",
    "date": "07.11.2026",
    "items": [
-    "Context menu reorganized: the entries start with their group – “DICOM”, “Filme” (movies), “Versand” (sending), “Vortrag” (lecture) – and have the same names in the same order on Mac and Windows, e.g. “DICOM – konvertieren”, “Filme – reparieren”, “Versand – Dateinamen anonymisieren”. “Alte Filme in MP4 umwandeln” is now called “Filme – in MP4 umwandeln (Platz sparen)”, “Alte Keynotes reparieren” is called “Vortrag – Keynotes reparieren”. The old entries disappear by themselves during the update."
+    "Context menu reorganized: the entries start with their group – “DICOM”, “Filme” (movies), “Versand” (sending), “Vortrag” (lecture) – and have the same names in the same order on Mac and Windows, e.g. “DICOM – konvertieren”, “Filme – reparieren”, “Versand – Dateinamen anonymisieren”. “Alte Filme in MP4 umwandeln” is now called “Filme – in MP4 umwandeln (Platz sparen)”, “Alte Keynotes reparieren” is called “Vortrag – Keynotes reparieren”. The old entries disappear by themselves during the update.",
+    "Linux gets the new order with the next Linux version; the entries will then be under Scripts → DICOM-Converter 3."
    ]
   },
   {
@@ -737,11 +757,14 @@
    "version": "3.0.0.248",
    "date": "29.10.2026",
    "items": [
+    "Linux: as on Mac and Windows, the results go into the folder “EXAMS” on the desktop (in German “Schreibtisch”), also via the context menu.",
     "“Alte Keynotes reparieren”: a clear log – which presentation, which movie (e.g. “Film 3/24”) and what happened to it; no more technical messages.",
     "“Alte Keynotes reparieren”: repaired presentations are always called “… (repariert)” and are skipped in a new pass – a canceled pass can simply be restarted.",
     "Fixed: with Philips movies whose old cover is replaced, the PHILIPS logo was covered as well.",
+    "Linux: the context menu now only contains the same entries as on Mac and Windows.",
+    "Fixed (Linux): the entries in the context menu showed only an error message instead of the progress window, and the progress window stayed at “Läuft …” (running) after the end.",
     "Speeding up movies, cropping, converting to MP4 and cleaning up empty or “zum Löschen” folders are now only available in the terminal (dicomconverter), no longer in the program window – the selection is clearer.",
-    "Fixed: “Abbrechen” (cancel) in the progress window did not end hanging operations on the Mac.",
+    "Fixed: “Abbrechen” (cancel) in the progress window did not end hanging operations on Mac and Linux.",
     "Fixed: large photos (e.g. 4K captures of a screen) in presentations or folders held up the recognition of the ultrasound machine for hours."
    ]
   },
@@ -749,6 +772,7 @@
    "version": "3.0.0.235",
    "date": "28.10.2026",
    "items": [
+    "New: the DICOM-Converter for Linux (AppImage for x64 and ARM computers) – with program window, command dicomconverter and an entry in the applications menu.",
     "New: “Was ist neu?” (what’s new?) in the Hilfe (Help) menu – the changes in each version in brief. After an update the overview appears once by itself.",
     "The website shows the latest changes right at the top.",
     "Patient folders start with the type of their ultrasound examinations: “CEUS”, otherwise “B-Bild” (B-mode), otherwise “Punktion” (puncture).",
@@ -793,76 +817,80 @@
     "Text recognition gives the same result on all computers.",
     "For new devices the program names the contact address dicom-converter@gmx.net."
    ]
-  },
-  {
-   "version": "3.0.0.150",
-   "date": "23.10.2026",
-   "items": [
-    "New, uniform folders: one folder per patient (“NAME FIRSTNAME AGE”), containing the ultrasound as “US <date> CEUS”, “… Punktion” or “… B-Bild” as well as CT, MRI and reports.",
-    "Different patients with the same name get separate folders."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/changes.txt",
-   "size": 243035,
-   "sha256": "991b8034ecb2d1fc83508ae61b9f18b1033b7b00b70ffc9bb9c8523e2f27f443"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/changes.txt",
+   "size": 246952,
+   "sha256": "dceddfaedd6538189c92020f2f44464333b6599c8b1d0832e6da71926424098f"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Handbuch.pdf",
-   "size": 277842,
-   "sha256": "c53769fed4430e1115198ca4d3b1a8d7505bc6100159cddc4905df21f938ebf8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Handbuch.pdf",
+   "size": 277864,
+   "sha256": "06e1a7780ce295f2fb3b9f0f54ccebd8d996dbb063a0449208e83427cb724b15"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 82167,
-   "sha256": "65e151c5ee8a59aaab056eeabbe44379ca1cb920823678831e781ceeb8d7dbdf"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 82166,
+   "sha256": "37ed391695c3892ae2dfdc1b8059415d0eecbae501fea6479c493bd297295716"
+  },
+  {
+   "name": "DICOM-Converter-Linux-aarch64.AppImage",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61262344,
+   "sha256": "e516deb4397262e4a3d36a1b7e213919cba55d4e52ad300cba6dba377be7f21d"
+  },
+  {
+   "name": "DICOM-Converter-Linux-x86_64.AppImage",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63425016,
+   "sha256": "ac537192ffb630f5b8565f70c13bc5251e89a1f521fe936ccd7289ddfc1883e2"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-macOS.pkg",
-   "size": 99240886,
-   "sha256": "a6dadd9ce9492a17dfc6641a317ad6a73c6da788df4125533da67b0c3c30588e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-macOS.pkg",
+   "size": 99272117,
+   "sha256": "9b14e25efedfd8271b65e55b346c847f98280c99234dde619a4a0140b2d5bea6"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Manual.pdf",
-   "size": 272486,
-   "sha256": "667198f8ab0bc826ae0683ce12fd2da10bd8a707bc95e2af1caee0f5730b9d21"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Manual.pdf",
+   "size": 272500,
+   "sha256": "ccbcbe4282c0a3948ff6f9ed43f3d83dcebe2c1c605dd6719232f604b5b25275"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Neuerungen.pdf",
-   "size": 67107,
-   "sha256": "bd3765edd90ce4418206bc15412697efd4edf7d3ce6551df3a465a663c863fe3"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Neuerungen.pdf",
+   "size": 68221,
+   "sha256": "4018478eaadc8e73c5dd5ce2346ffee3f386abf67ea0fc1fc1f019f3321c58cc"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Quick-Start-Guide.pdf",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Quick-Start-Guide.pdf",
    "size": 81027,
-   "sha256": "9d30d43f7cb20e64f0ebda67a0a886e2a68eb950318c729e49180bc2dbe0fc3d"
+   "sha256": "00ea85ec0f9ba7d98e6bbe53a87b8b9c943fb9f1627713c45983b838ae3e506a"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Whats-New.pdf",
-   "size": 66152,
-   "sha256": "6f5d3f009e57fe9508c304ffe52288e89c65c3d6aa454f8cdcfac0f2158ba15f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Whats-New.pdf",
+   "size": 67283,
+   "sha256": "b2ae956c79400141f6cd713cf81fb527a08aa872ea18754788c8bbfd6c66cfc5"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59365038,
-   "sha256": "3290f203a9422e1f560b850820137eafa536ea53f32f009dec2e44d329d0f31d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59401624,
+   "sha256": "4b6b6693729448f73ecd49be8360166ed1c8835e35c311cd620d296126dc4859"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.593/DICOM-Converter-Windows-Setup.exe",
-   "size": 45195301,
-   "sha256": "e85685b2c04076a4255500a64dcae8af48c0ffe2e54206d5b7ac64f6c12c27d5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.599/DICOM-Converter-Windows-Setup.exe",
+   "size": 45246236,
+   "sha256": "4b8afba6ab184f3beae4e61fa45f88c23bea33c7ccb99295fea7bd8f6e3efc60"
   }
  ]
 }
