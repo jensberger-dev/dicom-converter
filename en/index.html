@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.599 · as of 01.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.607 · as of 01.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.599 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.607 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.607 <span class="muted">· 01.12.2026</span></h3>
+<ul>
+  <li>Linux: If the program window is enlarged during a conversion (e.g. maximised), the last log lines no longer appear twice.</li>
+  <li>Linux: The progress window (right-click) uses a smaller font, as on Windows – the results table fits completely again.</li>
+</ul>
 <h3>Version 3.0.0.599 <span class="muted">· 01.12.2026</span></h3>
 <ul>
   <li>Windows: “Show in folder” (visual check, new-devices notice, log) opens Explorer again and selects the file.</li>
@@ -122,11 +127,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 <ul>
   <li>On computers with 8–9 cores (e.g. MacBook Air or Mac mini with an M chip) the DICOM-Converter now converts six instead of four files at the same time – about 5 % faster in the test, about 10 % under sustained load.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.589 <span class="muted">· 29.11.2026</span></h3>
 <ul>
   <li>Installing a new version from the program window is counted by the website (version numbers, system as well as country, region and, if recognisable, the institution of the network; no images or patient data).</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.586 <span class="muted">· 29.11.2026</span></h3>
 <ul>
   <li>The check of finished movies sometimes misread pale coloured text (e.g. the device logo “Aplio i800”) and then wrongly reported “name visible”. It now reads the colour image like the conversion itself – more accurate, also for IDs.</li>
@@ -646,7 +651,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.599 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.607 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
