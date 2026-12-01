@@ -547,16 +547,16 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
 
 <h2 id="ergebnis">What the result looks like</h2>
 <pre>EXAMS
-└── B-Bild MUSTERMANN MANFRED
+└── MUSTERMANN MANFRED 58J
     └── US 15.04.2025 B-Bild
-        ├── T MUSTERMANN MANFRED 15.04.2025 B-Bild 180703175.png   ← still image
-        ├── T MUSTERMANN MANFRED 15.04.2025 B-Bild 180708910.mp4   ← movie
+        ├── T MUSTERMANN MANFRED 58J 15.04.2025 B-Bild 180703175.png   ← still image
+        ├── T MUSTERMANN MANFRED 58J 15.04.2025 B-Bild 180708910.mp4   ← movie
         └── …</pre>
-<p>The file name gives the device manufacturer (here T = Toshiba/Canon), name, age (if the date of birth is known –
-it is missing for the test patient), date, type of examination and time of acquisition. All examinations of a patient
-are in one folder “NAME FIRSTNAME AGE”; ultrasound folders are named after the type: CEUS, Punktion (puncture) or
-B-Bild (B-mode), and the patient folder starts with the type of its ultrasound examinations (CEUS before B-Bild before
-Punktion). The name appears <b>only in the file name, not in the image</b>. Sorted by date, the files appear in the
+<p>The file name gives the device manufacturer (here T = Toshiba/Canon), name, age on the day of the examination (here
+58J = 58 years, J for German “Jahre”; only present if the date of birth is known), date, type of examination and time of
+acquisition. All examinations of a patient are in one folder “NAME FIRSTNAME AGE” (with the switch <b>Folder without
+age</b> just “NAME FIRSTNAME”); ultrasound folders are named after the type: CEUS, Punktion (puncture), Echo
+(echocardiography) or B-Bild (B-mode). The name appears <b>only in the file name, not in the image</b>. Sorted by date, the files appear in the
 order of the examination.</p>
 <figure><img src="../img/win-ergebnis.jpg" alt="Results folder in Windows Explorer"><figcaption>The results folder in Windows Explorer</figcaption></figure>
 
@@ -575,14 +575,14 @@ examining institution if the data name it.</p>
 (unenhanced, arterial, portal venous, venous, delayed; for liver MRI with Primovist up to the hepatobiliary phase) and,
 for MRI, in-phase and opposed-phase. The names are in German, like the rest of the program’s output:</p>
 <pre>EXAMS
-└── MUSTERMANN MANFRED
+└── MUSTERMANN MANFRED 58J
     ├── CT 16.04.2025 Radiologie Musterstadt
-    │   ├── CT MUSTERMANN MANFRED 16.04.2025 Abdomen axial portalvenoes 0,6 mm Weichteil.mp4
-    │   └── CT MUSTERMANN MANFRED 16.04.2025 Thorax koronal KM 1 mm arteriell.mp4
+    │   ├── CT MUSTERMANN MANFRED 58J 16.04.2025 Abdomen axial portalvenoes 0,6 mm Weichteil.mp4
+    │   └── CT MUSTERMANN MANFRED 58J 16.04.2025 Thorax koronal KM 1 mm arteriell.mp4
     └── MR 17.04.2025 Radiologie Musterstadt
-        ├── MR MUSTERMANN MANFRED 17.04.2025 093312 T1 VIBE Dixon tra Opposed-Phase nativ.mp4
-        ├── MR MUSTERMANN MANFRED 17.04.2025 094020 T1 VIBE Dixon tra arteriell.mp4
-        └── MR MUSTERMANN MANFRED 17.04.2025 095136 T1 VIBE Dixon tra 15 min hepatobiliaer.mp4</pre>
+        ├── MR MUSTERMANN MANFRED 58J 17.04.2025 093312 T1 VIBE Dixon tra Opposed-Phase nativ.mp4
+        ├── MR MUSTERMANN MANFRED 58J 17.04.2025 094020 T1 VIBE Dixon tra arteriell.mp4
+        └── MR MUSTERMANN MANFRED 58J 17.04.2025 095136 T1 VIBE Dixon tra 15 min hepatobiliaer.mp4</pre>
 <p>For these data – except for the screen captures from nuclear medicine – <b>nothing in the image is covered</b>: CT, MRI
 and X-ray images do not normally show the name in the image (see <a href="#datenschutz">Data protection</a>).</p>
 
