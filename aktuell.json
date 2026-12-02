@@ -1,7 +1,18 @@
 {
- "version": "3.0.0.607",
+ "version": "3.0.0.618",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.618",
+   "date": "02.12.2026",
+   "items": [
+    "Linux: Doppelklick auf eine Protokollzeile zeigt die Datei markiert im Dateimanager (bisher nur ihr Ordner).",
+    "Der Hinweis über dem Protokoll nennt das eigene System: „im Finder“ (Mac), „im Explorer“ (Windows), „im Dateimanager“ (Linux).",
+    "„Vortrag – reparieren“ erkennt schon reparierte Präsentationen schneller (liest von jedem Film nur noch den Kopf), und große Dateien (alte PowerPoint-Präsentationen, Filme, ZIP für den Versand) werden deutlich schneller eingelesen.",
+    "ZIP für den Versand („Versand – Dateinamen anonymisieren“): auch Ordner über 4 GB ergeben ein gültiges ZIP (bisher unlesbar); Filme und Bilder werden nicht noch einmal gepackt (schneller), und große Dateien brauchen kaum Arbeitsspeicher.",
+    "Windows: Bei einem Benutzernamen mit Umlaut oder anderen Sonderzeichen werden die eigenen Einstellungen (profiles.toml) wieder gefunden."
+   ]
+  },
   {
    "version": "3.0.0.607",
    "date": "01.12.2026",
@@ -398,18 +409,20 @@
    "items": [
     "Kleine Verbesserungen im Hintergrund."
    ]
-  },
-  {
-   "version": "3.0.0.165",
-   "date": "24.10.2026",
-   "items": [
-    "Am Ende jedes Laufs eine Ergebnistabelle mit der benötigten Zeit je Bildart und insgesamt.",
-    "Das Protokoll ist übersichtlicher und nach Bildarten (Ultraschall, CT, MRT …) geordnet.",
-    "In DICOM verpackte PDF-Befunde werden ausgelesen und einsortiert. Zugangsblätter von Bildportalen (mit Zugangscode oder PIN) werden nie übernommen."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.618",
+   "date": "02.12.2026",
+   "items": [
+    "Linux: double-clicking a log line shows the file selected in the file manager (previously only its folder).",
+    "The tip above the log names your own system: “in Finder” (Mac), “in Explorer” (Windows), “in the file manager” (Linux).",
+    "“Presentation – repair” recognises already repaired presentations faster (it now reads only the header of each movie), and large files (old PowerPoint presentations, movies, ZIP for sending) are read much faster.",
+    "ZIP for sending (“Sending – anonymize file names”): folders over 4 GB now give a valid ZIP (previously unreadable); movies and images are not compressed a second time (faster), and large files need hardly any memory.",
+    "Windows: with a user name containing umlauts or other special characters, your own settings (profiles.toml) are found again."
+   ]
+  },
   {
    "version": "3.0.0.607",
    "date": "01.12.2026",
@@ -806,89 +819,80 @@
    "items": [
     "Small improvements in the background."
    ]
-  },
-  {
-   "version": "3.0.0.165",
-   "date": "24.10.2026",
-   "items": [
-    "At the end of each run a results table with the time taken per image type and in total.",
-    "The log is clearer and ordered by image type (ultrasound, CT, MRI …).",
-    "PDF reports packed in DICOM are extracted and sorted in. Access sheets from image portals (with access code or PIN) are never taken over."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/changes.txt",
-   "size": 250394,
-   "sha256": "6e85b86f8fcbb7363dc38a6716c4d311c8cacfd616a4b347e0a0148b71a014d9"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/changes.txt",
+   "size": 258002,
+   "sha256": "303c990241061195903cfdaa03c57c6f68dc5a7bd69649df3cf3b89c883635d2"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Handbuch.pdf",
-   "size": 283286,
-   "sha256": "ab8d228fc3124c313662d6632f6e547cb7a821cefbe451e13eacbe773b565859"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Handbuch.pdf",
+   "size": 283413,
+   "sha256": "41984f1ce86ae2caf8ae424d185b89722479a8189220851350a5a76e3fe6705f"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83514,
-   "sha256": "76f8acb81dbfae595f7ce027199a2a8885c33f56b2d7c39c43c596a687062c96"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83745,
+   "sha256": "24c8691a88a3d715060e89f33f8a3c8893b4f5bfd60d5b0893b5ecb76066749a"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61270536,
-   "sha256": "2e256b6c5b6be1c106e4cf472b803035408027fc9ce2fa305794f8484564207b"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61356552,
+   "sha256": "7cfccf734ebf45ae094e1f74c5d1d36368114095762aae832c63534ad24694e5"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63433208,
-   "sha256": "7b420ebeef76b5344d9e2d8cae7b23bcc92b7f667d17a8edccb1300fe5974d17"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63523320,
+   "sha256": "d781ea7e8fc39af5931fa0fa52dc9a8991e1961fc40ea9e7c83aaae6b614346d"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-macOS.pkg",
-   "size": 99289044,
-   "sha256": "cb21cdbd136717017a8df1a4c68274c193c89c74eeb9056c278eca8663f5ccc5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-macOS.pkg",
+   "size": 99260414,
+   "sha256": "a1f4a05dfa29bec7195ff49e93f15c3e07d17f92045c4adf892008f134a97df9"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Manual.pdf",
-   "size": 277006,
-   "sha256": "1e71c582a2bc8de1c64f8f084767a0a5bbc7847cda465a49f501f4558e85367b"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Manual.pdf",
+   "size": 277111,
+   "sha256": "c7ffb2cd9427f02504a994f372fbb20487396e1bd6fa48878aa3121cbe8545fb"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Neuerungen.pdf",
-   "size": 67981,
-   "sha256": "3c8a4fb971e1322825b6ab49aa6f6b9320f812d5bf373782f8a094532486c2bb"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Neuerungen.pdf",
+   "size": 67966,
+   "sha256": "062fdf96797ef6a8f80ebf7051f627f173c32cab9ec7020bed9e363f08d5149b"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82377,
-   "sha256": "ded0b31c63857731133e6fc4ccdbb5c16b62bbb8115aab584cbaae88faf9c9d2"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82583,
+   "sha256": "8683505026381d2a587f979ff467b85d3fa3d3df896ea4b38da7d47c1e9fe0f4"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Whats-New.pdf",
-   "size": 67020,
-   "sha256": "c9bb794daf9c3da4975e8225f5a10be627663daecefa9a3098637b48c2b98848"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Whats-New.pdf",
+   "size": 67018,
+   "sha256": "615b39dc8068b2c8758870cf0ab65add0e7fba4404ba16a2d6e25c6075196447"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59402379,
-   "sha256": "4bb5a76059c4600e092c24cca31158e9eaa0aeb5f4863bcb57130a92670c9b33"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59542205,
+   "sha256": "5c834ae3da54ddc971a39a907526651aea79b5c254818b329258a8aeced3e3d1"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.607/DICOM-Converter-Windows-Setup.exe",
-   "size": 45242476,
-   "sha256": "09677ce2ba4dee0a6b40eb8aea1ad0ddd708ad23e747a2a27e0bf59fad134f44"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.618/DICOM-Converter-Windows-Setup.exe",
+   "size": 45310482,
+   "sha256": "bc1ec9dd9950c1a294744ba59ce6032a6bf6cdc94bb195bf8b56320fe07de29e"
   }
  ]
 }

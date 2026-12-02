@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.607 · as of 02.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.618 · as of 02.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.607 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.618 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,14 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.618 <span class="muted">· 02.12.2026</span></h3>
+<ul>
+  <li>Linux: double-clicking a log line shows the file selected in the file manager (previously only its folder).</li>
+  <li>The tip above the log names your own system: “in Finder” (Mac), “in Explorer” (Windows), “in the file manager” (Linux).</li>
+  <li>“Presentation – repair” recognises already repaired presentations faster (it now reads only the header of each movie), and large files (old PowerPoint presentations, movies, ZIP for sending) are read much faster.</li>
+  <li>ZIP for sending (“Sending – anonymize file names”): folders over 4 GB now give a valid ZIP (previously unreadable); movies and images are not compressed a second time (faster), and large files need hardly any memory.</li>
+  <li>Windows: with a user name containing umlauts or other special characters, your own settings (profiles.toml) are found again.</li>
+</ul>
 <h3>Version 3.0.0.607 <span class="muted">· 01.12.2026</span></h3>
 <ul>
   <li>Linux: If the program window is enlarged during a conversion (e.g. maximised), the last log lines no longer appear twice.</li>
@@ -123,11 +131,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>An ID attached to a date (“01/08/13:112152”) no longer counts as the examination date when anonymising afterwards – the file name gets the right date and no wrong age.</li>
   <li>Enlarged device images (e.g. screenshots, or enlarged when inserted into a presentation) are recognised and covered when anonymising afterwards and when repairing presentations; the image keeps its full size.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.593 <span class="muted">· 29.11.2026</span></h3>
 <ul>
   <li>On computers with 8–9 cores (e.g. MacBook Air or Mac mini with an M chip) the DICOM-Converter now converts six instead of four files at the same time – about 5 % faster in the test, about 10 % under sustained load.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.589 <span class="muted">· 29.11.2026</span></h3>
 <ul>
   <li>Installing a new version from the program window is counted by the website (version numbers, system as well as country, region and, if recognisable, the institution of the network; no images or patient data).</li>
@@ -651,7 +659,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.607 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.618 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
