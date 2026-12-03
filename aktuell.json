@@ -1,7 +1,15 @@
 {
- "version": "3.0.0.622",
+ "version": "3.0.0.626",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.626",
+   "date": "03.12.2026",
+   "items": [
+    "„Filme – zusammensetzen“ setzt jeden Film nur noch einmal zusammen: Bisher entstand derselbe Film aus MP4-Dateien bis zu achtmal hintereinander unter zwei wechselnden Namen. Der Zielname trägt keine Uhrzeit mehr.",
+    "Reihenfolge von Hand: Außer 1, 2, 3 und a, b, c versteht „Filme – zusammensetzen“ jetzt auch 0, 1, 2, 01, 02, 1a, 1b, Leber 1, Leber 2, Leber_01, Leber (1), Leber a, Leber I, II, 1 Leber, 1. Leber, a) Leber und Finder-Kopien (Leber, Leber 2, Leber 3) – mehrere Reihen in einem Ordner ergeben je einen Film, 10 kommt nach 9. Filme verschiedener Größe werden eingepasst statt ausgelassen, ein zweiter Lauf ersetzt das eigene Ergebnis, eine doppelte Nummer wird gemeldet, und die Meldungen sind deutsch."
+   ]
+  },
   {
    "version": "3.0.0.622",
    "date": "03.12.2026",
@@ -397,22 +405,17 @@
     "CT, MRT, Röntgen und andere: Im Untersuchungsordner steht die untersuchende Einrichtung, z. B. „MR 12.12.2025 Praxis Beispiel“.",
     "Behoben: Einzelne CT- und MRT-Serien mit nicht quadratischen Bildpunkten wurden als MP4 nicht umgewandelt."
    ]
-  },
-  {
-   "version": "3.0.0.223",
-   "date": "27.10.2026",
-   "items": [
-    "Filme werden jetzt überall als MP4 in hoher Qualität gespeichert: etwa halb so groß wie bisher und auf jedem Gerät abspielbar. Das alte Format von Version 2 gibt es weiter unter Filmformat „mjpeg (mov)“.",
-    "Neu (nur Mac): „Alte Keynotes reparieren …“ – Präsentationen mit alten Filmen werden kleiner und laufen wieder überall; ein Bericht nennt die Foliennummern.",
-    "Neu: „Alte Filme in MP4 umwandeln (Platz sparen) …“ für ganze Ordner – nennt vorher Ersparnis und Dauer.",
-    "„Filme reparieren“ setzt alte QuickTime-Filme aus mehreren Teilen richtig zusammen – jetzt auch unter Windows.",
-    "In MP4-Filmen lässt sich flüssig vor- und zurückspulen.",
-    "Anonymisierung im Bild noch genauer, die Abdeckungen so knapp wie möglich.",
-    "Die Werkzeuge lassen Keynote-Präsentationen, die Fotos-Mediathek und andere Pakete in Ruhe."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.626",
+   "date": "03.12.2026",
+   "items": [
+    "“Movies – join” now joins each movie only once: previously the same movie made of MP4 files was built up to eight times in a row under two alternating names. The target name no longer contains a time.",
+    "Order by hand: besides 1, 2, 3 and a, b, c, “Movies – join” now also understands 0, 1, 2, 01, 02, 1a, 1b, Liver 1, Liver 2, Liver_01, Liver (1), Liver a, Liver I, II, 1 Liver, 1. Liver, a) Liver and Finder copies (Liver, Liver 2, Liver 3) – several series in one folder give one movie each, 10 comes after 9. Movies of different size are fitted instead of skipped, a second run replaces its own result, a duplicate number is reported, and the messages are translated."
+   ]
+  },
   {
    "version": "3.0.0.622",
    "date": "03.12.2026",
@@ -808,93 +811,80 @@
     "CT, MRI, X-ray and others: the examination folder contains the examining institution, e.g. “MR 12.12.2025 Praxis Beispiel”.",
     "Fixed: some CT and MRI series with non-square pixels were not converted to MP4."
    ]
-  },
-  {
-   "version": "3.0.0.223",
-   "date": "27.10.2026",
-   "items": [
-    "Movies are now saved everywhere as MP4 in high quality: about half the size as before and playable on any device. The old format of version 2 is still available under movie format “mjpeg (mov)”.",
-    "New (Mac only): “Alte Keynotes reparieren …” (repair old Keynotes) – presentations with old movies become smaller and run everywhere again; a report names the slide numbers.",
-    "New: “Alte Filme in MP4 umwandeln (Platz sparen) …” (convert old movies to MP4, save space) for whole folders – states the saving and duration beforehand.",
-    "“Filme reparieren” (repair movies) correctly assembles old QuickTime movies made of several parts – now also on Windows.",
-    "In MP4 movies you can scrub forwards and backwards smoothly.",
-    "Anonymization in the image even more precise, the masks as tight as possible.",
-    "The tools leave Keynote presentations, the Photos library and other packages alone."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/changes.txt",
-   "size": 261347,
-   "sha256": "115c7d6718e3be45637d8c90b735ffbbe765eb8be44b7fd97c34382a3e8e510b"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/changes.txt",
+   "size": 264605,
+   "sha256": "96412db682f438e70ba556b426f94d6de5463e8df11a29d6de17cb36c26fa6f4"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Handbuch.pdf",
-   "size": 283588,
-   "sha256": "375a7b3fbb8b118b14d80f97a39f52ea0aac7c7c33a3b19fd4369708a61e3e40"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Handbuch.pdf",
+   "size": 285212,
+   "sha256": "f6753229f1538c4c42bce10100394deff19188e79d8b041817bf6f56fcc23f83"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83434,
-   "sha256": "67789c7c4bf8c11f5e920025ceeb7bb4411515482eb4d6f4998f1789e1891745"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83436,
+   "sha256": "b87ce709675004abbd09c25a479fbf130aefe416068f2d77d824f5f080bfa92f"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61409800,
-   "sha256": "c708f94d58abb740638a3517f0c135121ca846bee67fd32f9e2e4414bb344b34"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61401608,
+   "sha256": "9c1a213d841cd29cdc9103e77fc0f991e87f3b8d09f2085732e28db89046b1e3"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63572472,
-   "sha256": "78fb1441d8f1f4bf2eb473d669c144b64def7cb13f345fea4d63d1c6e69b9405"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63617528,
+   "sha256": "439a9e76514ab10c9b253150ad4bbfee33174368708d68fcfb0d4bc1dec3b69d"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-macOS.pkg",
-   "size": 99371523,
-   "sha256": "3d2092f351b17574abcccb79345d5104f4ce8b3290ceb8c7cdfdbf6a36f0f2b0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-macOS.pkg",
+   "size": 99524612,
+   "sha256": "24fa4ed7345d593e2c90f61de27d097e378dfe0f927a043147407b89fe70748a"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Manual.pdf",
-   "size": 277333,
-   "sha256": "781f0728d8714339f8eeaa79cb9f715fb51d7b610296c2a9a4e72c83ce7a606d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Manual.pdf",
+   "size": 278863,
+   "sha256": "cd3f78ba0d32532f9cf95053577bcebc79e891c46b8c589e49cab1cfe6181875"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Neuerungen.pdf",
-   "size": 68013,
-   "sha256": "9c94162a9e94bfb8f3f2d1cd1097aee0b5b224a5e7f9e854c4a09d9c19eee00a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Neuerungen.pdf",
+   "size": 68824,
+   "sha256": "a7d23cf28a85ba19d15f1d48658a97d3025471e61cbfb868083d76304c0f62d4"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82282,
-   "sha256": "55a81233011dba2c8d7415874a332800d4827b33161e6c2258fbfa2390212a8a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82286,
+   "sha256": "00002520c2ecaac7c791550983377ef94bd93f8b52a37e97b00eeb4a31a98a76"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Whats-New.pdf",
-   "size": 66957,
-   "sha256": "291de787cc9205fc903847efd2bfd48aee990300ecd7d09f7413e198137782ae"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Whats-New.pdf",
+   "size": 67747,
+   "sha256": "25178abc3d2615f3f162bb0741ddd36df93b0801b2397502b4537237bda1af7d"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59585465,
-   "sha256": "fff0d5955c93f01c9fad4edeeb828dbd2c6c0de86f231cf00410dd491e075bce"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59636754,
+   "sha256": "66ed445876cea7a5980ffeb8b06ec13084abbbebd98db76d6fd4a27680f9be03"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.622/DICOM-Converter-Windows-Setup.exe",
-   "size": 45341239,
-   "sha256": "a4e5bbc7f229089cc750b40542c0bbc7e952c9703af09febb9ad7ee59c5c204c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.626/DICOM-Converter-Windows-Setup.exe",
+   "size": 45385739,
+   "sha256": "3a1cbb20e9632ab6f49e45a170d63ba581ae9c02aa7da3b171c03719fc3d29d3"
   }
  ]
 }

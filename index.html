@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.622 · Stand 03.12.2026 · für macOS, Windows und Linux</p>
+<p class="muted">Version 3.0.0.626 · Stand 03.12.2026 · für macOS, Windows und Linux</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -103,7 +103,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   
 </div>
 <p class="muted">Mac ab macOS 11 (Apple Silicon und Intel), von Apple signiert · Windows 10 oder 11 (64 Bit) · Linux (x64; für ARM-Rechner: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage für ARM</a>) · <a href="#voraussetzungen">Systemvoraussetzungen</a></p>
-<p class="muted">Version 3.0.0.622 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.626 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>Der DICOM-Converter ist kostenlos. Seine Weiterentwicklung kostet aber Geld – für das Apple-Entwicklerprogramm (damit der Mac das Programm ohne Warnung startet) und für den KI-Assistenten Claude, mit dem er entwickelt wird. Über eine Unterstützung freue ich mich sehr.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Unterstützen mit PayPal</a>
@@ -111,6 +111,11 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 
 
 <h2 id="neu">Neu in den letzten Versionen</h2>
+<h3>Version 3.0.0.626 <span class="muted">· 03.12.2026</span></h3>
+<ul>
+  <li>„Filme – zusammensetzen“ setzt jeden Film nur noch einmal zusammen: Bisher entstand derselbe Film aus MP4-Dateien bis zu achtmal hintereinander unter zwei wechselnden Namen. Der Zielname trägt keine Uhrzeit mehr.</li>
+  <li>Reihenfolge von Hand: Außer <code>1, 2, 3</code> und <code>a, b, c</code> versteht „Filme – zusammensetzen“ jetzt auch <code>0, 1, 2</code>, <code>01, 02</code>, <code>1a, 1b</code>, <code>Leber 1, Leber 2</code>, <code>Leber_01</code>, <code>Leber (1)</code>, <code>Leber a</code>, <code>Leber I, II</code>, <code>1 Leber</code>, <code>1. Leber</code>, <code>a) Leber</code> und Finder-Kopien (<code>Leber, Leber 2, Leber 3</code>) – mehrere Reihen in einem Ordner ergeben je einen Film, 10 kommt nach 9. Filme verschiedener Größe werden eingepasst statt ausgelassen, ein zweiter Lauf ersetzt das eigene Ergebnis, eine doppelte Nummer wird gemeldet, und die Meldungen sind deutsch.</li>
+</ul>
 <h3>Version 3.0.0.622 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>„Versand – Dateinamen anonymisieren“ entfernt den Patientennamen jetzt zuverlässig: bei allen Geräten, Röntgen, CT und MRT (bisher oft nur bei Toshiba/Canon), mit und ohne Alter, mit Patientennummer, mehreren Vornamen und Titeln – auch aus den Ordnernamen. Mitgenommen werden nur Bilder und Filme (Befunde und Listen tragen Namen im Inhalt). Bleibt doch ein Teil des Namens stehen, meldet der DICOM-Converter das und packt kein ZIP.</li>
@@ -124,12 +129,12 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   <li>ZIP für den Versand („Versand – Dateinamen anonymisieren“): auch Ordner über 4 GB ergeben ein gültiges ZIP (bisher unlesbar); Filme und Bilder werden nicht noch einmal gepackt (schneller), und große Dateien brauchen kaum Arbeitsspeicher.</li>
   <li>Windows: Bei einem Benutzernamen mit Umlaut oder anderen Sonderzeichen werden die eigenen Einstellungen (profiles.toml) wieder gefunden.</li>
 </ul>
+<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.607 <span class="muted">· 01.12.2026</span></h3>
 <ul>
   <li>Linux: Wird das Programmfenster während einer Umwandlung vergrößert (z. B. maximiert), stehen die letzten Protokollzeilen nicht mehr doppelt da.</li>
   <li>Linux: Das Fortschrittsfenster (Rechtsklick) hat eine kleinere Schrift wie unter Windows – die Ergebnistabelle passt wieder ganz hinein.</li>
 </ul>
-<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.599 <span class="muted">· 01.12.2026</span></h3>
 <ul>
   <li>Windows: „Im Ordner zeigen“ (Sichtprüfung, Hinweis auf neue Geräte, Protokoll) öffnet wieder den Explorer und markiert die Datei.</li>
@@ -663,7 +668,7 @@ Weiterentwicklung unterstützen möchte, kann das gern über
 
 
 <p class="muted" style="margin-top:3em">Alle Bilder auf dieser Seite zeigen Testpatienten („Mustermann“), keine echten Patientendaten.<br>
-DICOM-Converter 3.0.0.622 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.626 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
