@@ -238,7 +238,7 @@
   prepared there, the movie is made outside afterwards – see stage&nbsp;6.</p>
 
   <h3>Log and side effects in file order</h3>
-  <p>Anything that only takes effect at the end of the run – PDF destinations, samples, folder date and Finder tags, glue candidates – is
+  <p>Anything that only takes effect at the end of the run – PDF destinations, samples, folder date and Finder tags, loops to join – is
   collected by each file in a <code>FileRecord</code> of its own, as are its log lines (captured with <code>log::Capture</code>). The
   main thread commits the records in file order (<code>commit</code>). That is why the log and the counters are identical line for
   line as well.</p>
@@ -341,8 +341,8 @@
   pattern and was not measured separately. <code style="white-space:nowrap">--jobs</code> in the terminal sets the number.</p>
 
   <footer>Checked on the entire test collection (6.5&nbsp;GB, 758 outputs): old version = one after the other = at the same time, also
-  with glue and the anonymization check, in the Windows VM and in the Intel part under Rosetta. All test data: 326&nbsp;s → 197&nbsp;s;
-  with glue and check 919&nbsp;s → 409&nbsp;s.</footer>
+  with joining and the anonymization check, in the Windows VM and in the Intel part under Rosetta. All test data: 326&nbsp;s → 197&nbsp;s;
+  with joining and check 919&nbsp;s → 409&nbsp;s.</footer>
   <p class="label" style="margin-top:1.5rem"><a href="./">DICOM-Converter</a> · <a href="dicom-to-dicom.html">DICOM to DICOM: what exactly happens</a> · <a href="legal.html#impressum">Legal notice</a> · <a href="legal.html#datenschutz">Privacy policy</a></p>
 </main>
 </body>

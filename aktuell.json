@@ -1,7 +1,20 @@
 {
- "version": "3.0.0.636",
+ "version": "3.0.0.643",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.643",
+   "date": "04.12.2026",
+   "items": [
+    "„Vortrag – reparieren“ ist ein Mehrfaches schneller: Filme und Bilder einer Präsentation werden gleichzeitig bearbeitet. Eine PowerPoint-Präsentation mit 23 Filmen und 96 Bildern ist jetzt in etwa 40 Sekunden fertig statt in 3½ Minuten.",
+    "„Filme – nachträglich anonymisieren“: Mehrere Filme werden jetzt gleichzeitig bearbeitet und jeder einzelne etwas schneller erkannt – ein Testordner mit 23 Filmen ist in 18 statt 55 Sekunden fertig.",
+    "Filme zusammenfügen heißt jetzt überall gleich: Im Terminal gilt für „convert“, „receive“ und „anonymize-video“ der Schalter --join (bisher --glue bzw. -g und --join-per-day), die Rückfrage beim Rechtsklick heißt --ask-join und der Parameter bei „Filme – nachträglich anonymisieren“ im Reiter „Werkzeuge“ lautet „join“. Die alten Namen gibt es nicht mehr. Die gemerkte Antwort auf die Rückfrage bleibt erhalten.",
+    "Damit es nicht mit --join verwechselt wird, heißt der Terminal-Befehl hinter „Filme – zusammensetzen“ jetzt concat statt join.",
+    "„Filme – nachträglich anonymisieren“ mit Zusammenfügen: Schon umgewandelte Toshiba-/Canon-Filme mit dem Patienten im Namen werden jetzt wie beim Umwandeln benannt („T MUSTERMANN MANFRED 54J 13.05.2024 B-Bild“ statt „T 13.05.2024“). Bisher gingen solche Filme dabei verloren: Die Originale lagen in „zum Löschen“, ein zusammengefügter Film entstand nicht.",
+    "Windows: Ist noch die alte Fassung 1 oder 2 installiert, bietet das Programmfenster beim Start an, sie zu entfernen. Ihre Einträge unter „Senden an“ wandelten sonst weiter mit der alten Version um (Filme als MOV). Bisher fragte nur das Setup einmal danach, ein Update aus dem Programm nie.",
+    "Windows, „Vortrag – in Präsentation einfügen“: Lässt sich eine Datei nicht einfügen, nennt die Meldung jetzt auch den Schritt, an dem es scheiterte, und Einzelheiten stehen in der Datei „In PowerPoint einfuegen - Fehler.txt“ im Einstellungsordner – zum Weiterschicken bei der Fehlersuche."
+   ]
+  },
   {
    "version": "3.0.0.636",
    "date": "04.12.2026",
@@ -387,24 +400,22 @@
     "„Alte Keynotes reparieren“: Das Protokoll nennt zu jedem Film und Bild die Folie und ist kürzer; ein beschädigtes Bild bricht die Reparatur einer Präsentation nicht mehr ab.",
     "Übersichtlichere Filmformate im Programmfenster: „MP4 – hohe / mittlere / geringe Qualität“ und „MOV – MJPEG wie Version 2“. Nahezu verlustfreies MOV, AVI und WMV gibt es nur noch im Terminal (--preset)."
    ]
-  },
-  {
-   "version": "3.0.0.248",
-   "date": "29.10.2026",
-   "items": [
-    "Linux: Die Ergebnisse landen wie auf Mac und Windows im Ordner „EXAMS“ auf dem Schreibtisch (deutsch „Schreibtisch“), auch über das Rechtsklick-Menü.",
-    "„Alte Keynotes reparieren“: übersichtliches Protokoll – welche Präsentation, welcher Film (z. B. „Film 3/24“) und was damit geschehen ist; keine technischen Meldungen mehr.",
-    "„Alte Keynotes reparieren“: Reparierte Präsentationen heißen immer „… (repariert)“ und werden bei einem neuen Durchgang übersprungen – ein abgebrochener Durchgang lässt sich einfach neu starten.",
-    "Behoben: Bei Philips-Filmen, deren alte Abdeckung ersetzt wird, wurde das PHILIPS-Logo mit abgedeckt.",
-    "Linux: Das Rechtsklick-Menü enthält nur noch dieselben Einträge wie auf Mac und Windows.",
-    "Behoben (Linux): Die Einträge im Rechtsklick-Menü zeigten statt des Fortschrittsfensters nur eine Fehlermeldung, und das Fortschrittsfenster blieb nach dem Ende auf „Läuft …“ stehen.",
-    "Film beschleunigen, Beschneiden, In MP4 umwandeln und das Aufräumen leerer bzw. „zum Löschen“-Ordner gibt es nur noch im Terminal (dicomconverter), nicht mehr im Programmfenster – die Auswahl ist übersichtlicher.",
-    "Behoben: „Abbrechen“ im Fortschrittsfenster beendete auf Mac und Linux hängende Vorgänge nicht.",
-    "Behoben: Große Fotos (z. B. 4K-Aufnahmen eines Bildschirms) in Präsentationen oder Ordnern hielten die Erkennung des Ultraschallgeräts stundenlang auf."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.643",
+   "date": "04.12.2026",
+   "items": [
+    "“Lecture – repair” is several times faster: the movies and images of a presentation are processed at the same time. A PowerPoint presentation with 23 movies and 96 images is now done in about 40 seconds instead of 3½ minutes.",
+    "“Movies – anonymize afterwards”: several movies are now processed at the same time, and each one is recognised a little faster – a test folder with 23 movies is done in 18 instead of 55 seconds.",
+    "Joining movies now has the same name everywhere: in the terminal, “convert”, “receive” and “anonymize-video” use the switch --join (previously --glue or -g and --join-per-day), the question on right-click is --ask-join, and the parameter for “Movies – anonymize afterwards” on the Tools tab is “join”. The old names no longer exist. The remembered answer to the question is kept.",
+    "So that it is not confused with --join, the terminal command behind “Movies – join” is now called concat, and the menu entry “Movies – concatenate”.",
+    "“Movies – anonymize afterwards” with joining: already converted Toshiba/Canon movies with the patient in the name are now named as when converting (“T MUSTERMANN MANFRED 54J 13.05.2024 B-Bild” instead of “T 13.05.2024”). Until now such movies were lost in the process: the originals were in “zum Löschen”, but no joined movie was created.",
+    "Windows: if the old version 1 or 2 is still installed, the program window offers to remove it at startup. Its “Send to” entries would otherwise keep converting with the old version (movies as MOV). So far only the setup asked about it once, an update from within the program never did.",
+    "Windows, “Lecture – insert into presentation”: if a file cannot be inserted, the message now also names the step that failed, and details are written to the file “In PowerPoint einfuegen - Fehler.txt” in the settings folder – to pass on when tracking down the problem."
+   ]
+  },
   {
    "version": "3.0.0.636",
    "date": "04.12.2026",
@@ -790,95 +801,80 @@
     "“Alte Keynotes reparieren” (repair old Keynotes): the log names the slide for every movie and image and is shorter; a damaged image no longer aborts the repair of a presentation.",
     "Clearer movie formats in the program window: “MP4 – hohe / mittlere / geringe Qualität” (high / medium / low quality) and “MOV – MJPEG wie Version 2” (as in version 2). Nearly lossless MOV, AVI and WMV are now only available in the terminal (--preset)."
    ]
-  },
-  {
-   "version": "3.0.0.248",
-   "date": "29.10.2026",
-   "items": [
-    "Linux: as on Mac and Windows, the results go into the folder “EXAMS” on the desktop (in German “Schreibtisch”), also via the context menu.",
-    "“Alte Keynotes reparieren”: a clear log – which presentation, which movie (e.g. “Film 3/24”) and what happened to it; no more technical messages.",
-    "“Alte Keynotes reparieren”: repaired presentations are always called “… (repariert)” and are skipped in a new pass – a canceled pass can simply be restarted.",
-    "Fixed: with Philips movies whose old cover is replaced, the PHILIPS logo was covered as well.",
-    "Linux: the context menu now only contains the same entries as on Mac and Windows.",
-    "Fixed (Linux): the entries in the context menu showed only an error message instead of the progress window, and the progress window stayed at “Läuft …” (running) after the end.",
-    "Speeding up movies, cropping, converting to MP4 and cleaning up empty or “zum Löschen” folders are now only available in the terminal (dicomconverter), no longer in the program window – the selection is clearer.",
-    "Fixed: “Abbrechen” (cancel) in the progress window did not end hanging operations on Mac and Linux.",
-    "Fixed: large photos (e.g. 4K captures of a screen) in presentations or folders held up the recognition of the ultrasound machine for hours."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/changes.txt",
-   "size": 273308,
-   "sha256": "c8a1267df6cff0e4280cac3d729263aa5e9e74dea8cc567d41868bafb680c89f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/changes.txt",
+   "size": 280859,
+   "sha256": "45b76436a3d2ae79d0f2bce3d20c0fc1dbb426f3faf45b2e54124cb6fb81e813"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Handbuch.pdf",
-   "size": 285371,
-   "sha256": "13980193ad3aa2065f1374f6f360bdcb28ed9e3ec0d8ebbe2a2460df59306dee"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Handbuch.pdf",
+   "size": 285679,
+   "sha256": "7805c1d00936f1c0d0814d54c150a65550283c9f0cbddfb3e1feef711eef551f"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83430,
-   "sha256": "6dddb5a9802019cee29db4639a0b9c12b37d3bb24385863baa61cd0e31cf6c68"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83531,
+   "sha256": "a70a1d87888cd0be68cde4ef82196081c7a1a6b0103a11289001248bc9f0b9f8"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61409800,
-   "sha256": "b6d5cb182ee9ee6b11b09b1eed5b41270a8104b23f9d230acda32528edc22b92"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61417992,
+   "sha256": "53013dd086bacabba5f62ae59629504bbab3cc6d6156549c1e84c65c2ab80206"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63650296,
-   "sha256": "bec6d0f8b859b2c068488c4c6bc877fb3c586786be3f2b6e7258a47451be83e3"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63691256,
+   "sha256": "7aa9d9847fe45cb0cd9d7476807a1365ecc17e62603bd51d8eda39b95c73d043"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-macOS.pkg",
-   "size": 99605129,
-   "sha256": "e8b51c2e80a5fd669ae72ccc58f269eff107d64760ab9841138797273ad1df55"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-macOS.pkg",
+   "size": 99700506,
+   "sha256": "0ba49462d9522179b25e0646991c29071ebdd8f93d5c9d4834f854812d9685e2"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Manual.pdf",
-   "size": 278943,
-   "sha256": "86e74cf00fda270212f1c1be429ee8e005f0f8de5d34b9b02b02a319f33fa3d5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Manual.pdf",
+   "size": 279325,
+   "sha256": "446589ddf399448a7f0cddb519a23802d4d6a8df5938d0988e2ee204679ed0d3"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Neuerungen.pdf",
-   "size": 68824,
-   "sha256": "1b302ea0db2ca1d631df3ff15895d4a1cd742c8ee5113dc5ff187633c9ed2f75"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Neuerungen.pdf",
+   "size": 68818,
+   "sha256": "0e7b5b3909dae7ae15c57e74f0203b567ebabf5a17fdaf7f012ad6ef61950dcc"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82279,
-   "sha256": "aae09eaf10a3886c2c334512898bfeb385189fe66d5c5c04a7e7ba9cd37f876f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82212,
+   "sha256": "0bee05d1b01d37636dde69aa1cea2eb4abb4d8937fbcb9e74643915a46f357f1"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Whats-New.pdf",
-   "size": 67745,
-   "sha256": "3cba89c5c381ead9690961d7a2bb5d8cfce6af4edf4e5b9a68021970764387bc"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Whats-New.pdf",
+   "size": 67744,
+   "sha256": "c25b27512c763e969fea407be34c78cdb4238e637e1ed8315bc1b9389697d8e1"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59673031,
-   "sha256": "7ad2a3af7b4ff04af6eb90469211f63af92ced4a9cf124c0bf560d108ba005e6"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59719198,
+   "sha256": "233420eb6046724d8fc7c90abc1ee92f2c494364ebd19dde686206df6740ee77"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.636/DICOM-Converter-Windows-Setup.exe",
-   "size": 45404583,
-   "sha256": "e841514e913514761499b9947a037ae398577b78d428a05ba6a5c942e563df9c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Windows-Setup.exe",
+   "size": 45439331,
+   "sha256": "ceeec9f4dc0ef6d0490e08dce8605dbc7e8d99ac722f633a71b4db22158d5b79"
   }
  ]
 }

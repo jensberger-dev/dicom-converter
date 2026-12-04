@@ -237,7 +237,7 @@
   noch die Serie vorbereitet, der Film entsteht danach außerhalb – siehe Stufe&nbsp;6.</p>
 
   <h3>Protokoll und Nebeneffekte in Dateireihenfolge</h3>
-  <p>Was erst am Ende des Laufs wirkt – PDF-Ziele, Proben, Ordnerdatum und Finder-Tags, Glue-Kandidaten – sammelt jede Datei in einem eigenen
+  <p>Was erst am Ende des Laufs wirkt – PDF-Ziele, Proben, Ordnerdatum und Finder-Tags, Loops zum Zusammenfügen – sammelt jede Datei in einem eigenen
   <code>FileRecord</code>, ebenso ihre Protokollzeilen (abgefangen mit <code>log::Capture</code>). Der Hauptthread schreibt die Records in
   Dateireihenfolge fest (<code>commit</code>). Deshalb sind auch Protokoll und Zähler zeilengleich.</p>
 
@@ -339,8 +339,8 @@
   bei 8–9 Kernen bis 3.0.0.589 noch 4); darunter wandelt er nacheinander um. Die Stufe für 4–5 Kerne ist nach demselben Muster gewählt,
   nicht eigens gemessen. <code style="white-space:nowrap">--jobs</code> im Terminal legt die Zahl fest.</p>
 
-  <footer>Geprüft auf dem gesamten Testbestand (6,5&nbsp;GB, 758 Ausgaben): alte Version = nacheinander = gleichzeitig, auch mit Glue und
-  Anonymisierungsprüfung, in der Windows-VM und im Intel-Teil unter Rosetta. Alle Testdaten: 326&nbsp;s → 197&nbsp;s; mit Glue und Prüfung
+  <footer>Geprüft auf dem gesamten Testbestand (6,5&nbsp;GB, 758 Ausgaben): alte Version = nacheinander = gleichzeitig, auch mit Zusammenfügen und
+  Anonymisierungsprüfung, in der Windows-VM und im Intel-Teil unter Rosetta. Alle Testdaten: 326&nbsp;s → 197&nbsp;s; mit Zusammenfügen und Prüfung
   919&nbsp;s → 409&nbsp;s.</footer>
   <p class="label" style="margin-top:1.5rem"><a href="./">DICOM-Converter</a> · <a href="dicom-dicom.html">DICOM zu DICOM: Was genau passiert</a> · <a href="rechtliches.html#impressum">Impressum</a> · <a href="rechtliches.html#datenschutz">Datenschutz</a></p>
 </main>

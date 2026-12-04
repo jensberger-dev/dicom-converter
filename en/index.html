@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.636 · as of 04.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.643 · as of 04.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.636 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.643 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,16 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.643 <span class="muted">· 04.12.2026</span></h3>
+<ul>
+  <li>“Lecture – repair” is several times faster: the movies and images of a presentation are processed at the same time. A PowerPoint presentation with 23 movies and 96 images is now done in about 40 seconds instead of 3½ minutes.</li>
+  <li>“Movies – anonymize afterwards”: several movies are now processed at the same time, and each one is recognised a little faster – a test folder with 23 movies is done in 18 instead of 55 seconds.</li>
+  <li>Joining movies now has the same name everywhere: in the terminal, “convert”, “receive” and “anonymize-video” use the switch <code>--join</code> (previously <code>--glue</code> or <code>-g</code> and <code>--join-per-day</code>), the question on right-click is <code>--ask-join</code>, and the parameter for “Movies – anonymize afterwards” on the Tools tab is “join”. The old names no longer exist. The remembered answer to the question is kept.</li>
+  <li>So that it is not confused with <code>--join</code>, the terminal command behind “Movies – join” is now called <code>concat</code>, and the menu entry “Movies – concatenate”.</li>
+  <li>“Movies – anonymize afterwards” with joining: already converted Toshiba/Canon movies with the patient in the name are now named as when converting (“T MUSTERMANN MANFRED 54J 13.05.2024 B-Bild” instead of “T 13.05.2024”). Until now such movies were lost in the process: the originals were in “zum Löschen”, but no joined movie was created.</li>
+  <li>Windows: if the old version 1 or 2 is still installed, the program window offers to remove it at startup. Its “Send to” entries would otherwise keep converting with the old version (movies as MOV). So far only the setup asked about it once, an update from within the program never did.</li>
+  <li>Windows, “Lecture – insert into presentation”: if a file cannot be inserted, the message now also names the step that failed, and details are written to the file “In PowerPoint einfuegen - Fehler.txt” in the settings folder – to pass on when tracking down the problem.</li>
+</ul>
 <h3>Version 3.0.0.636 <span class="muted">· 04.12.2026</span></h3>
 <ul>
   <li>Canon Aplio i-series: the cine bar at the bottom right (“▬▬▼ # 17”) is now also covered when the banner at the top is cropped off.</li>
@@ -121,12 +131,12 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>“Movies – join” now joins each movie only once: previously the same movie made of MP4 files was built up to eight times in a row under two alternating names. The target name no longer contains a time.</li>
   <li>Order by hand: besides <code>1, 2, 3</code> and <code>a, b, c</code>, “Movies – join” now also understands <code>0, 1, 2</code>, <code>01, 02</code>, <code>1a, 1b</code>, <code>Liver 1, Liver 2</code>, <code>Liver_01</code>, <code>Liver (1)</code>, <code>Liver a</code>, <code>Liver I, II</code>, <code>1 Liver</code>, <code>1. Liver</code>, <code>a) Liver</code> and Finder copies (<code>Liver, Liver 2, Liver 3</code>) – several series in one folder give one movie each, 10 comes after 9. Movies of different size are fitted instead of skipped, a second run replaces its own result, a duplicate number is reported, and the messages are translated.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.622 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>“Sending – anonymize file names” now reliably removes the patient name: for all devices, X-ray, CT and MRI (previously often only for Toshiba/Canon), with and without age, with patient ID, several first names and titles – also from folder names. Only images and movies are included (reports and lists contain names in their content). If part of the name remains, the DICOM-Converter reports it and does not create a ZIP.</li>
   <li>Terminal: <code>dicomconverter --help</code> shows the version and copyright at the top and groups the commands by topic.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.618 <span class="muted">· 02.12.2026</span></h3>
 <ul>
   <li>Linux: double-clicking a log line shows the file selected in the file manager (previously only its folder).</li>
@@ -624,7 +634,7 @@ and X-ray images do not normally show the name in the image (see <a href="#daten
   <tr><td><b>Movies – split into frames</b></td><td>Save every frame of a movie as a PNG, e.g. for figures.</td></tr>
   <tr><td><b>Movies – anonymize afterwards</b></td><td>For movies and images exported directly from the device as AVI/MP4: manufacturer and patient data are recognized from the image and covered.</td></tr>
   <tr><td><b>Movies – repair and convert to MP4</b></td><td>Counts all movies in a folder and shows an overview. <b>All to MP4</b>: movies that no longer play or are damaged are repaired, all other old formats (MOV, AVI, WMV, MPG, WebM) become MP4 – old movies about half the size. <b>Repair only</b>: only defective files, the format stays. The sound is kept; afterwards it asks about the originals.</td></tr>
-  <tr><td><b>Movies – join</b></td><td>Join all movies in a folder into one movie.</td></tr>
+  <tr><td><b>Movies – concatenate</b></td><td>Join all movies in a folder into one movie.</td></tr>
   <tr><td><b>Sending – anonymize file names</b></td><td>Removes names from the file names, optionally packed as a ZIP for sending.</td></tr>
   <tr><td><b>Lecture – insert into presentation</b></td><td>Images and movies straight into a presentation – even a whole folder. Mac: Keynote or PowerPoint (asks if both are present and remembers the choice), Windows: PowerPoint.</td></tr>
   <tr><td><b>Lecture – repair</b></td><td>Make old presentations presentable again – <b>PowerPoint</b> (.ppt and .pptx, Mac and Windows) and <b>Keynote</b> (Mac only): movies half the size and playable everywhere, movies and images from ultrasound devices anonymized, old images that only appear white made visible again, Keynote ’09 converted to the new format; every presentation is checked, with a report. If both kinds are in the folder, the Mac asks which kind to repair.</td></tr>
@@ -675,7 +685,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.636 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.643 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
