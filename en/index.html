@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.626 · as of 03.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.636 · as of 04.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.626 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.636 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,12 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.636 <span class="muted">· 04.12.2026</span></h3>
+<ul>
+  <li>Canon Aplio i-series: the cine bar at the bottom right (“▬▬▼ # 17”) is now also covered when the banner at the top is cropped off.</li>
+  <li>“Movies – split into single images” is about seven times faster (all cores instead of one). The same goes for anonymizing images afterwards, cropping images and removing the cine bar: several images at once. When anonymizing afterwards, each image is now also read and recognized only once – almost twice as fast again.</li>
+  <li>CT: scanner screenshots such as the contrast bolus trigger (“Tracker”) and summary pages (“Summary”) are no longer converted – they show no findings, but patient data. The same applies to the monitoring slices the scanner takes while waiting for the contrast agent (“Monitoring”, “Premonitoring”).</li>
+</ul>
 <h3>Version 3.0.0.626 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>“Movies – join” now joins each movie only once: previously the same movie made of MP4 files was built up to eight times in a row under two alternating names. The target name no longer contains a time.</li>
@@ -120,6 +126,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>“Sending – anonymize file names” now reliably removes the patient name: for all devices, X-ray, CT and MRI (previously often only for Toshiba/Canon), with and without age, with patient ID, several first names and titles – also from folder names. Only images and movies are included (reports and lists contain names in their content). If part of the name remains, the DICOM-Converter reports it and does not create a ZIP.</li>
   <li>Terminal: <code>dicomconverter --help</code> shows the version and copyright at the top and groups the commands by topic.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.618 <span class="muted">· 02.12.2026</span></h3>
 <ul>
   <li>Linux: double-clicking a log line shows the file selected in the file manager (previously only its folder).</li>
@@ -128,7 +135,6 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>ZIP for sending (“Sending – anonymize file names”): folders over 4 GB now give a valid ZIP (previously unreadable); movies and images are not compressed a second time (faster), and large files need hardly any memory.</li>
   <li>Windows: with a user name containing umlauts or other special characters, your own settings (profiles.toml) are found again.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.607 <span class="muted">· 01.12.2026</span></h3>
 <ul>
   <li>Linux: If the program window is enlarged during a conversion (e.g. maximised), the last log lines no longer appear twice.</li>
@@ -669,7 +675,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.626 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.636 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
