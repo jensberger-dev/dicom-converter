@@ -1,7 +1,17 @@
 {
- "version": "3.0.0.643",
+ "version": "3.0.0.650",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.650",
+   "date": "05.12.2026",
+   "items": [
+    "Im Programmfenster gibt es das Filmformat „MOV – MJPEG wie Version 2“ nicht mehr. Wer es früher gewählt oder gespeichert hat, bekommt jetzt „Automatisch“, also MP4. MJPEG-Filme wie in Version 2 gibt es weiter im Terminal mit --preset mjpeg-mov.",
+    "„Filme – nachträglich anonymisieren“: Bekommen mehrere Filme denselben Namen (Geräte ohne Uhrzeit im Bild), folgen die Nummern „2“, „3“ … wieder der Reihenfolge der Untersuchung. Seit 3.0.0.643 hing sie davon ab, welcher Film zuerst fertig war.",
+    "Linux: Ein bei der Einrichtung gewählter eigener EXAMS-Ordner und eigene Empfänger-Adressen (integration install --exams …, --listen …) bleiben beim Update erhalten. Bisher fielen sie still auf die Vorgabe zurück.",
+    "Windows: Die Suche nach einer alten Fassung 1 oder 2 läuft nur noch, bis sie einmal nichts gefunden hat oder die alte Fassung entfernt wurde – nicht mehr bei jedem Start. Reste, die sich ohne Adminrechte nicht löschen lassen, führen nicht mehr dazu, dass die Frage immer wieder kommt."
+   ]
+  },
   {
    "version": "3.0.0.643",
    "date": "04.12.2026",
@@ -391,18 +401,19 @@
     "Neu: Filmformat „DICOM – anonymisiert, verlustfrei“ – alle Bilder bleiben DICOM, persönliche Angaben verschwinden aus dem DICOM-Kopf, beim Ultraschall werden sie auch im Bild abgedeckt (ohne neue Kompression). Gedacht für die Weitergabe an andere Kliniken, PACS oder Studien.",
     "GE LOGIQ E9 (Bildgröße 1442x802): Name, Geburtsdatum und ID werden abgedeckt statt den Kopf abzuschneiden – Datum, Uhrzeit, Sonde und MI bleiben sichtbar."
    ]
-  },
-  {
-   "version": "3.0.0.254",
-   "date": "30.10.2026",
-   "items": [
-    "Der DICOM-Empfänger startet nicht mehr ungefragt bei jeder Anmeldung. Die Installation fragt einmal danach – nötig ist er nur, wenn Ultraschallgeräte direkt an diesen Rechner senden. Ein früher eingerichteter Autostart bleibt, bis man ihn bei dieser Frage abwählt.",
-    "„Alte Keynotes reparieren“: Das Protokoll nennt zu jedem Film und Bild die Folie und ist kürzer; ein beschädigtes Bild bricht die Reparatur einer Präsentation nicht mehr ab.",
-    "Übersichtlichere Filmformate im Programmfenster: „MP4 – hohe / mittlere / geringe Qualität“ und „MOV – MJPEG wie Version 2“. Nahezu verlustfreies MOV, AVI und WMV gibt es nur noch im Terminal (--preset)."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.650",
+   "date": "05.12.2026",
+   "items": [
+    "The movie format “MOV – MJPEG as in version 2” is no longer offered in the program window. If you chose or saved it earlier, you now get “Automatic”, i.e. MP4. MJPEG movies as in version 2 are still available in the terminal with --preset mjpeg-mov.",
+    "“Movies – anonymize afterwards”: when several movies get the same name (devices that show no time in the image), the numbers “2”, “3” … follow the order of the examination again. Since 3.0.0.643 they depended on which movie was finished first.",
+    "Linux: a custom EXAMS folder and custom receiver addresses chosen at setup (integration install --exams …, --listen …) are kept on update. Until now they silently fell back to the defaults.",
+    "Windows: the search for an old version 1 or 2 now only runs until it has once found nothing or the old version has been removed – no longer at every start. Leftovers that cannot be deleted without administrator rights no longer make the question come back again and again."
+   ]
+  },
   {
    "version": "3.0.0.643",
    "date": "04.12.2026",
@@ -792,89 +803,80 @@
     "New: movie format “DICOM – anonymisiert, verlustfrei” (DICOM – anonymized, lossless) – all images stay DICOM, personal details disappear from the DICOM header, and for ultrasound they are also covered in the image (without new compression). Intended for passing on to other hospitals, PACS or studies.",
     "GE LOGIQ E9 (image size 1442x802): name, date of birth and ID are covered instead of cutting off the header – date, time, probe and MI stay visible."
    ]
-  },
-  {
-   "version": "3.0.0.254",
-   "date": "30.10.2026",
-   "items": [
-    "The DICOM receiver no longer starts unasked at every login. The installation asks about it once – it is only needed if ultrasound machines send directly to this computer. An autostart set up earlier stays until you deselect it at this question.",
-    "“Alte Keynotes reparieren” (repair old Keynotes): the log names the slide for every movie and image and is shorter; a damaged image no longer aborts the repair of a presentation.",
-    "Clearer movie formats in the program window: “MP4 – hohe / mittlere / geringe Qualität” (high / medium / low quality) and “MOV – MJPEG wie Version 2” (as in version 2). Nearly lossless MOV, AVI and WMV are now only available in the terminal (--preset)."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/changes.txt",
-   "size": 280859,
-   "sha256": "45b76436a3d2ae79d0f2bce3d20c0fc1dbb426f3faf45b2e54124cb6fb81e813"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/changes.txt",
+   "size": 283493,
+   "sha256": "fb039c3c9d1151e53fac69b927c804c3d11d6145df4d3bde5b5d81cae8963546"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Handbuch.pdf",
-   "size": 285679,
-   "sha256": "7805c1d00936f1c0d0814d54c150a65550283c9f0cbddfb3e1feef711eef551f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Handbuch.pdf",
+   "size": 285901,
+   "sha256": "8191de89441c64e248e2f9018ae65c3a5973b94abdb5b99330c8ae8cb26447bf"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83531,
-   "sha256": "a70a1d87888cd0be68cde4ef82196081c7a1a6b0103a11289001248bc9f0b9f8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83504,
+   "sha256": "a49881c4283728d9eb82a6f944b5e8e1f9adcde52b26efdf2dc54c4add5ef4f9"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Linux-aarch64.AppImage",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Linux-aarch64.AppImage",
    "size": 61417992,
-   "sha256": "53013dd086bacabba5f62ae59629504bbab3cc6d6156549c1e84c65c2ab80206"
+   "sha256": "e9ba0d33af1010af0609d7bb6943a8ac00388ef6daee9b58f30642561e7d9ac6"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63691256,
-   "sha256": "7aa9d9847fe45cb0cd9d7476807a1365ecc17e62603bd51d8eda39b95c73d043"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63707640,
+   "sha256": "27a97744ab0292d13af38413a5667f3b88cadd06e00d5c31e5ed4af3de912510"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-macOS.pkg",
-   "size": 99700506,
-   "sha256": "0ba49462d9522179b25e0646991c29071ebdd8f93d5c9d4834f854812d9685e2"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-macOS.pkg",
+   "size": 99716487,
+   "sha256": "830edaa0c031097c5a3512c0981190612fc6b147a6272fd83267815f8d5192dd"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Manual.pdf",
-   "size": 279325,
-   "sha256": "446589ddf399448a7f0cddb519a23802d4d6a8df5938d0988e2ee204679ed0d3"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Manual.pdf",
+   "size": 279586,
+   "sha256": "5e0015283ac1dd58b13cc3c2abfab0a0c8f89b988f62713ae0a5a093b323d647"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Neuerungen.pdf",
-   "size": 68818,
-   "sha256": "0e7b5b3909dae7ae15c57e74f0203b567ebabf5a17fdaf7f012ad6ef61950dcc"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Neuerungen.pdf",
+   "size": 69461,
+   "sha256": "8f7629ae66b0ec82f3f2d4ef787b57ddbe345281f39127757706667709f694fb"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82212,
-   "sha256": "0bee05d1b01d37636dde69aa1cea2eb4abb4d8937fbcb9e74643915a46f357f1"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82199,
+   "sha256": "e9da608e592a662f5a2d51f5190bfa8150bf1b98b7a677a18ef8178f86567f57"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Whats-New.pdf",
-   "size": 67744,
-   "sha256": "c25b27512c763e969fea407be34c78cdb4238e637e1ed8315bc1b9389697d8e1"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Whats-New.pdf",
+   "size": 68380,
+   "sha256": "8aada5f0676f0f7f6f8fc0f4f7c80c0df6e23e2c0b49c144d77512959a6d7b3b"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59719198,
-   "sha256": "233420eb6046724d8fc7c90abc1ee92f2c494364ebd19dde686206df6740ee77"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59724285,
+   "sha256": "9bd9cfe0ff804f4b0406c301255fd79ef34cdce9c33fa9ad951d5659b8543b41"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.643/DICOM-Converter-Windows-Setup.exe",
-   "size": 45439331,
-   "sha256": "ceeec9f4dc0ef6d0490e08dce8605dbc7e8d99ac722f633a71b4db22158d5b79"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.650/DICOM-Converter-Windows-Setup.exe",
+   "size": 45441434,
+   "sha256": "8a97cbe1f35355f08091ec8a368df333d1355cb85d3dd4d90107e473d92d157f"
   }
  ]
 }

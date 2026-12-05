@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.643 · Stand 04.12.2026 · für macOS, Windows und Linux</p>
+<p class="muted">Version 3.0.0.650 · Stand 05.12.2026 · für macOS, Windows und Linux</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -103,7 +103,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   
 </div>
 <p class="muted">Mac ab macOS 11 (Apple Silicon und Intel), von Apple signiert · Windows 10 oder 11 (64 Bit) · Linux (x64; für ARM-Rechner: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage für ARM</a>) · <a href="#voraussetzungen">Systemvoraussetzungen</a></p>
-<p class="muted">Version 3.0.0.643 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.650 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>Der DICOM-Converter ist kostenlos. Seine Weiterentwicklung kostet aber Geld – für das Apple-Entwicklerprogramm (damit der Mac das Programm ohne Warnung startet) und für den KI-Assistenten Claude, mit dem er entwickelt wird. Über eine Unterstützung freue ich mich sehr.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Unterstützen mit PayPal</a>
@@ -111,6 +111,13 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 
 
 <h2 id="neu">Neu in den letzten Versionen</h2>
+<h3>Version 3.0.0.650 <span class="muted">· 05.12.2026</span></h3>
+<ul>
+  <li>Im Programmfenster gibt es das Filmformat „MOV – MJPEG wie Version 2“ nicht mehr. Wer es früher gewählt oder gespeichert hat, bekommt jetzt „Automatisch“, also MP4. MJPEG-Filme wie in Version 2 gibt es weiter im Terminal mit <code>--preset mjpeg-mov</code>.</li>
+  <li>„Filme – nachträglich anonymisieren“: Bekommen mehrere Filme denselben Namen (Geräte ohne Uhrzeit im Bild), folgen die Nummern „2“, „3“ … wieder der Reihenfolge der Untersuchung. Seit 3.0.0.643 hing sie davon ab, welcher Film zuerst fertig war.</li>
+  <li>Linux: Ein bei der Einrichtung gewählter eigener EXAMS-Ordner und eigene Empfänger-Adressen (<code>integration install --exams …</code>, <code>--listen …</code>) bleiben beim Update erhalten. Bisher fielen sie still auf die Vorgabe zurück.</li>
+  <li>Windows: Die Suche nach einer alten Fassung 1 oder 2 läuft nur noch, bis sie einmal nichts gefunden hat oder die alte Fassung entfernt wurde – nicht mehr bei jedem Start. Reste, die sich ohne Adminrechte nicht löschen lassen, führen nicht mehr dazu, dass die Frage immer wieder kommt.</li>
+</ul>
 <h3>Version 3.0.0.643 <span class="muted">· 04.12.2026</span></h3>
 <ul>
   <li>„Vortrag – reparieren“ ist ein Mehrfaches schneller: Filme und Bilder einer Präsentation werden gleichzeitig bearbeitet. Eine PowerPoint-Präsentation mit 23 Filmen und 96 Bildern ist jetzt in etwa 40 Sekunden fertig statt in 3½ Minuten.</li>
@@ -127,12 +134,12 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   <li>„Filme – in Einzelbilder zerlegen“ ist etwa siebenmal schneller (alle Kerne statt einem). Ebenso Bilder nachträglich anonymisieren, Bilder beschneiden und die Cine-Leiste entfernen: mehrere Bilder gleichzeitig. Beim nachträglichen Anonymisieren wird jedes Bild zudem nur noch einmal gelesen und erkannt – noch einmal fast doppelt so schnell.</li>
   <li>CT: Bildschirmfotos des Geräts wie die Kontrastmittel-Auslösung („Tracker“) und Übersichtsseiten („Summary“) werden nicht mehr umgewandelt – sie zeigen keinen Befund, aber Patientendaten. Ebenso entfallen die Messschichten, mit denen das Gerät auf das Kontrastmittel wartet („Monitoring“, „Premonitoring“).</li>
 </ul>
+<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.626 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>„Filme – zusammensetzen“ setzt jeden Film nur noch einmal zusammen: Bisher entstand derselbe Film aus MP4-Dateien bis zu achtmal hintereinander unter zwei wechselnden Namen. Der Zielname trägt keine Uhrzeit mehr.</li>
   <li>Reihenfolge von Hand: Außer <code>1, 2, 3</code> und <code>a, b, c</code> versteht „Filme – zusammensetzen“ jetzt auch <code>0, 1, 2</code>, <code>01, 02</code>, <code>1a, 1b</code>, <code>Leber 1, Leber 2</code>, <code>Leber_01</code>, <code>Leber (1)</code>, <code>Leber a</code>, <code>Leber I, II</code>, <code>1 Leber</code>, <code>1. Leber</code>, <code>a) Leber</code> und Finder-Kopien (<code>Leber, Leber 2, Leber 3</code>) – mehrere Reihen in einem Ordner ergeben je einen Film, 10 kommt nach 9. Filme verschiedener Größe werden eingepasst statt ausgelassen, ein zweiter Lauf ersetzt das eigene Ergebnis, eine doppelte Nummer wird gemeldet, und die Meldungen sind deutsch.</li>
 </ul>
-<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.622 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>„Versand – Dateinamen anonymisieren“ entfernt den Patientennamen jetzt zuverlässig: bei allen Geräten, Röntgen, CT und MRT (bisher oft nur bei Toshiba/Canon), mit und ohne Alter, mit Patientennummer, mehreren Vornamen und Titeln – auch aus den Ordnernamen. Mitgenommen werden nur Bilder und Filme (Befunde und Listen tragen Namen im Inhalt). Bleibt doch ein Teil des Namens stehen, meldet der DICOM-Converter das und packt kein ZIP.</li>
@@ -684,7 +691,7 @@ Weiterentwicklung unterstützen möchte, kann das gern über
 
 
 <p class="muted" style="margin-top:3em">Alle Bilder auf dieser Seite zeigen Testpatienten („Mustermann“), keine echten Patientendaten.<br>
-DICOM-Converter 3.0.0.643 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.650 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
