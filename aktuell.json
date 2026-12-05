@@ -1,7 +1,16 @@
 {
- "version": "3.0.0.657",
+ "version": "3.0.0.664",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.664",
+   "date": "05.12.2026",
+   "items": [
+    "Windows: Beim Entfernen des alten DICOM-Converters 1.x/2.x verschwinden jetzt auch seine Einträge im Kontextmenü des Explorers (z. B. „Open Babun here“); verwaiste Reste früherer Installationen (Menüeinträge, Desktop-Verknüpfung babun, PATH-Eintrag, Rest des Ordners .babun) werden ebenfalls gefunden und entfernt.",
+    "Windows: Die Installation fragt einmal, ob eine Verknüpfung zum DICOM-Converter auf dem Desktop angelegt werden soll – auch beim Aktualisieren einer älteren Installation. Die Antwort gilt auch für spätere Aktualisierungen.",
+    "Windows: Sind von einer alten Fassung nur noch Reste übrig, fragt der DICOM-Converter ausdrücklich nach diesen Resten statt nach einer „installierten alten Fassung“; die Suche läuft nach dem Update einmal neu, auch wenn früher nichts gefunden wurde. Eigene Einträge im PATH bleiben beim Aufräumen unverändert erhalten."
+   ]
+  },
   {
    "version": "3.0.0.657",
    "date": "05.12.2026",
@@ -393,17 +402,18 @@
    "items": [
     "Filmformat DICOM: Geht DICOM bei einer Datei nicht, entsteht kein MP4 oder PNG mehr; das Protokoll nennt den Grund."
    ]
-  },
-  {
-   "version": "3.0.0.268",
-   "date": "31.10.2026",
-   "items": [
-    "Filmformat DICOM: In Ordner- und Dateinamen stehen keine Namen und Daten zur Person mehr. Jeder Patient bekommt eine zufällige Kennung, damit ein PACS die Patienten auseinanderhalten kann. Der DICOM-Kopf wird nach der vollständigen Tabelle der Norm bereinigt, PDF-Befunde werden nicht mitgegeben. Datum, Alter, Gerät und Beschreibungen bleiben erhalten – das Format ist für Kollegen, Lehre und PACS gedacht, nicht für Studien.",
-    "„Abbrechen“ wirkt jetzt auch im Filmformat DICOM und beim Einlesen von Schnittbildern, nach der gerade bearbeiteten Datei."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.664",
+   "date": "05.12.2026",
+   "items": [
+    "Windows: when the old DICOM-Converter 1.x/2.x is removed, its entries in the Explorer context menu (e.g. “Open Babun here”) now disappear as well; orphaned remnants of earlier installations (menu entries, babun desktop shortcut, PATH entry, leftover .babun folder) are also found and removed.",
+    "Windows: setup asks once whether to create a DICOM-Converter shortcut on the desktop – also when updating an older installation. The answer also applies to later updates.",
+    "Windows: if only remnants of an old version are left, DICOM-Converter asks about these remnants instead of an “installed old version”; after the update the search runs once more, even if nothing was found before. Your own PATH entries stay unchanged when cleaning up."
+   ]
+  },
   {
    "version": "3.0.0.657",
    "date": "05.12.2026",
@@ -795,88 +805,80 @@
    "items": [
     "Movie format DICOM: if DICOM is not possible for a file, no MP4 or PNG is created any more; the log states the reason."
    ]
-  },
-  {
-   "version": "3.0.0.268",
-   "date": "31.10.2026",
-   "items": [
-    "Movie format DICOM: folder and file names no longer contain any names or personal data. Each patient gets a random identifier so that a PACS can tell the patients apart. The DICOM header is cleaned according to the standard’s complete table, PDF reports are not passed on. Date, age, device and descriptions are kept – the format is intended for colleagues, teaching and PACS, not for studies.",
-    "“Abbrechen” (cancel) now also works with the movie format DICOM and when reading cross-sectional images, after the file currently being processed."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/changes.txt",
-   "size": 282951,
-   "sha256": "2830f22328f653d2965f1daffd6a8193d53bd8a4a5382523f720b14fe6638573"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/changes.txt",
+   "size": 285007,
+   "sha256": "a843fa581e92e9ad43c8aa1e8fdfee96143844ed57ca1f848888f1fc62fac6ad"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Handbuch.pdf",
-   "size": 286451,
-   "sha256": "eae3340576511be98dd6c8ab0c1d130ca2cea9ecd2af83674ca36aa2be247861"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Handbuch.pdf",
+   "size": 286684,
+   "sha256": "8456d2f9a581fd952a0bd6f3fe3f6614b6facb3cfae813bf6f9924c75769c5f3"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83639,
-   "sha256": "df02db80b200f24a3adf98ee8130ef63ebec5273c8b17a5e9e1f6435ba593a75"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83376,
+   "sha256": "2b065b32a2082e9dfe29221137711d2e1b0933230c4bcd9640d21e8c80477a3d"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61463048,
-   "sha256": "26b42e6a71773731ed4b736a1e7ce2f055827a25ddc9180e915f5b8ba03a43c1"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61422088,
+   "sha256": "91021518572e32b505653baf32d0f6a06524f9be5bd4ada0ed9ed703db504ec7"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63752696,
-   "sha256": "2152b518304d8a026aaf6c40eb1ab0cb394c3718ed234e5490093c8c625df735"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63736312,
+   "sha256": "a8a17a190ad2cdf998134482719205b0701292368347e401f55d60bd5708b329"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-macOS.pkg",
-   "size": 99780413,
-   "sha256": "a7110b9f1e8f6cfc77fe0e1f8b1d84936ca4db7b56d94d1cc94693adceb56157"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-macOS.pkg",
+   "size": 99782628,
+   "sha256": "72172a85208c7ddbd5693c5987a70c925e9a55090fef0577abff954261540950"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Manual.pdf",
-   "size": 280012,
-   "sha256": "b2c39e1bbf5ac65e34616f0651b64bd5fed0e1a46d4af28e6203e8dd2ec847fd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Manual.pdf",
+   "size": 280110,
+   "sha256": "9495325fc958fab24ed0ad69eaf8cb4ddd7ac2dc7dd02816a9b0e9501fbecd43"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Neuerungen.pdf",
-   "size": 69608,
-   "sha256": "b53101fcfdd8552c39290bde019222aa91359dbe3959cb5a49448a333bdc7833"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Neuerungen.pdf",
+   "size": 69366,
+   "sha256": "db59ca7f744f2ac882dcbecf81eb2a35b12071628b6e85041cd5e36797247f65"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82321,
-   "sha256": "11ec646c41953e6f340e311788ace88efd2fe0c3b8a315710aa7e2100d8fdee4"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82013,
+   "sha256": "c929490d4b8186875c3243ae187d315002eee30c084294acc884cbf4435b1706"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Whats-New.pdf",
-   "size": 68556,
-   "sha256": "61bbb06cbadcc3db16f3a7b7642e5d17c7e6fb66198246b1a42b1341d8552623"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Whats-New.pdf",
+   "size": 68312,
+   "sha256": "b06e0ebf2dd9343e61b4e0b9ed41f775d6fffda3c808c60682d1ac2b092aba61"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59745845,
-   "sha256": "e615b023db96aba7a2f31c0a8d6a9a9f7215df66d2dfca6684166c86206e5d57"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59746771,
+   "sha256": "2b4fa71180d47a5f54a6f934543047855337388c901817f1911c1fb3fc3c3cdb"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.657/DICOM-Converter-Windows-Setup.exe",
-   "size": 45463382,
-   "sha256": "9fe2728d1c79997608781d1ec7a30c689c6120fd0c455a7a9d8ff83e0d3a3008"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Windows-Setup.exe",
+   "size": 45470209,
+   "sha256": "034601bc3365d2e003f0fe6dedbc70e267c31cb9c43e968c8a9c40910249b88e"
   }
  ]
 }
