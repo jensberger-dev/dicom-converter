@@ -56,8 +56,8 @@
   .sprache { float: right; margin: 0.9em 0 0 1em; font-size: 0.9em; color: var(--muted); }
   .sprache b { color: var(--text); }
 </style>
-<!-- eigener Zähler (Cloudflare, ohne Cookies, ohne Speicherung von IP-Adressen): Aufruf und Klicks auf Knöpfe mit data-klick -->
-<script>(function(){var u="https://dicom-converter-zaehler.jensberger-dev.workers.dev/hit";function s(k){try{navigator.sendBeacon(u,new Blob([JSON.stringify({k:k,p:location.pathname,r:document.referrer})],{type:"text/plain"}))}catch(e){}}
+<!-- eigener Zähler (Cloudflare, ohne Cookies, ohne Speicherung von IP-Adressen): Aufruf und Klicks auf Knöpfe mit data-klick; „?nicht-zaehlen“ schaltet ihn für diesen Browser ab (Vermerk im Browser), „?zaehlen“ wieder an -->
+<script>(function(){var n="dcmconv-nicht-zaehlen",q=location.search;try{if(/[?&]nicht-zaehlen(&|$)/.test(q)){localStorage.setItem(n,"1");alert("This browser is no longer counted on the DICOM-Converter website.")}else if(/[?&]zaehlen(&|$)/.test(q)){localStorage.removeItem(n);alert("This browser is counted again.")}if(localStorage.getItem(n))return}catch(e){if(/[?&]nicht-zaehlen(&|$)/.test(q)){alert("Your browser does not allow storing the note (website data blocked) – this visit is not counted, later ones are.");return}}var u="https://dicom-converter-zaehler.jensberger-dev.workers.dev/hit";function s(k){try{navigator.sendBeacon(u,new Blob([JSON.stringify({k:k,p:location.pathname,r:document.referrer})],{type:"text/plain"}))}catch(e){}}
 s("view");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-klick]");if(a)s(a.getAttribute("data-klick"))},true)})();</script>
 </head>
 <body>
@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.650 · as of 05.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.657 · as of 05.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.650 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.657 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.657 <span class="muted">· 05.12.2026</span></h3>
+<ul>
+  <li>Repair presentation: notices that Keynote shows when opening old presentations (“movies could not be converted”) are now confirmed with OK by the DICOM-Converter itself, without bringing Keynote to the foreground; they appear in the log. Until now, the invisible Keynote waited with a bouncing icon in the Dock until you clicked yourself. The first time, macOS asks for permission under Accessibility.</li>
+  <li>When you choose “Install now” in the program window, the program now reports to the website statistics not only the old and new version number but also the system version, the type of processor, the number of cores, the size of the memory and the language of the program – without an identifier of the computer and without patient data (see the privacy policy).</li>
+</ul>
 <h3>Version 3.0.0.650 <span class="muted">· 05.12.2026</span></h3>
 <ul>
   <li>The movie format “MOV – MJPEG as in version 2” is no longer offered in the program window. If you chose or saved it earlier, you now get “Automatic”, i.e. MP4. MJPEG movies as in version 2 are still available in the terminal with <code>--preset mjpeg-mov</code>.</li>
@@ -127,13 +132,13 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Windows: if the old version 1 or 2 is still installed, the program window offers to remove it at startup. Its “Send to” entries would otherwise keep converting with the old version (movies as MOV). So far only the setup asked about it once, an update from within the program never did.</li>
   <li>Windows, “Lecture – insert into presentation”: if a file cannot be inserted, the message now also names the step that failed, and details are written to the file “In PowerPoint einfuegen - Fehler.txt” in the settings folder – to pass on when tracking down the problem.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.636 <span class="muted">· 04.12.2026</span></h3>
 <ul>
   <li>Canon Aplio i-series: the cine bar at the bottom right (“▬▬▼ # 17”) is now also covered when the banner at the top is cropped off.</li>
   <li>“Movies – split into single images” is about seven times faster (all cores instead of one). The same goes for anonymizing images afterwards, cropping images and removing the cine bar: several images at once. When anonymizing afterwards, each image is now also read and recognized only once – almost twice as fast again.</li>
   <li>CT: scanner screenshots such as the contrast bolus trigger (“Tracker”) and summary pages (“Summary”) are no longer converted – they show no findings, but patient data. The same applies to the monitoring slices the scanner takes while waiting for the contrast agent (“Monitoring”, “Premonitoring”).</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.626 <span class="muted">· 03.12.2026</span></h3>
 <ul>
   <li>“Movies – join” now joins each movie only once: previously the same movie made of MP4 files was built up to eight times in a row under two alternating names. The target name no longer contains a time.</li>
@@ -692,7 +697,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.650 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.657 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>

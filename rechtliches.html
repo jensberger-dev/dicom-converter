@@ -65,7 +65,9 @@ Webseite die Datei <i>aktuell.json</i> ab (Versionsnummer und Neuerungen) und l�
 von GitHub Releases. Dabei verarbeitet GitHub dieselben technisch notwendigen Daten wie beim Aufruf der Seite (IP-Adresse,
 Zeitpunkt) sowie die Versionsnummer des Programms. Weitere Angaben, Patientendaten oder Dateien werden nicht übertragen.
 Nur wenn Sie „Jetzt installieren“ wählen und das neue Installationsprogramm geladen ist, meldet das Programm dem eigenen
-Zähldienst (Abschnitt 4) das Update: alte und neue Versionsnummer und das Betriebssystem. Wie bei den Klicks auf der
+Zähldienst (Abschnitt 4) das Update: alte und neue Versionsnummer, das Betriebssystem und seine Version, die Art des
+Prozessors (z.&nbsp;B. Apple-Chip oder Intel), die Zahl der Prozessorkerne, die Größe des Arbeitsspeichers und die
+Sprache des Programms. Wie bei den Klicks auf der
 Webseite leitet der Zähldienst daraus außerdem Land, Region und – soweit erkennbar – die Einrichtung des Netzes ab;
 die IP-Adresse selbst wird nicht gespeichert, eine Kennung des Rechners gibt es nicht.
 Die Suche lässt sich im Programm unter
@@ -82,7 +84,12 @@ erkennbar – den Namen des Netzes abzuleiten, aus dem der Zugriff kommt (z.&nbs
 Internetanbieter für Privatkunden werden nur als „privat/Anbieter“ gezählt. Gespeichert werden je Ereignis nur Tag und Uhrzeit (auf die Minute), Art des
 Zugriffs, Land, Region, Browser, Betriebssystem, die verweisende Seite und gegebenenfalls der Name der Einrichtung –
 <b>nicht die IP-Adresse</b> und keine Cookies (bei Updates aus dem Programm statt Browser und verweisender Seite die
-Versionsnummern). Eine Zuordnung zu einzelnen Personen nehmen wir nicht vor.
+Versionsnummern und die in Abschnitt 3 genannten Angaben zum Rechner). Eine Zuordnung zu einzelnen Personen nehmen wir nicht vor.
+Wer nicht gezählt werden möchte, ruft die Seite einmal mit dem Zusatz
+<a href="./?nicht-zaehlen"><i>?nicht-zaehlen</i></a> auf: Der Browser speichert dann einen Vermerk und meldet keine Aufrufe
+und Klicks mehr (<a href="./?zaehlen"><i>?zaehlen</i></a> hebt das wieder auf). Das setzt voraus, dass der Browser
+Website-Daten speichern darf; wer sie löscht oder sperren lässt (manche Browser tun das nach einigen Tagen ohne Besuch von
+selbst), ruft die Seite erneut mit dem Zusatz auf.
 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer datensparsamen Reichweitenmessung, auch um
 zu erfahren, in welchen Einrichtungen das Programm genutzt wird). Weitere Informationen:
 <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
