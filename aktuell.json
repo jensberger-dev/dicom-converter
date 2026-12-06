@@ -1,7 +1,14 @@
 {
- "version": "3.0.0.664",
+ "version": "3.0.0.671",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.671",
+   "date": "06.12.2026",
+   "items": [
+    "Windows: Reste einer früheren Fassung des DICOM-Converters werden zuverlässiger erkannt und entfernt, auch wenn dabei noch ein altes Fenster offen ist oder der Benutzerordner ein Leerzeichen enthält. Eigene Ordner, die nur zufällig so heißen, bleiben unangetastet; die Meldungen sprechen dann ausdrücklich von „Resten“."
+   ]
+  },
   {
    "version": "3.0.0.664",
    "date": "05.12.2026",
@@ -395,16 +402,16 @@
     "Hochformatige Filme (z. B. CT- und MRT-Rekonstruktionen) behalten beim Umwandeln nach MP4 ihre volle Größe; bisher wurden sie ohne Hinweis verkleinert.",
     "Hochkant aufgenommene Filme (z. B. vom iPhone) bleiben beim Umwandeln und Bearbeiten hochkant; bisher lagen sie danach auf der Seite."
    ]
-  },
-  {
-   "version": "3.0.0.273",
-   "date": "31.10.2026",
-   "items": [
-    "Filmformat DICOM: Geht DICOM bei einer Datei nicht, entsteht kein MP4 oder PNG mehr; das Protokoll nennt den Grund."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.671",
+   "date": "06.12.2026",
+   "items": [
+    "Windows: Remnants of an earlier version of the DICOM-Converter are detected and removed more reliably, even if an old window is still open or the user folder name contains a space. Your own folders that merely have the same name are left alone; the messages now explicitly speak of “remnants”."
+   ]
+  },
   {
    "version": "3.0.0.664",
    "date": "05.12.2026",
@@ -798,87 +805,80 @@
     "Portrait-format movies (e.g. CT and MRI reconstructions) keep their full size when converted to MP4; previously they were reduced without notice.",
     "Movies recorded in portrait orientation (e.g. on the iPhone) stay upright when converted and edited; previously they ended up lying on their side."
    ]
-  },
-  {
-   "version": "3.0.0.273",
-   "date": "31.10.2026",
-   "items": [
-    "Movie format DICOM: if DICOM is not possible for a file, no MP4 or PNG is created any more; the log states the reason."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/changes.txt",
-   "size": 285007,
-   "sha256": "a843fa581e92e9ad43c8aa1e8fdfee96143844ed57ca1f848888f1fc62fac6ad"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/changes.txt",
+   "size": 287946,
+   "sha256": "22a5e2e3f5efa0c0ea7a15d8db6cc2e7317871c017b5e8da4156e3c4625219ed"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Handbuch.pdf",
-   "size": 286684,
-   "sha256": "8456d2f9a581fd952a0bd6f3fe3f6614b6facb3cfae813bf6f9924c75769c5f3"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Handbuch.pdf",
+   "size": 286781,
+   "sha256": "aa5e2919ae4d1e6f1baba35970630b90dc9c6521ce265cecde7e16914903cd2a"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83376,
-   "sha256": "2b065b32a2082e9dfe29221137711d2e1b0933230c4bcd9640d21e8c80477a3d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83513,
+   "sha256": "ae9c013e2277316a48146f43593eba6e208ee05014c9cbf09384358ebd69790c"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61422088,
-   "sha256": "91021518572e32b505653baf32d0f6a06524f9be5bd4ada0ed9ed703db504ec7"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61491720,
+   "sha256": "827d6ec456ce9f83e37526b826943f4c9156101e49da04b04ca3417beb17e69e"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63736312,
-   "sha256": "a8a17a190ad2cdf998134482719205b0701292368347e401f55d60bd5708b329"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63748600,
+   "sha256": "2da920ac65cffadc60cddf55d5a8a9906b8891e7dc096988b021036a6339b146"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-macOS.pkg",
-   "size": 99782628,
-   "sha256": "72172a85208c7ddbd5693c5987a70c925e9a55090fef0577abff954261540950"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-macOS.pkg",
+   "size": 99783512,
+   "sha256": "ed1092ce71d2747ced08b1a3b8c541a9a568be99007955cf9c46dcabc2b9e01d"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Manual.pdf",
-   "size": 280110,
-   "sha256": "9495325fc958fab24ed0ad69eaf8cb4ddd7ac2dc7dd02816a9b0e9501fbecd43"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Manual.pdf",
+   "size": 280181,
+   "sha256": "d745fae183d2c32b0fc0adf9d611d2634a0900ee1a1096add8f136a7ce0dc641"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Neuerungen.pdf",
-   "size": 69366,
-   "sha256": "db59ca7f744f2ac882dcbecf81eb2a35b12071628b6e85041cd5e36797247f65"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Neuerungen.pdf",
+   "size": 69496,
+   "sha256": "052a12644223dcc87e97a765615a33096e11c06e4aec32c8421469a6b773717c"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82013,
-   "sha256": "c929490d4b8186875c3243ae187d315002eee30c084294acc884cbf4435b1706"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82153,
+   "sha256": "b33407ea4610c0b27de12e8576540ec1e963de9440d014ee6c40f41cab2a1641"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Whats-New.pdf",
-   "size": 68312,
-   "sha256": "b06e0ebf2dd9343e61b4e0b9ed41f775d6fffda3c808c60682d1ac2b092aba61"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Whats-New.pdf",
+   "size": 68443,
+   "sha256": "d6c0624f5fd4a5802fa2ce3b915d086e9dc2cb289ddaaea8cf7648b39940bdf8"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59746771,
-   "sha256": "2b4fa71180d47a5f54a6f934543047855337388c901817f1911c1fb3fc3c3cdb"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59751454,
+   "sha256": "144a9727c25e213a173b22fb70afcbd6a6bea8cd1551bd0f386c98878ec1890d"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.664/DICOM-Converter-Windows-Setup.exe",
-   "size": 45470209,
-   "sha256": "034601bc3365d2e003f0fe6dedbc70e267c31cb9c43e968c8a9c40910249b88e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Windows-Setup.exe",
+   "size": 45455802,
+   "sha256": "25561c46be81e0bef6a3f451af660cba1e3b0ed199453de0cc2f106d4b7e490f"
   }
  ]
 }

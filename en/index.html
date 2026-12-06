@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.664 · as of 05.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.0.0.671 · as of 06.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.0.0.664 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.671 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,10 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.0.0.671 <span class="muted">· 06.12.2026</span></h3>
+<ul>
+  <li>Windows: Remnants of an earlier version of the DICOM-Converter are detected and removed more reliably, even if an old window is still open or the user folder name contains a space. Your own folders that merely have the same name are left alone; the messages now explicitly speak of “remnants”.</li>
+</ul>
 <h3>Version 3.0.0.664 <span class="muted">· 05.12.2026</span></h3>
 <ul>
   <li>Windows: when the old DICOM-Converter 1.x/2.x is removed, its entries in the Explorer context menu (e.g. “Open Babun here”) now disappear as well; orphaned remnants of earlier installations (menu entries, babun desktop shortcut, PATH entry, leftover .babun folder) are also found and removed.</li>
@@ -121,6 +125,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Repair presentation: notices that Keynote shows when opening old presentations (“movies could not be converted”) are now confirmed with OK by the DICOM-Converter itself, without bringing Keynote to the foreground; they appear in the log. Until now, the invisible Keynote waited with a bouncing icon in the Dock until you clicked yourself. The first time, macOS asks for permission under Accessibility.</li>
   <li>When you choose “Install now” in the program window, the program now reports to the website statistics not only the old and new version number but also the system version, the type of processor, the number of cores, the size of the memory and the language of the program – without an identifier of the computer and without patient data (see the privacy policy).</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.0.0.650 <span class="muted">· 05.12.2026</span></h3>
 <ul>
   <li>The movie format “MOV – MJPEG as in version 2” is no longer offered in the program window. If you chose or saved it earlier, you now get “Automatic”, i.e. MP4. MJPEG movies as in version 2 are still available in the terminal with <code>--preset mjpeg-mov</code>.</li>
@@ -128,7 +133,6 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Linux: a custom EXAMS folder and custom receiver addresses chosen at setup (<code>integration install --exams …</code>, <code>--listen …</code>) are kept on update. Until now they silently fell back to the defaults.</li>
   <li>Windows: the search for an old version 1 or 2 now only runs until it has once found nothing or the old version has been removed – no longer at every start. Leftovers that cannot be deleted without administrator rights no longer make the question come back again and again.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.0.0.643 <span class="muted">· 04.12.2026</span></h3>
 <ul>
   <li>“Lecture – repair” is several times faster: the movies and images of a presentation are processed at the same time. A PowerPoint presentation with 23 movies and 96 images is now done in about 40 seconds instead of 3½ minutes.</li>
@@ -703,7 +707,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.0.0.664 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.671 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
