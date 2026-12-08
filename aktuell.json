@@ -1,7 +1,16 @@
 {
- "version": "3.0.0.671",
+ "version": "3.0.0.682",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.0.0.682",
+   "date": "08.12.2026",
+   "items": [
+    "Mac: Mitteilungen kommen jetzt vom DICOM-Converter selbst (mit seinem Symbol statt vom Skripteditor) und sagen mehr: kurz, was erledigt ist (z. B. „Fertig“ – „2 Untersuchungen · 3 Filme, 14 Bilder“) und ob etwas anzusehen ist. Knöpfe „Im Finder zeigen“ und bei Problemen „Protokoll öffnen“. Beim ersten Mal fragt macOS, ob Mitteilungen erlaubt sind; wurde die Frage abgelehnt oder übersehen, führt „Ablage → Mitteilungen erlauben …“ direkt zur passenden Einstellung. Schnellaktionen melden sich nur noch einmal. Linux: Mitteilungen mit Programmname und Symbol.",
+    "Protokoll: Jeder Lauf bekommt wie früher in 2.0.8 eine eigene Protokolldatei mit Zeitpunkt und Aufgabe im Namen; „Protokoll öffnen“ zeigt genau diesen Lauf. Protokolle, die älter als 30 Tage sind, räumt der DICOM-Converter selbst weg (auch die bisherige gemeinsame Datei).",
+    "Canon Aplio i-Serie: Die Gerätebeschriftung „Precision+ ApliPure+“ oben rechts löst keine Warnung „Mögliche unzureichende Anonymisierung“ mehr aus, wenn ein Patientenname ihr zufällig ähnelt."
+   ]
+  },
   {
    "version": "3.0.0.671",
    "date": "06.12.2026",
@@ -389,22 +398,18 @@
    "items": [
     "„Alte Filme in MP4 umwandeln“ nimmt jetzt auch MOV-Filme in H.264 mit: Sie werden ohne Qualitätsverlust umgepackt und bleiben gleich groß, damit das Archiv einheitlich MP4 wird."
    ]
-  },
-  {
-   "version": "3.0.0.281",
-   "date": "01.11.2026",
-   "items": [
-    "„Filme nachträglich anonymisieren“: Auch beschnittene oder verkleinerte Bilder ohne passende Geräteregel werden abgedeckt, wenn Name oder Geburtsdatum im Bild zu lesen sind.",
-    "GE LOGIQ: Masken für 1552×873 und 960×540 verbessert; beim nachträglichen Anonymisieren bleiben Logo, Einrichtung und Bedienerkürzel stehen.",
-    "Der Zweitname im Praxisnamen und das zugehörige Untersucherkürzel werden immer aus dem Bild entfernt, ob nachträglich, bei der Umwandlung oder als DICOM.",
-    "Untersucher-Extraktion: Der Unterordner bleibt vollständig erhalten, gleichnamige Dateien werden nicht mehr überschrieben.",
-    "„Filme nachträglich anonymisieren“: Bei manchen Bildern blieben die Oberkanten überdeckter Schrift sichtbar, zum Beispiel beim Geburtsdatum; sie werden jetzt mit entfernt.",
-    "Hochformatige Filme (z. B. CT- und MRT-Rekonstruktionen) behalten beim Umwandeln nach MP4 ihre volle Größe; bisher wurden sie ohne Hinweis verkleinert.",
-    "Hochkant aufgenommene Filme (z. B. vom iPhone) bleiben beim Umwandeln und Bearbeiten hochkant; bisher lagen sie danach auf der Seite."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.0.0.682",
+   "date": "08.12.2026",
+   "items": [
+    "Mac: notifications now come from DICOM-Converter itself (with its icon instead of Script Editor) and say briefly what was done (e.g. “Done” – “2 examinations · 3 movies, 14 images”) and whether something needs a look. Buttons “Show in Finder” and, on problems, “Open log”. The first time, macOS asks whether notifications are allowed; if the question was declined or missed, “File → Allow notifications …” leads straight to the setting. Quick actions now notify only once. Linux: notifications with program name and icon.",
+    "Log: as in 2.0.8, every run gets its own log file with time and task in its name; “Open log” shows exactly this run. Logs older than 30 days are removed automatically (including the previous shared file).",
+    "Canon Aplio i-series: The device label “Precision+ ApliPure+” at the top right no longer triggers a “possibly insufficient anonymization” warning when a patient name happens to resemble it."
+   ]
+  },
   {
    "version": "3.0.0.671",
    "date": "06.12.2026",
@@ -792,93 +797,80 @@
    "items": [
     "“Alte Filme in MP4 umwandeln” (convert old movies to MP4) now also includes MOV movies in H.264: they are repackaged without loss of quality and stay the same size, so that the archive becomes uniformly MP4."
    ]
-  },
-  {
-   "version": "3.0.0.281",
-   "date": "01.11.2026",
-   "items": [
-    "“Filme nachträglich anonymisieren” (anonymize movies afterwards): cropped or reduced images without a matching device rule are also covered if the name or date of birth can be read in the image.",
-    "GE LOGIQ: masks for 1552×873 and 960×540 improved; when anonymizing afterwards, logo, institution and operator initials stay visible.",
-    "The second name in the practice name and the corresponding examiner initials are always removed from the image, whether afterwards, during conversion or as DICOM.",
-    "Examiner extraction: the subfolder is kept completely, files with the same name are no longer overwritten.",
-    "“Filme nachträglich anonymisieren”: on some images the top edges of covered text remained visible, for example with the date of birth; they are now removed as well.",
-    "Portrait-format movies (e.g. CT and MRI reconstructions) keep their full size when converted to MP4; previously they were reduced without notice.",
-    "Movies recorded in portrait orientation (e.g. on the iPhone) stay upright when converted and edited; previously they ended up lying on their side."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/changes.txt",
-   "size": 287946,
-   "sha256": "22a5e2e3f5efa0c0ea7a15d8db6cc2e7317871c017b5e8da4156e3c4625219ed"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/changes.txt",
+   "size": 293674,
+   "sha256": "40715045fce902d900df4b8ef1fb22a3a609e40e1fd988b95d9d869fdf7f9c12"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Handbuch.pdf",
-   "size": 286781,
-   "sha256": "aa5e2919ae4d1e6f1baba35970630b90dc9c6521ce265cecde7e16914903cd2a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Handbuch.pdf",
+   "size": 286889,
+   "sha256": "8e52758d0f254079ac21037efcd7a9f7042c1374a1e852d6f629d82d33880eda"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83513,
-   "sha256": "ae9c013e2277316a48146f43593eba6e208ee05014c9cbf09384358ebd69790c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83858,
+   "sha256": "926da4c2114ac14cca68c568c785a100671b11bc7b267f941bbe7a56e4010dfc"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61491720,
-   "sha256": "827d6ec456ce9f83e37526b826943f4c9156101e49da04b04ca3417beb17e69e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61487624,
+   "sha256": "e75deb1eb919921500bc1a9dcaba68a52f54e62242d074929ed340f01e06c8da"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63748600,
-   "sha256": "2da920ac65cffadc60cddf55d5a8a9906b8891e7dc096988b021036a6339b146"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63715832,
+   "sha256": "1f2c4646137203ea92ae5a8be505d6751fafd906b88aac7c3bd80105e774d4d8"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-macOS.pkg",
-   "size": 99783512,
-   "sha256": "ed1092ce71d2747ced08b1a3b8c541a9a568be99007955cf9c46dcabc2b9e01d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-macOS.pkg",
+   "size": 99890632,
+   "sha256": "fc23fdb79bb325488077cc907faef61eed3c18e660bc87ccea59b6b0bc8b775e"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Manual.pdf",
-   "size": 280181,
-   "sha256": "d745fae183d2c32b0fc0adf9d611d2634a0900ee1a1096add8f136a7ce0dc641"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Manual.pdf",
+   "size": 280363,
+   "sha256": "7107e0bb204a37d9610649ea0f5e71e7635c3305b77111590de713d0fee099bd"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Neuerungen.pdf",
-   "size": 69496,
-   "sha256": "052a12644223dcc87e97a765615a33096e11c06e4aec32c8421469a6b773717c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Neuerungen.pdf",
+   "size": 70030,
+   "sha256": "9a688d612ef5f573902dff58552c9c3664ac99529c9f14c714c8ad97d78b4409"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82153,
-   "sha256": "b33407ea4610c0b27de12e8576540ec1e963de9440d014ee6c40f41cab2a1641"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82497,
+   "sha256": "439fd6071458a73d6831934c0fb82ffe839de03c318c6a8c37a1de6767baab50"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Whats-New.pdf",
-   "size": 68443,
-   "sha256": "d6c0624f5fd4a5802fa2ce3b915d086e9dc2cb289ddaaea8cf7648b39940bdf8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Whats-New.pdf",
+   "size": 68672,
+   "sha256": "e6a80c1002a7b66cd579388af273643a15f0424ec800337ed177460db1e2cd9a"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59751454,
-   "sha256": "144a9727c25e213a173b22fb70afcbd6a6bea8cd1551bd0f386c98878ec1890d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59772921,
+   "sha256": "a2b2405e83cc30f9b887a67bb18b4971ba408f8ba85acb35c1a5f5485ca56796"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.671/DICOM-Converter-Windows-Setup.exe",
-   "size": 45455802,
-   "sha256": "25561c46be81e0bef6a3f451af660cba1e3b0ed199453de0cc2f106d4b7e490f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.0.0.682/DICOM-Converter-Windows-Setup.exe",
+   "size": 45480555,
+   "sha256": "4574d2ca818d8d167e6fede6fec195e2e5c8c9ec86fb72429af66e9ff38b7a84"
   }
  ]
 }
