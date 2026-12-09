@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.0.0.682 · Stand 08.12.2026 · für macOS, Windows und Linux</p>
+<p class="muted">Version 3.0.0.691 · Stand 09.12.2026 · für macOS, Windows und Linux</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -103,7 +103,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   
 </div>
 <p class="muted">Mac ab macOS 11 (Apple Silicon und Intel), von Apple signiert · Windows 10 oder 11 (64 Bit) · Linux (x64; für ARM-Rechner: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage für ARM</a>) · <a href="#voraussetzungen">Systemvoraussetzungen</a></p>
-<p class="muted">Version 3.0.0.682 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.0.0.691 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>Der DICOM-Converter ist kostenlos. Seine Weiterentwicklung kostet aber Geld – für das Apple-Entwicklerprogramm (damit der Mac das Programm ohne Warnung startet) und für den KI-Assistenten Claude, mit dem er entwickelt wird. Über eine Unterstützung freue ich mich sehr.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Unterstützen mit PayPal</a>
@@ -111,6 +111,12 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 
 
 <h2 id="neu">Neu in den letzten Versionen</h2>
+<h3>Version 3.0.0.691 <span class="muted">· 09.12.2026</span></h3>
+<ul>
+  <li>Windows: Mitteilungen wie auf dem Mac – mit Symbol und Namen des DICOM-Converters, kurz was erledigt ist, mit den Knöpfen „Im Explorer zeigen“ und bei Problemen „Protokoll öffnen“ (im Editor).</li>
+  <li>„Im Finder zeigen“ bzw. „Im Explorer zeigen“ in der Mitteilung zeigt das neue Ergebnis markiert: den Ordner der eben umgewandelten Untersuchung in EXAMS (bei mehreren Patienten wie bisher EXAMS).</li>
+  <li>Vortrag reparieren: Das Fortschrittsfenster blieb nach „fertig“ bis zu einer Stunde stehen (Schließen gesperrt), wenn Keynote während des Neuzeichnens der Finder-Vorschau beendet wurde. Jetzt geht es sofort weiter; der Schritt steht als eigene Zeile im Protokoll.</li>
+</ul>
 <h3>Version 3.0.0.682 <span class="muted">· 08.12.2026</span></h3>
 <ul>
   <li>Mac: Mitteilungen kommen jetzt vom DICOM-Converter selbst (mit seinem Symbol statt vom Skripteditor) und sagen mehr: kurz, was erledigt ist (z. B. „Fertig“ – „2 Untersuchungen · 3 Filme, 14 Bilder“) und ob etwas anzusehen ist. Knöpfe „Im Finder zeigen“ und bei Problemen „Protokoll öffnen“. Beim ersten Mal fragt macOS, ob Mitteilungen erlaubt sind; wurde die Frage abgelehnt oder übersehen, führt „Ablage → Mitteilungen erlauben …“ direkt zur passenden Einstellung. Schnellaktionen melden sich nur noch einmal. Linux: Mitteilungen mit Programmname und Symbol.</li>
@@ -121,13 +127,13 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 <ul>
   <li>Windows: Reste einer früheren Fassung des DICOM-Converters werden zuverlässiger erkannt und entfernt, auch wenn dabei noch ein altes Fenster offen ist oder der Benutzerordner ein Leerzeichen enthält. Eigene Ordner, die nur zufällig so heißen, bleiben unangetastet; die Meldungen sprechen dann ausdrücklich von „Resten“.</li>
 </ul>
+<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.664 <span class="muted">· 05.12.2026</span></h3>
 <ul>
   <li>Windows: Beim Entfernen des alten DICOM-Converters 1.x/2.x verschwinden jetzt auch seine Einträge im Kontextmenü des Explorers (z. B. „Open Babun here“); verwaiste Reste früherer Installationen (Menüeinträge, Desktop-Verknüpfung babun, PATH-Eintrag, Rest des Ordners .babun) werden ebenfalls gefunden und entfernt.</li>
   <li>Windows: Die Installation fragt einmal, ob eine Verknüpfung zum DICOM-Converter auf dem Desktop angelegt werden soll – auch beim Aktualisieren einer älteren Installation. Die Antwort gilt auch für spätere Aktualisierungen.</li>
   <li>Windows: Sind von einer alten Fassung nur noch Reste übrig, fragt der DICOM-Converter ausdrücklich nach diesen Resten statt nach einer „installierten alten Fassung“; die Suche läuft nach dem Update einmal neu, auch wenn früher nichts gefunden wurde. Eigene Einträge im PATH bleiben beim Aufräumen unverändert erhalten.</li>
 </ul>
-<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.657 <span class="muted">· 05.12.2026</span></h3>
 <ul>
   <li>Vortrag reparieren: Hinweise, die Keynote beim Öffnen alter Präsentationen zeigt („Filme konnten nicht konvertiert werden“), bestätigt der DICOM-Converter jetzt selbst mit OK, ohne Keynote in den Vordergrund zu holen; sie stehen im Protokoll. Bisher wartete das unsichtbare Keynote mit hüpfendem Symbol im Dock, bis man selbst klickte. Beim ersten Mal fragt macOS nach der Erlaubnis unter Bedienungshilfen.</li>
@@ -712,7 +718,7 @@ Weiterentwicklung unterstützen möchte, kann das gern über
 
 
 <p class="muted" style="margin-top:3em">Alle Bilder auf dieser Seite zeigen Testpatienten („Mustermann“), keine echten Patientendaten.<br>
-DICOM-Converter 3.0.0.682 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.0.0.691 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
