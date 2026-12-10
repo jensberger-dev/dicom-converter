@@ -22,6 +22,7 @@
    "version": "3.0.0.682",
    "date": "08.12.2026",
    "items": [
+    "Mac: Mitteilungen kommen jetzt vom DICOM-Converter selbst (mit seinem Symbol statt vom Skripteditor) und sagen mehr: kurz, was erledigt ist (z. B. „Fertig“ – „2 Untersuchungen · 3 Filme, 14 Bilder“) und ob etwas anzusehen ist. Knöpfe „Im Finder zeigen“ und bei Problemen „Protokoll öffnen“. Beim ersten Mal fragt macOS, ob Mitteilungen erlaubt sind; wurde die Frage abgelehnt oder übersehen, führt „Ablage → Mitteilungen erlauben …“ direkt zur passenden Einstellung. Schnellaktionen melden sich nur noch einmal. Linux: Mitteilungen mit Programmname und Symbol.",
     "Protokoll: Jeder Lauf bekommt wie früher in 2.0.8 eine eigene Protokolldatei mit Zeitpunkt und Aufgabe im Namen; „Protokoll öffnen“ zeigt genau diesen Lauf. Protokolle, die älter als 30 Tage sind, räumt der DICOM-Converter selbst weg (auch die bisherige gemeinsame Datei).",
     "Canon Aplio i-Serie: Die Gerätebeschriftung „Precision+ ApliPure+“ oben rechts löst keine Warnung „Mögliche unzureichende Anonymisierung“ mehr aus, wenn ein Patientenname ihr zufällig ähnelt."
    ]
@@ -56,6 +57,7 @@
    "items": [
     "Im Programmfenster gibt es das Filmformat „MOV – MJPEG wie Version 2“ nicht mehr. Wer es früher gewählt oder gespeichert hat, bekommt jetzt „Automatisch“, also MP4. MJPEG-Filme wie in Version 2 gibt es weiter im Terminal mit --preset mjpeg-mov.",
     "„Filme – nachträglich anonymisieren“: Bekommen mehrere Filme denselben Namen (Geräte ohne Uhrzeit im Bild), folgen die Nummern „2“, „3“ … wieder der Reihenfolge der Untersuchung. Seit 3.0.0.643 hing sie davon ab, welcher Film zuerst fertig war.",
+    "Linux: Ein bei der Einrichtung gewählter eigener EXAMS-Ordner und eigene Empfänger-Adressen (integration install --exams …, --listen …) bleiben beim Update erhalten. Bisher fielen sie still auf die Vorgabe zurück.",
     "Windows: Die Suche nach einer alten Fassung 1 oder 2 läuft nur noch, bis sie einmal nichts gefunden hat oder die alte Fassung entfernt wurde – nicht mehr bei jedem Start. Reste, die sich ohne Adminrechte nicht löschen lassen, führen nicht mehr dazu, dass die Frage immer wieder kommt."
    ]
   },
@@ -101,9 +103,19 @@
    "version": "3.0.0.618",
    "date": "02.12.2026",
    "items": [
+    "Linux: Doppelklick auf eine Protokollzeile zeigt die Datei markiert im Dateimanager (bisher nur ihr Ordner).",
+    "Der Hinweis über dem Protokoll nennt das eigene System: „im Finder“ (Mac), „im Explorer“ (Windows), „im Dateimanager“ (Linux).",
     "„Vortrag – reparieren“ erkennt schon reparierte Präsentationen schneller (liest von jedem Film nur noch den Kopf), und große Dateien (alte PowerPoint-Präsentationen, Filme, ZIP für den Versand) werden deutlich schneller eingelesen.",
     "ZIP für den Versand („Versand – Dateinamen anonymisieren“): auch Ordner über 4 GB ergeben ein gültiges ZIP (bisher unlesbar); Filme und Bilder werden nicht noch einmal gepackt (schneller), und große Dateien brauchen kaum Arbeitsspeicher.",
     "Windows: Bei einem Benutzernamen mit Umlaut oder anderen Sonderzeichen werden die eigenen Einstellungen (profiles.toml) wieder gefunden."
+   ]
+  },
+  {
+   "version": "3.0.0.607",
+   "date": "01.12.2026",
+   "items": [
+    "Linux: Wird das Programmfenster während einer Umwandlung vergrößert (z. B. maximiert), stehen die letzten Protokollzeilen nicht mehr doppelt da.",
+    "Linux: Das Fortschrittsfenster (Rechtsklick) hat eine kleinere Schrift wie unter Windows – die Ergebnistabelle passt wieder ganz hinein."
    ]
   },
   {
@@ -370,7 +382,8 @@
    "version": "3.0.0.308",
    "date": "07.11.2026",
    "items": [
-    "Rechtsklick-Menü neu geordnet: Die Einträge beginnen mit ihrer Gruppe – „DICOM“, „Filme“, „Versand“, „Vortrag“ – und stehen auf Mac und Windows gleich benannt in derselben Reihenfolge, z. B. „DICOM – konvertieren“, „Filme – reparieren“, „Versand – Dateinamen anonymisieren“. „Alte Filme in MP4 umwandeln“ heißt jetzt „Filme – in MP4 umwandeln (Platz sparen)“, „Alte Keynotes reparieren“ heißt „Vortrag – Keynotes reparieren“. Die alten Einträge verschwinden beim Update von selbst."
+    "Rechtsklick-Menü neu geordnet: Die Einträge beginnen mit ihrer Gruppe – „DICOM“, „Filme“, „Versand“, „Vortrag“ – und stehen auf Mac und Windows gleich benannt in derselben Reihenfolge, z. B. „DICOM – konvertieren“, „Filme – reparieren“, „Versand – Dateinamen anonymisieren“. „Alte Filme in MP4 umwandeln“ heißt jetzt „Filme – in MP4 umwandeln (Platz sparen)“, „Alte Keynotes reparieren“ heißt „Vortrag – Keynotes reparieren“. Die alten Einträge verschwinden beim Update von selbst.",
+    "Linux bekommt die neue Ordnung mit der nächsten Linux-Fassung; die Einträge stehen dann unter Skripte → DICOM-Converter 3."
    ]
   },
   {
@@ -383,16 +396,6 @@
     "Filme: Abdeckungen sitzen jetzt pixelgenau. Beginnt eine Abdeckung auf einer ungeraden Zeile oder Spalte, blieb bisher am Rand eine Pixelzeile sichtbar (z. B. Siemens Sequoia: Unterkante der Patientennummer über dem Datum).",
     "Siemens ACUSON Sequoia (ältere Software) und Redwood: Ist am Gerät keine Patienteneinblendung eingeschaltet, bleibt die Sondenbezeichnung oben rechts (z. B. „5C1“) jetzt sichtbar. Steht dort etwas anderes, wird weiterhin abgedeckt.",
     "Programmfenster: Das Format „DICOM – anonymisiert, verlustfrei“ heißt jetzt „DICOM zu DICOM (anonymisiert)“ – wie der Eintrag im Rechtsklick-Menü."
-   ]
-  },
-  {
-   "version": "3.0.0.296",
-   "date": "05.11.2026",
-   "items": [
-    "Neu im Rechtsklick-Menü: „DICOM zu DICOM anonymisieren“ – die Bilder bleiben DICOM, ohne Namen und persönliche Angaben, z. B. für Kollegen, Lehre oder ein anderes PACS.",
-    "Format „DICOM – anonymisiert“: Name, Patientennummer und Geburtsdatum werden jetzt auch aus Untersuchungs- und Serienbeschreibungen entfernt, falls sie dort stehen.",
-    "Programmfenster: Ein Doppelklick auf eine Zeile im Protokoll findet die Datei auch dann, wenn der Patientenordner am Ende der Umwandlung umbenannt wurde (Vorsatz „CEUS“, „B-Bild“, „Punktion“).",
-    "Format „DICOM – anonymisiert“: Der Vermerk im DICOM-Kopf und das Handbuch beschreiben genauer, was mit Ultraschallbildern geschieht – außerhalb der Abdeckungen bleibt das Bild exakt gleich, die Datei wird aber neu geschrieben."
    ]
   }
  ],
@@ -417,6 +420,7 @@
    "version": "3.0.0.682",
    "date": "08.12.2026",
    "items": [
+    "Mac: notifications now come from DICOM-Converter itself (with its icon instead of Script Editor) and say briefly what was done (e.g. “Done” – “2 examinations · 3 movies, 14 images”) and whether something needs a look. Buttons “Show in Finder” and, on problems, “Open log”. The first time, macOS asks whether notifications are allowed; if the question was declined or missed, “File → Allow notifications …” leads straight to the setting. Quick actions now notify only once. Linux: notifications with program name and icon.",
     "Log: as in 2.0.8, every run gets its own log file with time and task in its name; “Open log” shows exactly this run. Logs older than 30 days are removed automatically (including the previous shared file).",
     "Canon Aplio i-series: The device label “Precision+ ApliPure+” at the top right no longer triggers a “possibly insufficient anonymization” warning when a patient name happens to resemble it."
    ]
@@ -451,6 +455,7 @@
    "items": [
     "The movie format “MOV – MJPEG as in version 2” is no longer offered in the program window. If you chose or saved it earlier, you now get “Automatic”, i.e. MP4. MJPEG movies as in version 2 are still available in the terminal with --preset mjpeg-mov.",
     "“Movies – anonymize afterwards”: when several movies get the same name (devices that show no time in the image), the numbers “2”, “3” … follow the order of the examination again. Since 3.0.0.643 they depended on which movie was finished first.",
+    "Linux: a custom EXAMS folder and custom receiver addresses chosen at setup (integration install --exams …, --listen …) are kept on update. Until now they silently fell back to the defaults.",
     "Windows: the search for an old version 1 or 2 now only runs until it has once found nothing or the old version has been removed – no longer at every start. Leftovers that cannot be deleted without administrator rights no longer make the question come back again and again."
    ]
   },
@@ -496,9 +501,19 @@
    "version": "3.0.0.618",
    "date": "02.12.2026",
    "items": [
+    "Linux: double-clicking a log line shows the file selected in the file manager (previously only its folder).",
+    "The tip above the log names your own system: “in Finder” (Mac), “in Explorer” (Windows), “in the file manager” (Linux).",
     "“Presentation – repair” recognises already repaired presentations faster (it now reads only the header of each movie), and large files (old PowerPoint presentations, movies, ZIP for sending) are read much faster.",
     "ZIP for sending (“Sending – anonymize file names”): folders over 4 GB now give a valid ZIP (previously unreadable); movies and images are not compressed a second time (faster), and large files need hardly any memory.",
     "Windows: with a user name containing umlauts or other special characters, your own settings (profiles.toml) are found again."
+   ]
+  },
+  {
+   "version": "3.0.0.607",
+   "date": "01.12.2026",
+   "items": [
+    "Linux: If the program window is enlarged during a conversion (e.g. maximised), the last log lines no longer appear twice.",
+    "Linux: The progress window (right-click) uses a smaller font, as on Windows – the results table fits completely again."
    ]
   },
   {
@@ -765,7 +780,8 @@
    "version": "3.0.0.308",
    "date": "07.11.2026",
    "items": [
-    "Context menu reorganized: the entries start with their group – “DICOM”, “Filme” (movies), “Versand” (sending), “Vortrag” (lecture) – and have the same names in the same order on Mac and Windows, e.g. “DICOM – konvertieren”, “Filme – reparieren”, “Versand – Dateinamen anonymisieren”. “Alte Filme in MP4 umwandeln” is now called “Filme – in MP4 umwandeln (Platz sparen)”, “Alte Keynotes reparieren” is called “Vortrag – Keynotes reparieren”. The old entries disappear by themselves during the update."
+    "Context menu reorganized: the entries start with their group – “DICOM”, “Filme” (movies), “Versand” (sending), “Vortrag” (lecture) – and have the same names in the same order on Mac and Windows, e.g. “DICOM – konvertieren”, “Filme – reparieren”, “Versand – Dateinamen anonymisieren”. “Alte Filme in MP4 umwandeln” is now called “Filme – in MP4 umwandeln (Platz sparen)”, “Alte Keynotes reparieren” is called “Vortrag – Keynotes reparieren”. The old entries disappear by themselves during the update.",
+    "Linux gets the new order with the next Linux version; the entries will then be under Scripts → DICOM-Converter 3."
    ]
   },
   {
@@ -778,16 +794,6 @@
     "Movies: masks now sit pixel-exactly. If a mask started on an odd row or column, a pixel row used to remain visible at the edge (e.g. Siemens Sequoia: bottom edge of the patient number above the date).",
     "Siemens ACUSON Sequoia (older software) and Redwood: if no patient display is switched on at the device, the probe name at the top right (e.g. “5C1”) now stays visible. If something else is shown there, it is still covered.",
     "Program window: the format “DICOM – anonymisiert, verlustfrei” is now called “DICOM zu DICOM (anonymisiert)” – like the entry in the context menu."
-   ]
-  },
-  {
-   "version": "3.0.0.296",
-   "date": "05.11.2026",
-   "items": [
-    "New in the context menu: “DICOM zu DICOM anonymisieren” (anonymize DICOM to DICOM) – the images stay DICOM, without names and personal details, e.g. for colleagues, teaching or another PACS.",
-    "Format “DICOM – anonymisiert”: name, patient number and date of birth are now also removed from study and series descriptions if they appear there.",
-    "Program window: double-clicking a line in the log finds the file even if the patient folder was renamed at the end of the conversion (prefix “CEUS”, “B-Bild”, “Punktion”).",
-    "Format “DICOM – anonymisiert”: the note in the DICOM header and the manual describe more precisely what happens to ultrasound images – outside the masks the image stays exactly the same, but the file is rewritten."
    ]
   }
  ],
@@ -811,6 +817,18 @@
    "sha256": "e8f4c455e0b56a0c983f11ce77f5651458779dec8b5d78caf4e60b70e5fbc55e"
   },
   {
+   "name": "DICOM-Converter-Linux-aarch64.AppImage",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61499912,
+   "sha256": "891dbcc2f7eab2bb5fdb454242ffebcf03fc07bfc7d95413eec718002b159f34"
+  },
+  {
+   "name": "DICOM-Converter-Linux-x86_64.AppImage",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63736312,
+   "sha256": "414194e38bcdcaaa70198d8cfa56e1cde1792bd8bff3db3376831b09bba86e25"
+  },
+  {
    "name": "DICOM-Converter-macOS.pkg",
    "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-macOS.pkg",
    "size": 99903385,
@@ -825,8 +843,8 @@
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
    "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Neuerungen.pdf",
-   "size": 69791,
-   "sha256": "05575528e6673bc1c2fc6303cd2c7bdc26064793477437d2d3b08e3ce9123049"
+   "size": 70533,
+   "sha256": "1c9d73054b427a2462bf0f773e9f753a1d5661ee064ccf3d6eb240d2c1f1cd7a"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
@@ -837,8 +855,8 @@
   {
    "name": "DICOM-Converter-Whats-New.pdf",
    "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Whats-New.pdf",
-   "size": 68412,
-   "sha256": "328128e04e253cb5b0f5defc78ac62fb63bc75d00ca8607ba7d62ba42c3b5887"
+   "size": 69187,
+   "sha256": "690439fc3327a59dcbf1a19198faaf106e1dfdd08e0448df965ef2b34d30849e"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
