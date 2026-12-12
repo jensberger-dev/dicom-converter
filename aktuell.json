@@ -1,7 +1,14 @@
 {
- "version": "3.1.695",
+ "version": "3.1.698",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.698",
+   "date": "12.12.2026",
+   "items": [
+    "Wieder da (wie in 2.0.8 „Film beschleunigen“): **Filme – verlangsamen oder beschleunigen** im Rechtsklick-Menü und im Reiter Werkzeuge. Das Programm fragt nach dem Faktor – z. B. 10 für 10-mal so schnell, -2 für halb so schnell. Der Vorschlag passt zur Länge des Films: kurze Loops halb so schnell, lange Aufnahmen auf etwa 15 Sekunden verkürzt. Der neue Film liegt neben dem Original. Nur für einzelne Filme, nicht für Ordner."
+   ]
+  },
   {
    "version": "3.1.695",
    "date": "10.12.2026",
@@ -385,21 +392,16 @@
     "Rechtsklick-Menü neu geordnet: Die Einträge beginnen mit ihrer Gruppe – „DICOM“, „Filme“, „Versand“, „Vortrag“ – und stehen auf Mac und Windows gleich benannt in derselben Reihenfolge, z. B. „DICOM – konvertieren“, „Filme – reparieren“, „Versand – Dateinamen anonymisieren“. „Alte Filme in MP4 umwandeln“ heißt jetzt „Filme – in MP4 umwandeln (Platz sparen)“, „Alte Keynotes reparieren“ heißt „Vortrag – Keynotes reparieren“. Die alten Einträge verschwinden beim Update von selbst.",
     "Linux bekommt die neue Ordnung mit der nächsten Linux-Fassung; die Einträge stehen dann unter Skripte → DICOM-Converter 3."
    ]
-  },
-  {
-   "version": "3.0.0.306",
-   "date": "06.11.2026",
-   "items": [
-    "Zonare z.one: Bei Einzelbildern blieb am linken Rand ein Rest der Patientennummer sichtbar – jetzt vollständig abgedeckt.",
-    "Name oder Kürzel des Untersuchers im Bildkopf werden jetzt abgedeckt, das Untersuchungsprogramm (z. B. „Abdomen“) bleibt dafür sichtbar – bei Canon/Toshiba Aplio und Xario sowie GE LOGIQ, auch bei DICOM als Zielformat und bei der nachträglichen Anonymisierung. Bei Canon Aplio i reicht die Abdeckung nicht mehr in den Rahmen unter dem Kopf.",
-    "Nachträgliche Anonymisierung: Ist das Gerät eindeutig erkannt, gelten genau die Abdeckungen wie beim Umwandeln nach DICOM. Einrichtungsnamen mit Komma (z. B. „Klinikum Musterstadt, Gastro/Sono“) bleiben stehen, und der Rahmen unter dem Kopf bleibt unversehrt.",
-    "Filme: Abdeckungen sitzen jetzt pixelgenau. Beginnt eine Abdeckung auf einer ungeraden Zeile oder Spalte, blieb bisher am Rand eine Pixelzeile sichtbar (z. B. Siemens Sequoia: Unterkante der Patientennummer über dem Datum).",
-    "Siemens ACUSON Sequoia (ältere Software) und Redwood: Ist am Gerät keine Patienteneinblendung eingeschaltet, bleibt die Sondenbezeichnung oben rechts (z. B. „5C1“) jetzt sichtbar. Steht dort etwas anderes, wird weiterhin abgedeckt.",
-    "Programmfenster: Das Format „DICOM – anonymisiert, verlustfrei“ heißt jetzt „DICOM zu DICOM (anonymisiert)“ – wie der Eintrag im Rechtsklick-Menü."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.698",
+   "date": "12.12.2026",
+   "items": [
+    "Back again (as in 2.0.8 “Film beschleunigen”): **Movies – slow down or speed up** in the context menu and on the Tools tab. The program asks for the factor – e.g. 10 for 10 times as fast, -2 for half as fast. The suggestion matches the length of the movie: short loops half as fast, long recordings shortened to about 15 seconds. The new movie is placed next to the original. Single movies only, not folders."
+   ]
+  },
   {
    "version": "3.1.695",
    "date": "10.12.2026",
@@ -783,92 +785,80 @@
     "Context menu reorganized: the entries start with their group – “DICOM”, “Filme” (movies), “Versand” (sending), “Vortrag” (lecture) – and have the same names in the same order on Mac and Windows, e.g. “DICOM – konvertieren”, “Filme – reparieren”, “Versand – Dateinamen anonymisieren”. “Alte Filme in MP4 umwandeln” is now called “Filme – in MP4 umwandeln (Platz sparen)”, “Alte Keynotes reparieren” is called “Vortrag – Keynotes reparieren”. The old entries disappear by themselves during the update.",
     "Linux gets the new order with the next Linux version; the entries will then be under Scripts → DICOM-Converter 3."
    ]
-  },
-  {
-   "version": "3.0.0.306",
-   "date": "06.11.2026",
-   "items": [
-    "Zonare z.one: on still images, a remnant of the patient number remained visible at the left edge – now completely covered.",
-    "The examiner’s name or initials in the image header are now covered, while the examination preset (e.g. “Abdomen”) stays visible – on Canon/Toshiba Aplio and Xario as well as GE LOGIQ, also with DICOM as the output format and when anonymizing afterwards. On Canon Aplio i the mask no longer reaches into the frame below the header.",
-    "Anonymizing afterwards: if the device is recognized unambiguously, exactly the same masks apply as when converting to DICOM. Institution names with a comma (e.g. “Klinikum Musterstadt, Gastro/Sono”) stay, and the frame below the header stays intact.",
-    "Movies: masks now sit pixel-exactly. If a mask started on an odd row or column, a pixel row used to remain visible at the edge (e.g. Siemens Sequoia: bottom edge of the patient number above the date).",
-    "Siemens ACUSON Sequoia (older software) and Redwood: if no patient display is switched on at the device, the probe name at the top right (e.g. “5C1”) now stays visible. If something else is shown there, it is still covered.",
-    "Program window: the format “DICOM – anonymisiert, verlustfrei” is now called “DICOM zu DICOM (anonymisiert)” – like the entry in the context menu."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/changes.txt",
-   "size": 299996,
-   "sha256": "088c3f9ce09cbbfdf49a3a0a376ea3891c9186139766b86adc42cf23880a0f88"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/changes.txt",
+   "size": 301699,
+   "sha256": "319d192091fe1ae59269da904b9d7acd7e69bd9ed596d2aeefe8b783551defbc"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Handbuch.pdf",
-   "size": 287065,
-   "sha256": "dd0013be7c8cd4bbe30d1c60a492252d3ac4b34eee30f696cb973ad6a14f0b6e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Handbuch.pdf",
+   "size": 287921,
+   "sha256": "24d1180f468026850913c7687f4e1785f11423c7381453b9e1139346c9315b7c"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83721,
-   "sha256": "e8f4c455e0b56a0c983f11ce77f5651458779dec8b5d78caf4e60b70e5fbc55e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84288,
+   "sha256": "2fba9143e247d4ad98fcfa8edba52d590042242c44ed1e8dd5d08c59b08e2dcf"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61499912,
-   "sha256": "891dbcc2f7eab2bb5fdb454242ffebcf03fc07bfc7d95413eec718002b159f34"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61540872,
+   "sha256": "a3edda9a329f1a4fbbece34ff4c10128d93f9ff8deeca1abb5f2575ab47218c9"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63736312,
-   "sha256": "414194e38bcdcaaa70198d8cfa56e1cde1792bd8bff3db3376831b09bba86e25"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63740408,
+   "sha256": "c0e7d5b43e1dccaa11b31a8618eaf4e2d53c5ab108699c2a6d357b558cc3f100"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-macOS.pkg",
-   "size": 99903385,
-   "sha256": "b455eb057b2c877f55d2b690efcc85a3a6734f6a19b4830028c5c5ed1c8e5877"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-macOS.pkg",
+   "size": 99960723,
+   "sha256": "4e39a4a36c098abe6b5a46cb9d182a94749e1471c60c6d78f7155391707f6ba6"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Manual.pdf",
-   "size": 280444,
-   "sha256": "8371754eb01915c3fe4b8e2af6ef0c1a5ffa8f6250b61d5569ee4e33030bee47"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Manual.pdf",
+   "size": 281262,
+   "sha256": "8176fd20bf3da59ba6f3eab851a73e08ffb0b774e9493c09a7ca588a396496dd"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Neuerungen.pdf",
-   "size": 70533,
-   "sha256": "1c9d73054b427a2462bf0f773e9f753a1d5661ee064ccf3d6eb240d2c1f1cd7a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Neuerungen.pdf",
+   "size": 70656,
+   "sha256": "5cbf7c2ff8cab1f96d6946fa2eb14af666c734c81d13ac24eee314b4ed7e704f"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82314,
-   "sha256": "3684b825e5cbad03671557f4bfee1b726dfbfb4632a9ae3dcbaf51e8a3f49b85"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82928,
+   "sha256": "496602403c40fe84fb0dea00d51efc9a79d980db7e02991d607de4393389db8a"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Whats-New.pdf",
-   "size": 69187,
-   "sha256": "690439fc3327a59dcbf1a19198faaf106e1dfdd08e0448df965ef2b34d30849e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Whats-New.pdf",
+   "size": 69341,
+   "sha256": "a8426a2a521a6b69c9bd08cedd1fd1033dcdeb1e4920faab18de01bfb50dfc73"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59835255,
-   "sha256": "102bd293f131fa13b424be2da95c482669a9b2b0ce7dd640ff551f746eaca284"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59857322,
+   "sha256": "3b3e74a6a6872bb1db81672177a8f346329c146bbed72e71c234bbdf33c8ca36"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.695/DICOM-Converter-Windows-Setup.exe",
-   "size": 45548505,
-   "sha256": "c855f96508eb1b9973c0f4844ef79eee881ca4d0b00cd1335dec049ff9b3d572"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.698/DICOM-Converter-Windows-Setup.exe",
+   "size": 45574217,
+   "sha256": "93c236d5665339541617c32d6bc2e2429f3d669ac2d2f0cb8ee0bef25d580420"
   }
  ]
 }

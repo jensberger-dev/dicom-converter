@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.695 · Stand 10.12.2026 · für macOS, Windows und Linux</p>
+<p class="muted">Version 3.1.698 · Stand 12.12.2026 · für macOS, Windows und Linux</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -103,7 +103,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   
 </div>
 <p class="muted">Mac ab macOS 11 (Apple Silicon und Intel), von Apple signiert · Windows 10 oder 11 (64 Bit) · Linux (x64; für ARM-Rechner: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage für ARM</a>) · <a href="#voraussetzungen">Systemvoraussetzungen</a></p>
-<p class="muted">Version 3.1.695 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.1.698 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Neuerungen.pdf" data-klick="download-neuerungen">Was ist neu gegenüber 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>Der DICOM-Converter ist kostenlos. Seine Weiterentwicklung kostet aber Geld – für das Apple-Entwicklerprogramm (damit der Mac das Programm ohne Warnung startet) und für den KI-Assistenten Claude, mit dem er entwickelt wird. Über eine Unterstützung freue ich mich sehr.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Unterstützen mit PayPal</a>
@@ -111,6 +111,10 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 
 
 <h2 id="neu">Neu in den letzten Versionen</h2>
+<h3>Version 3.1.698 <span class="muted">· 12.12.2026</span></h3>
+<ul>
+  <li>Wieder da (wie in 2.0.8 „Film beschleunigen“): **Filme – verlangsamen oder beschleunigen** im Rechtsklick-Menü und im Reiter Werkzeuge. Das Programm fragt nach dem Faktor – z. B. 10 für 10-mal so schnell, -2 für halb so schnell. Der Vorschlag passt zur Länge des Films: kurze Loops halb so schnell, lange Aufnahmen auf etwa 15 Sekunden verkürzt. Der neue Film liegt neben dem Original. Nur für einzelne Filme, nicht für Ordner.</li>
+</ul>
 <h3>Version 3.1.695 <span class="muted">· 10.12.2026</span></h3>
 <ul>
   <li>Neue Versionsnummer: 3.1 und die fortlaufende Build-Nummer, z. B. 3.1.700 (bisher 3.0.0.&lt;Build&gt;). Die Build-Nummer zählt einfach weiter; der Update-Hinweis funktioniert auch von älteren Fassungen aus.</li>
@@ -121,13 +125,13 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
   <li>„Im Finder zeigen“ bzw. „Im Explorer zeigen“ in der Mitteilung zeigt das neue Ergebnis markiert: den Ordner der eben umgewandelten Untersuchung in EXAMS (bei mehreren Patienten wie bisher EXAMS).</li>
   <li>Vortrag reparieren: Das Fortschrittsfenster blieb nach „fertig“ bis zu einer Stunde stehen (Schließen gesperrt), wenn Keynote während des Neuzeichnens der Finder-Vorschau beendet wurde. Jetzt geht es sofort weiter; der Schritt steht als eigene Zeile im Protokoll.</li>
 </ul>
+<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.682 <span class="muted">· 08.12.2026</span></h3>
 <ul>
   <li>Mac: Mitteilungen kommen jetzt vom DICOM-Converter selbst (mit seinem Symbol statt vom Skripteditor) und sagen mehr: kurz, was erledigt ist (z. B. „Fertig“ – „2 Untersuchungen · 3 Filme, 14 Bilder“) und ob etwas anzusehen ist. Knöpfe „Im Finder zeigen“ und bei Problemen „Protokoll öffnen“. Beim ersten Mal fragt macOS, ob Mitteilungen erlaubt sind; wurde die Frage abgelehnt oder übersehen, führt „Ablage → Mitteilungen erlauben …“ direkt zur passenden Einstellung. Schnellaktionen melden sich nur noch einmal. Linux: Mitteilungen mit Programmname und Symbol.</li>
   <li>Protokoll: Jeder Lauf bekommt wie früher in 2.0.8 eine eigene Protokolldatei mit Zeitpunkt und Aufgabe im Namen; „Protokoll öffnen“ zeigt genau diesen Lauf. Protokolle, die älter als 30 Tage sind, räumt der DICOM-Converter selbst weg (auch die bisherige gemeinsame Datei).</li>
   <li>Canon Aplio i-Serie: Die Gerätebeschriftung „Precision+ ApliPure+“ oben rechts löst keine Warnung „Mögliche unzureichende Anonymisierung“ mehr aus, wenn ein Patientenname ihr zufällig ähnelt.</li>
 </ul>
-<details><summary>Ältere Versionen</summary>
 <h3>Version 3.0.0.671 <span class="muted">· 06.12.2026</span></h3>
 <ul>
   <li>Windows: Reste einer früheren Fassung des DICOM-Converters werden zuverlässiger erkannt und entfernt, auch wenn dabei noch ein altes Fenster offen ist oder der Benutzerordner ein Leerzeichen enthält. Eigene Ordner, die nur zufällig so heißen, bleiben unangetastet; die Meldungen sprechen dann ausdrücklich von „Resten“.</li>
@@ -672,6 +676,7 @@ nicht im Bild (siehe <a href="#datenschutz">Datenschutz</a>).</p>
   <tr><td><b>Filme – in Einzelbilder zerlegen</b></td><td>Jedes Bild eines Films als PNG speichern, z.&nbsp;B. für Abbildungen.</td></tr>
   <tr><td><b>Filme – nachträglich anonymisieren</b></td><td>Für Filme und Bilder, die direkt vom Gerät als AVI/MP4 exportiert wurden: Hersteller und Patientendaten werden am Bild erkannt und überdeckt.</td></tr>
   <tr><td><b>Filme – reparieren und in MP4 umwandeln</b></td><td>Zählt alle Filme eines Ordners und zeigt einen Überblick. <b>Alles in MP4:</b> Filme, die nicht mehr spielen oder beschädigt sind, werden repariert, alle anderen alten Formate (MOV, AVI, WMV, MPG, WebM) werden MP4 – alte Filme etwa halb so groß. <b>Nur reparieren:</b> nur Defektes, das Format bleibt. Der Ton bleibt erhalten; danach die Frage nach den Originalen.</td></tr>
+  <tr><td><b>Filme – verlangsamen oder beschleunigen</b></td><td>Einen Film schneller oder langsamer abspielen lassen – das Programm fragt nach dem Faktor (z.&nbsp;B. 10 = 10-mal so schnell, -2 = halb so schnell) und schlägt einen zur Länge passenden Wert vor.</td></tr>
   <tr><td><b>Filme – zusammensetzen</b></td><td>Alle Filme eines Ordners zu einem Film verbinden.</td></tr>
   <tr><td><b>Versand – Dateinamen anonymisieren</b></td><td>Entfernt Namen aus den Dateinamen, auf Wunsch gleich als ZIP zum Verschicken.</td></tr>
   <tr><td><b>Vortrag – in Präsentation einfügen</b></td><td>Bilder und Filme direkt in eine Präsentation – auch einen ganzen Ordner. Mac: Keynote oder PowerPoint (fragt, wenn beide da sind, und merkt sich die Wahl), Windows: PowerPoint.</td></tr>
@@ -722,7 +727,7 @@ Weiterentwicklung unterstützen möchte, kann das gern über
 
 
 <p class="muted" style="margin-top:3em">Alle Bilder auf dieser Seite zeigen Testpatienten („Mustermann“), keine echten Patientendaten.<br>
-DICOM-Converter 3.1.695 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.1.698 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
