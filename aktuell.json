@@ -1,7 +1,15 @@
 {
- "version": "3.1.737",
+ "version": "3.1.748",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.748",
+   "date": "19.12.2026",
+   "items": [
+    "Empfänger auf dem NAS: Der DICOM-Converter gibt es jetzt auch als Docker-Image für NAS-Geräte (z. B. Synology, Ugreen). Das Ultraschallgerät sendet direkt an das NAS, die Filme und Bilder liegen sofort in der Freigabe – ohne eigenen Rechner. Der Container aktualisiert sich nachts selbst. Anleitung im Handbuch, Abschnitt „Empfänger auf dem NAS“.",
+    "Empfänger: Keine Untersuchung geht mehr verloren. Was nach einem Stromausfall, Absturz oder Neustart noch nicht umgewandelt ist, wandelt der Empfänger beim Start um; er sieht außerdem alle 5 Minuten nach. Wie lange die empfangenen DICOM-Daten aufbewahrt werden, lässt sich in der profiles.toml einstellen ([receiver], keep_days)."
+   ]
+  },
   {
    "version": "3.1.737",
    "date": "19.12.2026",
@@ -377,25 +385,17 @@
    "items": [
     "Windows: In Rückfragen waren längere Knopfnamen wie „Zusammenfügen“ abgeschnitten; die Knöpfe passen sich jetzt dem Text an."
    ]
-  },
-  {
-   "version": "3.0.0.364",
-   "date": "09.11.2026",
-   "items": [
-    "Neu: „Filme – reparieren und in MP4 umwandeln“ ersetzt „Filme – reparieren“ und „Filme – in MP4 umwandeln“. Ein Überblick nennt, was nicht spielt, was in älteren Formaten vorliegt und was schon in Ordnung ist. Zur Wahl stehen „Alles in MP4“ – jetzt für alle Formate (MOV, AVI, WMV, MPG, WebM …), nicht nur alte MJPEG-Filme – oder „Nur reparieren“, bei dem das Format bleibt. Filme mit Ton werden nicht mehr übersprungen, der Ton bleibt erhalten.",
-    "Neu im Rechtsklick-Menü: „Filme – beschneiden“ schneidet die Kopfzeile mit Namen und Datum von fertigen Filmen und Bildern ab, auch von Dateien direkt vom Gerät. Hersteller und Modell werden je Datei erkannt wie beim Anonymisieren, so dass auch Geräte gleicher Bildgröße mit verschieden hohem Kopf richtig beschnitten werden.",
-    "„DICOM – konvertieren“ fragt selbst, ob die Loops einer Untersuchung zu einem Film zusammengefügt werden sollen – nur, wenn eine Untersuchung mehrere Loops gleicher Bildgröße hat. Der eigene Eintrag „mit Glue“ entfällt.",
-    "„Vortrag – in Präsentation einfügen“ ersetzt „… in Keynote einfügen“ und „… in PowerPoint einfügen“: Auf dem Mac fragt es „Keynote oder PowerPoint?“ (nur, wenn beide installiert sind), unter Windows nimmt es PowerPoint.",
-    "Bei „Zusammenfügen oder einzeln lassen?“ und „Keynote oder PowerPoint?“ ist die Wahl vom letzten Mal vorgewählt.",
-    "Originale: Alle Werkzeuge, die Dateien ersetzen, fragen gleich – löschen oder aufheben. Aufgehobene Originale liegen immer in Ordnern „zum Löschen“: gesammelt in einem im gewählten Ordner oder je Ordner einer. Ein älteres Original gleichen Namens wird nie überschrieben.",
-    "Programmfenster, Reiter „Werkzeuge“: enthält genau die Einträge des Rechtsklick-Menüs – gleich benannt, in derselben Reihenfolge und mit denselben Rückfragen. Was es nur dort gibt, steht darunter mit „(nicht im Kontextmenü)“. Das Häkchen „Quelle löschen“ und der eigene Toshiba-Eintrag entfallen; „Filme – nachträglich anonymisieren“ erkennt Toshiba/Canon selbst und setzt mit dem Parameter „glue“ die Loops eines Tages zu einem Film zusammen.",
-    "Behoben: Alte QuickTime-Referenzfilme (häufig in alten Keynote-Präsentationen), deren Datendatei Umlaute, Akzente oder andere Sonderzeichen im Namen hat oder deren Name vom alten Mac gekürzt abgelegt wurde, wurden nicht repariert („Daten fehlen“), und die Datendatei wurde als eigener Film umgewandelt und weggeräumt.",
-    "Dateinamen mit Umlauten und Akzenten werden überall gleich erkannt, auch von älteren Mac-Platten oder von dort kopiert. Ein eigener Ordner wie „zum Lernen“ gilt nicht mehr als Löschordner.",
-    "Behoben: Konnte Keynote beim Reparieren eine Präsentation nicht öffnen, blieb das im Hintergrund gestartete Keynote mit einem unsichtbaren Hinweis stehen und ließ sich nicht mehr beenden."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.748",
+   "date": "19.12.2026",
+   "items": [
+    "Receiver on the NAS: the DICOM-Converter is now also available as Docker image for NAS devices (e.g. Synology, Ugreen). The ultrasound device sends directly to the NAS, the movies and images are in the share right away – without a separate computer. The container updates itself at night. Instructions in the manual, section “Receiver on the NAS”.",
+    "Receiver: no study gets lost any more. Whatever is not converted yet after a power failure, crash or restart is converted at the next start; the receiver also checks every 5 minutes. How long received DICOM data are kept can be set in profiles.toml ([receiver], keep_days)."
+   ]
+  },
   {
    "version": "3.1.737",
    "date": "19.12.2026",
@@ -771,96 +771,80 @@
    "items": [
     "Windows: in questions, longer button names such as “Zusammenfügen” (join) were cut off; the buttons now adapt to the text."
    ]
-  },
-  {
-   "version": "3.0.0.364",
-   "date": "09.11.2026",
-   "items": [
-    "New: “Filme – reparieren und in MP4 umwandeln” (repair and convert to MP4) replaces “Filme – reparieren” and “Filme – in MP4 umwandeln”. An overview states what does not play, what is in older formats and what is already fine. You can choose “Alles in MP4” (everything to MP4) – now for all formats (MOV, AVI, WMV, MPG, WebM …), not only old MJPEG movies – or “Nur reparieren” (repair only), where the format stays. Movies with sound are no longer skipped; the sound is kept.",
-    "New in the context menu: “Filme – beschneiden” (crop) cuts off the header line with name and date from finished movies and images, including files straight from the device. Manufacturer and model are recognized per file as when anonymizing, so that devices with the same image size but headers of different heights are cropped correctly too.",
-    "“DICOM – konvertieren” (convert) itself asks whether the loops of an examination should be joined into one movie – only if an examination has several loops of the same image size. The separate entry “mit Glue” is gone.",
-    "“Vortrag – in Präsentation einfügen” (insert into presentation) replaces “… in Keynote einfügen” and “… in PowerPoint einfügen”: on the Mac it asks “Keynote oder PowerPoint?” (only if both are installed), on Windows it uses PowerPoint.",
-    "For “Zusammenfügen oder einzeln lassen?” (join or keep separate?) and “Keynote oder PowerPoint?” the choice from last time is preselected.",
-    "Originals: all tools that replace files ask the same question – delete or keep. Kept originals are always in “zum Löschen” folders: collected in one in the chosen folder, or one per folder. An older original with the same name is never overwritten.",
-    "Program window, tab “Werkzeuge” (tools): contains exactly the entries of the context menu – with the same names, in the same order and with the same questions. Anything that exists only there is listed below with “(nicht im Kontextmenü)” (not in the context menu). The tick box “Quelle löschen” (delete source) and the separate Toshiba entry are gone; “Filme – nachträglich anonymisieren” recognizes Toshiba/Canon by itself and, with the parameter “glue”, joins the loops of one day into one movie.",
-    "Fixed: old QuickTime reference movies (common in old Keynote presentations) whose data file has umlauts, accents or other special characters in its name, or whose name was stored shortened by the old Mac, were not repaired (“Daten fehlen”, data missing), and the data file was converted as a movie of its own and cleared away.",
-    "File names with umlauts and accents are recognized the same way everywhere, including those from older Mac disks or copied from them. A folder of your own such as “zum Lernen” is no longer treated as a deletion folder.",
-    "Fixed: if Keynote could not open a presentation while repairing, the Keynote started in the background was left waiting with an invisible notice and could no longer be quit."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/changes.txt",
-   "size": 329726,
-   "sha256": "aa1a966d14969a6730163f3c8ba0cf199d9b0a592e7b2024369b2b5e67e2a194"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/changes.txt",
+   "size": 337909,
+   "sha256": "a78ad6d87f02f1c4de39c4d72eead33a9df8d19d69dfa2ce2648b09151c9cb41"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Handbuch.pdf",
-   "size": 298613,
-   "sha256": "d6c96e3effb034abc19dddce3e73bc674dd2ab5a13489cb66b2050c3b41bbbf1"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Handbuch.pdf",
+   "size": 303940,
+   "sha256": "f1dbfa98a5b4461e44cc1f0c8d235c49b6adf497425c3b92b04ea1a307940c6d"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 83997,
-   "sha256": "fbb77b35a2af75907f1fcb753bcb6b118ed05ce41c5d716bce75816cf4f2adbd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84315,
+   "sha256": "751619597dbe821e3d33bbc68a38a5f3057ef01e26a01eba897ab4c818a70af0"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61639176,
-   "sha256": "a148ed6c5260d0634723f2799cc906102fce9bc61aaff7db2f3e6b2c9d7ff2ab"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61671944,
+   "sha256": "b8b401c26a0fbcfb8cdcd185c76d30d605480ca39d07b1eb74af08b69defec65"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63879672,
-   "sha256": "780a2a4e1a6bda4f596915d3f8025f4a217fe3ecd715c737601e57a1977c58ef"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63990264,
+   "sha256": "dfa0f93204be50f6cc81710b72a56fcc176c5307f1baa70d80fb5ba6f8db516f"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-macOS.pkg",
-   "size": 100201914,
-   "sha256": "e24eb34dbbfae0ca17a0c962d12aa4d4e87a3b60cfb391a6033581d21dc54d59"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-macOS.pkg",
+   "size": 100265805,
+   "sha256": "dc640208b3375ca5d45c5347d3c690441438c4242f8bfb2d46bcf2547cd50b3f"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Manual.pdf",
-   "size": 292393,
-   "sha256": "606c50396e15b9dcb7a124b4c6e67d5683b2f62da083d0eb2c4ee98bb08dfe4e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Manual.pdf",
+   "size": 297662,
+   "sha256": "f2760751084e53f65f449b3e0e8b7a4318ebe496aff20522892e200299b57d5d"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Neuerungen.pdf",
-   "size": 71344,
-   "sha256": "3d95bd42a69a02a70e31a159db20a4e93f5ee865694d651db75e4fe9769fb02f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Neuerungen.pdf",
+   "size": 71358,
+   "sha256": "d9307f86ab863938edc02c41124cf425630c21f954024cbbfaebd2cd0d95ae79"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82697,
-   "sha256": "a37a6bb9c13f02050f8bbb5e3efc10c88c4899087f61767979bfaae017d6a816"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 83016,
+   "sha256": "33b1fb0e76dd1f89a817a96d6e943536bfa0698991dc55e51d206db5819bdf58"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Whats-New.pdf",
-   "size": 69995,
-   "sha256": "ccb8bf8c4e9473ca5de21cf9d714274f8f954166cf8d01ebdf60c7cedd6c5f4d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Whats-New.pdf",
+   "size": 70006,
+   "sha256": "d277926c30815f9a11fbbac69a21bb15eaa664835b0900ee31dba6dd93a34cf5"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59986072,
-   "sha256": "cb108d186cae8f51ce13e33eaa539925cf5cc720a3254f0867017ee7bf5aa542"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 60046619,
+   "sha256": "149354db1b5ddfa02c825b85a4898482acef987e4df85266b196d6819c9ea92b"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Windows-Setup.exe",
-   "size": 45685650,
-   "sha256": "d81cc5906b53c20cf23281a9377b0eb33a74c1571e6b0a2c19199412fb8a6d2a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Windows-Setup.exe",
+   "size": 45721299,
+   "sha256": "1758b48c7062965ce5fac7805b0978f9dd6950a1b00e732015aa2e4e0c4e1de7"
   }
  ]
 }
