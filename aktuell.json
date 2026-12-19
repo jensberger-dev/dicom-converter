@@ -1,7 +1,20 @@
 {
- "version": "3.1.722",
+ "version": "3.1.735",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.735",
+   "date": "19.12.2026",
+   "items": [
+    "CT: Auch die Kontrastmittelkurve („Bolus Tracking Ergebnis“) von Siemens-Geräten wird nicht mehr umgewandelt.",
+    "MRT: Bolus-Testserien („Test Bolus“) werden wie „CareBolus“ nicht mehr umgewandelt – sie zeigen nur, wann das Kontrastmittel ankommt.",
+    "Zusammengefügte Filme: Jeder Loop läuft wieder in seiner eigenen Geschwindigkeit. Bisher übernahmen alle Loops die Bildrate des ersten – ein langsam aufgenommener CEUS-Loop hinter einem schnelleren B-Bild-Loop lief etwa doppelt so schnell. Gilt auch für „Filme – zusammensetzen“ und das nachträgliche Anonymisieren mit Zusammenfügen.",
+    "Umwandeln mit Zusammenfügen: Die Loops stehen immer in der Reihenfolge der Aufnahme. Bisher kamen erst alle B-Bild-Loops und danach alle CEUS-Loops, auch wenn dazwischen wieder im B-Bild untersucht wurde. „Filme – zusammensetzen“ und das nachträgliche Anonymisieren folgen weiter den Dateinamen bzw. der Nummerierung.",
+    "Zusammengefügte Filme mit B-Bild- und CEUS-Loops heißen „… CEUS“. Bisher bestimmte der erste Loop den Namen – begann die Untersuchung mit dem B-Bild, hieß der Film „… B-Bild“.",
+    "Ultraschall: Wurde ein Loop am Gerät nachbearbeitet und noch einmal gespeichert, ersetzt die neue Fassung die alte und bleibt beim Untersuchungstag. Bisher kamen beide heraus – im zusammengefügten Film stand derselbe Loop zweimal. Ist die neue Fassung beschädigt, wird die alte umgewandelt; im Zielformat DICOM bleiben beide erhalten.",
+    "Zwei zusammengefügte Filme gleichen Namens (zwei Geräte am selben Tag) überschreiben sich nicht mehr – der zweite heißt „… -2“."
+   ]
+  },
   {
    "version": "3.1.722",
    "date": "15.12.2026",
@@ -387,17 +400,22 @@
     "„Filme – reparieren“ und „Filme – in MP4 umwandeln“: Mehr alte Filme werden umgewandelt statt abzubrechen, das letzte Bild behält seine Dauer, Mengen in MB, Protokoll durchgehend deutsch.",
     "Windows: Nach einem Update zeigen Rechtsklick-Menü, Startmenü und Verknüpfungen sofort das neue Icon."
    ]
-  },
-  {
-   "version": "3.0.0.314",
-   "date": "07.11.2026",
-   "items": [
-    "Neues Programm-Icon: ein gezeichneter Schallfächer mit SMI-Gefäßbild über einem Filmstreifen – klar erkennbar auch in kleinen Größen (Dock, Finder, Explorer, Taskleiste). Auch das Symbol im Windows-Rechtsklick-Menü ist neu.",
-    "Windows: Das Programmfenster „DICOM-Converter.exe“ zeigt im Explorer jetzt das Programm-Icon statt bunter Quadrate."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.735",
+   "date": "19.12.2026",
+   "items": [
+    "CT: the contrast curve (“Bolus Tracking Ergebnis”) from Siemens scanners is no longer converted either.",
+    "MRI: test bolus series (“Test Bolus”) are no longer converted, like “CareBolus” – they only show when the contrast agent arrives.",
+    "Joined movies: every loop plays at its own speed again. Until now all loops took the frame rate of the first one – a CEUS loop recorded at a low frame rate behind a faster B-mode loop played about twice as fast. This also applies to “Movies – join” and to anonymizing afterwards with joining.",
+    "Converting with joining: the loops are always in the order they were recorded. Until now all B-mode loops came first and all CEUS loops after them, even if B-mode imaging was resumed in between. “Movies – join” and anonymizing afterwards still follow the file names or numbering.",
+    "Joined movies with B-mode and CEUS loops are named “… CEUS”. Until now the first loop decided the name – if the examination started in B-mode, the movie was called “… B-Bild”.",
+    "Ultrasound: if a loop was edited on the scanner and stored again, the new version replaces the old one and stays with the day of the examination. Until now both were converted – the joined movie contained the same loop twice. If the new version is damaged, the old one is converted; with the output format DICOM both are kept.",
+    "Two joined movies with the same name (two scanners on the same day) no longer overwrite each other – the second one is called “… -2”."
+   ]
+  },
   {
    "version": "3.1.722",
    "date": "15.12.2026",
@@ -783,88 +801,80 @@
     "“Filme – reparieren” and “Filme – in MP4 umwandeln”: more old movies are converted instead of aborting, the last frame keeps its duration, amounts in MB, log entirely in German.",
     "Windows: after an update, the context menu, Start menu and shortcuts show the new icon immediately."
    ]
-  },
-  {
-   "version": "3.0.0.314",
-   "date": "07.11.2026",
-   "items": [
-    "New program icon: a drawn ultrasound fan with an SMI vessel image above a film strip – clearly recognizable even at small sizes (Dock, Finder, Explorer, taskbar). The symbol in the Windows context menu is new as well.",
-    "Windows: the program window “DICOM-Converter.exe” now shows the program icon in Explorer instead of colored squares."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/changes.txt",
-   "size": 317097,
-   "sha256": "2525cdf7cadf8364c5c2930d4e28f325b8e4352bde20bf74119b5ce5f8339458"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/changes.txt",
+   "size": 327340,
+   "sha256": "557eb9e542e5741f2e2996b46822bc66feb41fd8cba43802b02f2800db44fdac"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Handbuch.pdf",
-   "size": 294601,
-   "sha256": "a5c7a4482223e13e3c41095e4f86a4d2648aebd58200200d4a5c833f88934992"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Handbuch.pdf",
+   "size": 297379,
+   "sha256": "5d420823c939d6665e4276a6289b0f4d8676b8669a0663e3a090ba1d668c9d71"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84178,
-   "sha256": "4f6370f24f6a0479f9b46bb0f39f297ed7810015c3ad2c6a3c0ebc69d3b0b3be"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84174,
+   "sha256": "666d75d09ceb1a4af26db564c2d2960b9291611cec0b5dcef3e78c6649615ee8"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61643272,
-   "sha256": "1d8eebbe3a7c262dbd04eaf5404edb7b62778db5f2bc5bdc56e47ea37f85bb66"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61602312,
+   "sha256": "b00d9f98d0323977b7cc84f47594bd7e13f60e27a79972afbaffac3488762bc8"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63830520,
-   "sha256": "05ff6f15f9de204b0c56d6fab8ec1c5ade54d24ec795b33a59895da01eb88a58"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63842808,
+   "sha256": "112002d03566d1b3ae7bb4f2707dfad61c338b19aa768f6c38c034c1ce57eb59"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-macOS.pkg",
-   "size": 100052737,
-   "sha256": "18f21e1ba3a20f942e9c1d7034b1b66cd2342d5810ef4163ba05538a46c3aa20"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-macOS.pkg",
+   "size": 100142069,
+   "sha256": "81c33d784296ed477d631f62910d66ce0cde45655e3727a5ba4539ba159e708e"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Manual.pdf",
-   "size": 288808,
-   "sha256": "0c9635f5dd5e6a13c2bc50701903dbe158e6a21297c9b15d5f03213f94ec2084"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Manual.pdf",
+   "size": 289642,
+   "sha256": "c48b2acfc6fa18789fc7e230f5838e2248b67b4fa6c3528f9c830d4bd0b87728"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Neuerungen.pdf",
-   "size": 71344,
-   "sha256": "f9d3ca64da8a60d7c7d9249293ce652f6ea243a86cabe504c5897cddc2bcb1be"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Neuerungen.pdf",
+   "size": 71495,
+   "sha256": "c7ea3b2035fadae93093129810007d90a7cfb79ee76584adcd20b2c914d510c1"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Quick-Start-Guide.pdf",
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Quick-Start-Guide.pdf",
    "size": 82866,
-   "sha256": "a2dc0aa4732dc54f6360da166151587b46fedf19dcb14042b27a6fe3ed453763"
+   "sha256": "a7cfe5727f34c8c4858ddf2185a864b59abd49fadb62082091f7c8a7ae7f9e4a"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Whats-New.pdf",
-   "size": 69996,
-   "sha256": "90138c536e46ba20ddf4998dd9ad2c8511e94303d03dec1b04b2afaf0b1a2519"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Whats-New.pdf",
+   "size": 70160,
+   "sha256": "b403e92c92938965aa4ac645c6e37cae3d83fa57e7cba679146ca1b820654344"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59919980,
-   "sha256": "75c8a531d7958938b01ee6191af88eb6ba20a62e58be062abcad727d64e78c9e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59975285,
+   "sha256": "6c14b87e742dd8a16f2c4a0405dc81118c562adaed2ce085eccced0c2655fd40"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.722/DICOM-Converter-Windows-Setup.exe",
-   "size": 45626481,
-   "sha256": "2b8770b0e8baeeb3138e344b7e1ec4d59f4f56a94d978389ff974bd746c73142"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Windows-Setup.exe",
+   "size": 45652104,
+   "sha256": "c3ff20bd23404b15cb7b6dfc22544b10e630dccd6e9fe5558e323e13cf2a688c"
   }
  ]
 }
