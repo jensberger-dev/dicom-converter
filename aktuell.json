@@ -1,7 +1,14 @@
 {
- "version": "3.1.735",
+ "version": "3.1.737",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.737",
+   "date": "19.12.2026",
+   "items": [
+    "Zielordner auf einem NAS: Als Ziel geht auch eine Netzwerkadresse wie smb://NAS/freigabe/EXAMS. Der DICOM-Converter verbindet die Freigabe vor jeder Umwandlung selbst – mit dem gespeicherten Kennwort, auch nach einem Neustart. Ist sie nicht erreichbar, wird nichts umgewandelt und nichts landet stattdessen auf der eigenen Festplatte."
+   ]
+  },
   {
    "version": "3.1.735",
    "date": "19.12.2026",
@@ -386,23 +393,16 @@
     "Dateinamen mit Umlauten und Akzenten werden überall gleich erkannt, auch von älteren Mac-Platten oder von dort kopiert. Ein eigener Ordner wie „zum Lernen“ gilt nicht mehr als Löschordner.",
     "Behoben: Konnte Keynote beim Reparieren eine Präsentation nicht öffnen, blieb das im Hintergrund gestartete Keynote mit einem unsichtbaren Hinweis stehen und ließ sich nicht mehr beenden."
    ]
-  },
-  {
-   "version": "3.0.0.345",
-   "date": "08.11.2026",
-   "items": [
-    "„Vortrag – Keynotes reparieren“ rettet viel mehr alte Präsentationen – jetzt auch aus Keynote 1 und 2 und als einzelne Datei gesicherte Keynote-'09-Präsentationen. Große Präsentationen bleiben nicht mehr hängen; klemmt Keynote doch einmal, versucht es das Programm ein zweites Mal und macht sonst mit der nächsten weiter.",
-    "Bilder: Alte PICT-Bilder und -Zeichnungen (z. B. Diagramme aus Excel), die heute weiß bleiben, erscheinen wieder.",
-    "Filme: Formate, die Keynote nicht mehr abspielt (MPEG, AVI, WMV, Flash, WebM, alte QuickTime-Filme), werden mit Ton in H.264 umgewandelt; verwiesene und zusammengesetzte Filme werden vollständig übernommen.",
-    "Schriften, die es auf dem Mac nicht gibt, werden durch ähnliche aus macOS ersetzt – Keynote fragt nicht mehr nach.",
-    "Bericht: Was Keynote vermutlich nicht abspielt, steht mit Foliennummer unter „Bitte in Keynote prüfen“; fehlende Filmteile werden mit ihrem damaligen Speicherort genannt.",
-    "Fehler behoben: Beim Anonymisieren von Philips-Bildern konnten Vorschaubilder anderer Bilder ersetzt werden. Betroffene Präsentationen bitte noch einmal aus dem Original reparieren.",
-    "„Filme – reparieren“ und „Filme – in MP4 umwandeln“: Mehr alte Filme werden umgewandelt statt abzubrechen, das letzte Bild behält seine Dauer, Mengen in MB, Protokoll durchgehend deutsch.",
-    "Windows: Nach einem Update zeigen Rechtsklick-Menü, Startmenü und Verknüpfungen sofort das neue Icon."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.737",
+   "date": "19.12.2026",
+   "items": [
+    "Target folder on a NAS: a network address like smb://NAS/share/EXAMS also works as target. The DICOM-Converter connects the share itself before every conversion – with the saved password, also after a restart. If it cannot be reached, nothing is converted and nothing is written to the local disk instead."
+   ]
+  },
   {
    "version": "3.1.735",
    "date": "19.12.2026",
@@ -787,94 +787,80 @@
     "File names with umlauts and accents are recognized the same way everywhere, including those from older Mac disks or copied from them. A folder of your own such as “zum Lernen” is no longer treated as a deletion folder.",
     "Fixed: if Keynote could not open a presentation while repairing, the Keynote started in the background was left waiting with an invisible notice and could no longer be quit."
    ]
-  },
-  {
-   "version": "3.0.0.345",
-   "date": "08.11.2026",
-   "items": [
-    "“Vortrag – Keynotes reparieren” (repair Keynotes) rescues many more old presentations – now also from Keynote 1 and 2 and Keynote ’09 presentations saved as a single file. Large presentations no longer hang; if Keynote does get stuck, the program tries a second time and otherwise continues with the next one.",
-    "Images: old PICT images and drawings (e.g. charts from Excel) that stay white today appear again.",
-    "Movies: formats that Keynote no longer plays (MPEG, AVI, WMV, Flash, WebM, old QuickTime movies) are converted to H.264 with sound; referenced and assembled movies are taken over completely.",
-    "Fonts that do not exist on the Mac are replaced by similar ones from macOS – Keynote no longer asks.",
-    "Report: anything Keynote probably will not play is listed with its slide number under “Bitte in Keynote prüfen” (please check in Keynote); missing movie parts are named with their former storage location.",
-    "Bug fixed: when anonymizing Philips images, preview images of other images could be replaced. Please repair affected presentations again from the original.",
-    "“Filme – reparieren” and “Filme – in MP4 umwandeln”: more old movies are converted instead of aborting, the last frame keeps its duration, amounts in MB, log entirely in German.",
-    "Windows: after an update, the context menu, Start menu and shortcuts show the new icon immediately."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/changes.txt",
-   "size": 327340,
-   "sha256": "557eb9e542e5741f2e2996b46822bc66feb41fd8cba43802b02f2800db44fdac"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/changes.txt",
+   "size": 329726,
+   "sha256": "aa1a966d14969a6730163f3c8ba0cf199d9b0a592e7b2024369b2b5e67e2a194"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Handbuch.pdf",
-   "size": 297379,
-   "sha256": "5d420823c939d6665e4276a6289b0f4d8676b8669a0663e3a090ba1d668c9d71"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Handbuch.pdf",
+   "size": 298613,
+   "sha256": "d6c96e3effb034abc19dddce3e73bc674dd2ab5a13489cb66b2050c3b41bbbf1"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84174,
-   "sha256": "666d75d09ceb1a4af26db564c2d2960b9291611cec0b5dcef3e78c6649615ee8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 83997,
+   "sha256": "fbb77b35a2af75907f1fcb753bcb6b118ed05ce41c5d716bce75816cf4f2adbd"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61602312,
-   "sha256": "b00d9f98d0323977b7cc84f47594bd7e13f60e27a79972afbaffac3488762bc8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61639176,
+   "sha256": "a148ed6c5260d0634723f2799cc906102fce9bc61aaff7db2f3e6b2c9d7ff2ab"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63842808,
-   "sha256": "112002d03566d1b3ae7bb4f2707dfad61c338b19aa768f6c38c034c1ce57eb59"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 63879672,
+   "sha256": "780a2a4e1a6bda4f596915d3f8025f4a217fe3ecd715c737601e57a1977c58ef"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-macOS.pkg",
-   "size": 100142069,
-   "sha256": "81c33d784296ed477d631f62910d66ce0cde45655e3727a5ba4539ba159e708e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-macOS.pkg",
+   "size": 100201914,
+   "sha256": "e24eb34dbbfae0ca17a0c962d12aa4d4e87a3b60cfb391a6033581d21dc54d59"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Manual.pdf",
-   "size": 289642,
-   "sha256": "c48b2acfc6fa18789fc7e230f5838e2248b67b4fa6c3528f9c830d4bd0b87728"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Manual.pdf",
+   "size": 292393,
+   "sha256": "606c50396e15b9dcb7a124b4c6e67d5683b2f62da083d0eb2c4ee98bb08dfe4e"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Neuerungen.pdf",
-   "size": 71495,
-   "sha256": "c7ea3b2035fadae93093129810007d90a7cfb79ee76584adcd20b2c914d510c1"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Neuerungen.pdf",
+   "size": 71344,
+   "sha256": "3d95bd42a69a02a70e31a159db20a4e93f5ee865694d651db75e4fe9769fb02f"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82866,
-   "sha256": "a7cfe5727f34c8c4858ddf2185a864b59abd49fadb62082091f7c8a7ae7f9e4a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82697,
+   "sha256": "a37a6bb9c13f02050f8bbb5e3efc10c88c4899087f61767979bfaae017d6a816"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Whats-New.pdf",
-   "size": 70160,
-   "sha256": "b403e92c92938965aa4ac645c6e37cae3d83fa57e7cba679146ca1b820654344"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Whats-New.pdf",
+   "size": 69995,
+   "sha256": "ccb8bf8c4e9473ca5de21cf9d714274f8f954166cf8d01ebdf60c7cedd6c5f4d"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 59975285,
-   "sha256": "6c14b87e742dd8a16f2c4a0405dc81118c562adaed2ce085eccced0c2655fd40"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 59986072,
+   "sha256": "cb108d186cae8f51ce13e33eaa539925cf5cc720a3254f0867017ee7bf5aa542"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.735/DICOM-Converter-Windows-Setup.exe",
-   "size": 45652104,
-   "sha256": "c3ff20bd23404b15cb7b6dfc22544b10e630dccd6e9fe5558e323e13cf2a688c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.737/DICOM-Converter-Windows-Setup.exe",
+   "size": 45685650,
+   "sha256": "d81cc5906b53c20cf23281a9377b0eb33a74c1571e6b0a2c19199412fb8a6d2a"
   }
  ]
 }

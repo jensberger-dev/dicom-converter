@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.735 · as of 19.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.1.737 · as of 19.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.1.735 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.1.737 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,10 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.1.737 <span class="muted">· 19.12.2026</span></h3>
+<ul>
+  <li>Target folder on a NAS: a network address like <code>smb://NAS/share/EXAMS</code> also works as target. The DICOM-Converter connects the share itself before every conversion – with the saved password, also after a restart. If it cannot be reached, nothing is converted and nothing is written to the local disk instead.</li>
+</ul>
 <h3>Version 3.1.735 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>CT: the contrast curve (“Bolus Tracking Ergebnis”) from Siemens scanners is no longer converted either.</li>
@@ -128,11 +132,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Endoscopic ultrasound: images and videos from the Fujifilm SU-1 ultrasound processor are now converted. Name, date of birth, patient ID and order number in the header line are covered. They go to the folder “US &lt;date&gt; EUS” and are named “EUS”.</li>
   <li>GE Venue: two more image sizes (1044×646 and 1048×650, e.g. with M-mode) are now converted instead of ending up in the unsupp_res folder. Images from Venue examination protocols (e.g. kidney) wrongly went into the “US &lt;date&gt; Echo” folder; they now stay with the other images of the examination.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.1.702 <span class="muted">· 13.12.2026</span></h3>
 <ul>
   <li>**Movies – slow down or speed up**: new checkbox “Keep the file format?” in the question. When ticked, the new movie keeps the format of the original (MOV stays MOV, AVI stays AVI, WMV stays WMV); otherwise it becomes MP4 as before. The choice is remembered. WMV and WebM movies can now be slowed down or sped up as well.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.1.698 <span class="muted">· 12.12.2026</span></h3>
 <ul>
   <li>Back again (as in 2.0.8 “Film beschleunigen”): **Movies – slow down or speed up** in the context menu and on the Tools tab. The program asks for the factor – e.g. 10 for 10 times as fast, -2 for half as fast. The suggestion matches the length of the movie: short loops half as fast, long recordings shortened to about 15 seconds. The new movie is placed next to the original. Single movies only, not folders.</li>
@@ -750,7 +754,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.1.735 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.1.737 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
