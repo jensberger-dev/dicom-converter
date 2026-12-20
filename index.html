@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><b>DE</b> | <a href="en/" hreflang="en" lang="en">EN</a></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.748 · Stand 19.12.2026 · für macOS, Windows und Linux</p>
+<p class="muted">Version 3.1.748 · Stand 20.12.2026 · für macOS, Windows und Linux</p>
 
 <p class="lead">Der DICOM-Converter macht aus Ultraschall-Untersuchungen – und auch aus CT, MRT, Röntgen und anderen
 DICOM-Daten – ganz normale <b>Filme und Bilder</b>,
@@ -113,7 +113,7 @@ Einstellen musst du nichts. <a href="#schneller">Mehr dazu</a></p>
 <h2 id="neu">Neu in den letzten Versionen</h2>
 <h3>Version 3.1.748 <span class="muted">· 19.12.2026</span></h3>
 <ul>
-  <li>Empfänger auf dem NAS: Der DICOM-Converter gibt es jetzt auch als Docker-Image für NAS-Geräte (z. B. Synology, Ugreen). Das Ultraschallgerät sendet direkt an das NAS, die Filme und Bilder liegen sofort in der Freigabe – ohne eigenen Rechner. Der Container aktualisiert sich nachts selbst. Anleitung im Handbuch, Abschnitt „Empfänger auf dem NAS“.</li>
+  <li>Empfänger auf dem NAS: Den DICOM-Converter gibt es jetzt auch als Docker-Image für NAS-Geräte (z. B. Synology, Ugreen). Das Ultraschallgerät sendet direkt an das NAS, die Filme und Bilder liegen sofort in der Freigabe – ohne eigenen Rechner. Der Container aktualisiert sich nachts selbst. Anleitung im Handbuch, Abschnitt „Empfänger auf dem NAS“.</li>
   <li>Empfänger: Keine Untersuchung geht mehr verloren. Was nach einem Stromausfall, Absturz oder Neustart noch nicht umgewandelt ist, wandelt der Empfänger beim Start um; er sieht außerdem alle 5 Minuten nach. Wie lange die empfangenen DICOM-Daten aufbewahrt werden, lässt sich in der profiles.toml einstellen (<code>[receiver]</code>, <code>keep_days</code>).</li>
 </ul>
 <h3>Version 3.1.737 <span class="muted">· 19.12.2026</span></h3>

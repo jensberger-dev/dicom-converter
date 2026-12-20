@@ -6,7 +6,7 @@
    "version": "3.1.748",
    "date": "19.12.2026",
    "items": [
-    "Empfänger auf dem NAS: Der DICOM-Converter gibt es jetzt auch als Docker-Image für NAS-Geräte (z. B. Synology, Ugreen). Das Ultraschallgerät sendet direkt an das NAS, die Filme und Bilder liegen sofort in der Freigabe – ohne eigenen Rechner. Der Container aktualisiert sich nachts selbst. Anleitung im Handbuch, Abschnitt „Empfänger auf dem NAS“.",
+    "Empfänger auf dem NAS: Den DICOM-Converter gibt es jetzt auch als Docker-Image für NAS-Geräte (z. B. Synology, Ugreen). Das Ultraschallgerät sendet direkt an das NAS, die Filme und Bilder liegen sofort in der Freigabe – ohne eigenen Rechner. Der Container aktualisiert sich nachts selbst. Anleitung im Handbuch, Abschnitt „Empfänger auf dem NAS“.",
     "Empfänger: Keine Untersuchung geht mehr verloren. Was nach einem Stromausfall, Absturz oder Neustart noch nicht umgewandelt ist, wandelt der Empfänger beim Start um; er sieht außerdem alle 5 Minuten nach. Wie lange die empfangenen DICOM-Daten aufbewahrt werden, lässt sich in der profiles.toml einstellen ([receiver], keep_days)."
    ]
   },
