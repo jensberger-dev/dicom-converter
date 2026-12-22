@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.748 · as of 20.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.1.757 · as of 22.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#nas">On a NAS (Docker)</a> · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.1.748 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.1.757 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,10 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.1.757 <span class="muted">· 22.12.2026</span></h3>
+<ul>
+  <li>Measurements from structured reports: with the terminal option <code>--sr-reports</code> the DICOM-Converter writes measurements that an ultrasound device stores as a structured report (DICOM SR) – such as the elastography of the Canon Aplio including ATI – as a JSON file into the examination folder – for further processing, for example in a reporting program. For the receiver (also on the NAS) it can be switched on in profiles.toml (<code>[receiver]</code>, <code>sr_reports = true</code>). Without the option everything stays as before.</li>
+</ul>
 <h3>Version 3.1.748 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>Receiver on the NAS: the DICOM-Converter is now also available as Docker image for NAS devices (e.g. Synology, Ugreen). The ultrasound device sends directly to the NAS, the movies and images are in the share right away – without a separate computer. The container updates itself at night. Instructions in the manual, section “Receiver on the NAS”.</li>
@@ -119,6 +123,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 <ul>
   <li>Target folder on a NAS: a network address like <code>smb://NAS/share/EXAMS</code> also works as target. The DICOM-Converter connects the share itself before every conversion – with the saved password, also after a restart. If it cannot be reached, nothing is converted and nothing is written to the local disk instead.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.1.735 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>CT: the contrast curve (“Bolus Tracking Ergebnis”) from Siemens scanners is no longer converted either.</li>
@@ -129,7 +134,6 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Ultrasound: if a loop was edited on the scanner and stored again, the new version replaces the old one and stays with the day of the examination. Until now both were converted – the joined movie contained the same loop twice. If the new version is damaged, the old one is converted; with the output format DICOM both are kept.</li>
   <li>Two joined movies with the same name (two scanners on the same day) no longer overwrite each other – the second one is called “… -2”.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.1.722 <span class="muted">· 15.12.2026</span></h3>
 <ul>
   <li>Anonymization check: fewer false alarms. A patient name only counts as visible if it appears in the image as a whole word – a similar part of a word, e.g. in the name of the clinic, no longer triggers a warning.</li>
@@ -587,7 +591,7 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
   <tr><th></th><th>Mac</th><th>Windows</th><th>Linux</th></tr>
   <tr><td>System</td><td>macOS 11 (Big Sur) or later</td><td>Windows 10 or 11, 64-bit</td><td>distributions from about 2022 on with a graphical desktop (e.g. Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 and later)</td></tr>
   <tr><td>Computer</td><td>Apple silicon (M1 and later) and Intel – one package for both</td><td>Intel/AMD (x64); Windows on ARM via the built-in x64 emulation</td><td>Intel/AMD (x64) or ARM (aarch64) – one file each</td></tr>
-  <tr><td>Disk space</td><td>approx. 220 MB</td><td>approx. 130 MB</td><td>approx. 63 MB</td></tr>
+  <tr><td>Disk space</td><td>approx. 220 MB</td><td>approx. 130 MB</td><td>approx. 64 MB</td></tr>
   <tr><td>Installation</td><td>administrator password</td><td>administrator rights</td><td>no rights needed</td></tr>
   <tr><td>Signature</td><td>signed with an Apple Developer ID and notarized by Apple – starts without a warning</td><td>not signed – Windows warns on first start (see below)</td><td>not signed</td></tr>
 </table>
@@ -782,7 +786,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.1.748 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.1.757 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>

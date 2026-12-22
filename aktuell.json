@@ -1,7 +1,14 @@
 {
- "version": "3.1.748",
+ "version": "3.1.757",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.757",
+   "date": "22.12.2026",
+   "items": [
+    "Messwerte aus strukturierten Berichten: Mit der Terminal-Option --sr-reports schreibt der DICOM-Converter Messungen, die ein Ultraschallgerät als strukturierten Bericht (DICOM SR) speichert – etwa die Elastographie des Canon Aplio samt ATI –, als JSON-Datei in den Untersuchungsordner – zum Weiterverarbeiten, etwa in einem Befundprogramm. Beim Empfänger (auch auf dem NAS) lässt es sich in der profiles.toml einschalten ([receiver], sr_reports = true). Ohne die Option bleibt alles wie bisher."
+   ]
+  },
   {
    "version": "3.1.748",
    "date": "19.12.2026",
@@ -378,16 +385,16 @@
     "Ausgabe-Prüfung: Bearbeitet ein anderes Werkzeug (etwa „nachträglich anonymisieren“) Dateien schon während der Umwandlung, meldet die Prüfung das als „Inzwischen verändert“ mit der neuen Fassung statt als Fehler. Fehlt eine Datei wirklich, steht dabei, ob der Ordner oder nur die Datei fehlt. Doppelklick auf eine solche Zeile zeigt die Quelldatei.",
     "Weniger Rückfragen: Beschneiden, Reparieren, nachträgliches Anonymisieren und Keynotes reparieren fragen nur noch einmal nach den Originalen, zusammen mit dem Überblick – „In ‚zum Löschen‘ aufheben“ oder „Originale löschen“, die letzte Wahl ist vorgewählt. Aufgehobene Originale liegen gesammelt in einem Ordner „zum Löschen“ im gewählten Ordner. Auch die übrigen Rückfragen nennen auf den Knöpfen, was passiert („Als ZIP packen“ / „Ohne ZIP“)."
    ]
-  },
-  {
-   "version": "3.0.0.368",
-   "date": "09.11.2026",
-   "items": [
-    "Windows: In Rückfragen waren längere Knopfnamen wie „Zusammenfügen“ abgeschnitten; die Knöpfe passen sich jetzt dem Text an."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.757",
+   "date": "22.12.2026",
+   "items": [
+    "Measurements from structured reports: with the terminal option --sr-reports the DICOM-Converter writes measurements that an ultrasound device stores as a structured report (DICOM SR) – such as the elastography of the Canon Aplio including ATI – as a JSON file into the examination folder – for further processing, for example in a reporting program. For the receiver (also on the NAS) it can be switched on in profiles.toml ([receiver], sr_reports = true). Without the option everything stays as before."
+   ]
+  },
   {
    "version": "3.1.748",
    "date": "19.12.2026",
@@ -764,87 +771,80 @@
     "Output check: if another tool (such as “nachträglich anonymisieren”, anonymize afterwards) edits files while the conversion is still running, the check reports this as “Inzwischen verändert” (changed in the meantime) with the new version instead of as an error. If a file really is missing, it says whether the folder or only the file is missing. Double-clicking such a line shows the source file.",
     "Fewer questions: cropping, repairing, anonymizing afterwards and repairing Keynotes ask only once about the originals, together with the overview – “In ‚zum Löschen‘ aufheben” (keep in “to be deleted”) or “Originale löschen” (delete originals), the last choice is preselected. Kept originals are collected in one folder “zum Löschen” in the chosen folder. The other questions also say on their buttons what will happen (“Als ZIP packen” / “Ohne ZIP” – pack as ZIP / without ZIP)."
    ]
-  },
-  {
-   "version": "3.0.0.368",
-   "date": "09.11.2026",
-   "items": [
-    "Windows: in questions, longer button names such as “Zusammenfügen” (join) were cut off; the buttons now adapt to the text."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/changes.txt",
-   "size": 337909,
-   "sha256": "a78ad6d87f02f1c4de39c4d72eead33a9df8d19d69dfa2ce2648b09151c9cb41"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/changes.txt",
+   "size": 344921,
+   "sha256": "76a7d49b8b06539df6e28581668ba8b528419bb4d602e8b923d57c99b80386b5"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Handbuch.pdf",
-   "size": 303940,
-   "sha256": "f1dbfa98a5b4461e44cc1f0c8d235c49b6adf497425c3b92b04ea1a307940c6d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Handbuch.pdf",
+   "size": 315498,
+   "sha256": "1f86481fcedf96ed2b7236fb0255dcf42dcfb886a845bf97b4a65cf12d4a324a"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84315,
-   "sha256": "751619597dbe821e3d33bbc68a38a5f3057ef01e26a01eba897ab4c818a70af0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84183,
+   "sha256": "9bb89fc2c659623d7b6e5c675d9161b0668a51a589676a19ccc4fbe3379acb16"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61671944,
-   "sha256": "b8b401c26a0fbcfb8cdcd185c76d30d605480ca39d07b1eb74af08b69defec65"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 61811208,
+   "sha256": "ced36d53e0ccf5510ab319e854417c4b3fc040120ecd353a4d01825d8bf7754a"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 63990264,
-   "sha256": "dfa0f93204be50f6cc81710b72a56fcc176c5307f1baa70d80fb5ba6f8db516f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 64096760,
+   "sha256": "7f236022bc6bfb1f43baffd4e2237a11f6e77fcdfcd0bf08838a66f9fa2457e6"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-macOS.pkg",
-   "size": 100265805,
-   "sha256": "dc640208b3375ca5d45c5347d3c690441438c4242f8bfb2d46bcf2547cd50b3f"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-macOS.pkg",
+   "size": 100531639,
+   "sha256": "db2786124c305a20a57aefe45c5f1bcc2ff338fba202780c79546fa8e4de0633"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Manual.pdf",
-   "size": 297662,
-   "sha256": "f2760751084e53f65f449b3e0e8b7a4318ebe496aff20522892e200299b57d5d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Manual.pdf",
+   "size": 308857,
+   "sha256": "c073f7da68485ff88e24940cb2cd49751724cc9b2d95cf1a060d7596170551d4"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Neuerungen.pdf",
-   "size": 71358,
-   "sha256": "d9307f86ab863938edc02c41124cf425630c21f954024cbbfaebd2cd0d95ae79"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Neuerungen.pdf",
+   "size": 71942,
+   "sha256": "00a9c33787f965db9c32948ee62afc0f24219fb91bf3ccca2b24602c81c98421"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 83016,
-   "sha256": "33b1fb0e76dd1f89a817a96d6e943536bfa0698991dc55e51d206db5819bdf58"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82878,
+   "sha256": "9fdd7d2c75c88911399d7a236bc81967dcb269afcf76635d682f0679c0662fcd"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Whats-New.pdf",
-   "size": 70006,
-   "sha256": "d277926c30815f9a11fbbac69a21bb15eaa664835b0900ee31dba6dd93a34cf5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Whats-New.pdf",
+   "size": 70590,
+   "sha256": "3b01c300bdc3e77fd94dccd08511745a4917c333f77b7376c3350479b633e112"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 60046619,
-   "sha256": "149354db1b5ddfa02c825b85a4898482acef987e4df85266b196d6819c9ea92b"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 60179652,
+   "sha256": "3edfb3484bdf99c96293621ff1c8ae45468f7a161083501ced8a90190938a26c"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.748/DICOM-Converter-Windows-Setup.exe",
-   "size": 45721299,
-   "sha256": "1758b48c7062965ce5fac7805b0978f9dd6950a1b00e732015aa2e4e0c4e1de7"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Windows-Setup.exe",
+   "size": 45815903,
+   "sha256": "17341bb64bcd3878f76d0a5f4ac700bc3a37536883ebf356751f5cbf8f72326b"
   }
  ]
 }
