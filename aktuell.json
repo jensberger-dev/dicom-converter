@@ -1,7 +1,21 @@
 {
- "version": "3.1.757",
+ "version": "3.1.784",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.784",
+   "date": "27.12.2026",
+   "items": [
+    "Befund-Vorschlag aus den Messwerten: Mit --report-suggestions (beim Empfänger auch dauerhaft) schreibt der DICOM-Converter neben die Messwerte einen Textentwurf für den Befund, etwa zum Carotis-Doppler oder zur Echokardiographie. Grenzwerte und Sätze stehen in der Textdatei befundregeln.txt; nach jeder Änderung zeigt befundregeln – Prüfung.txt, ob alles stimmt und wie die letzten Befunde dann lauten würden.",
+    "Messwerte aus strukturierten Berichten jetzt auch im Programmfenster: Schalter „SR“ (gilt auch für den Empfänger).",
+    "Das Programmfenster öffnet sich jetzt maximiert (auf dem Mac füllt es die Fläche zwischen Menüleiste und Dock, kein Vollbild).",
+    "Schnittbild-Serien ganz ohne Bildinhalt (z. B. vom PET-Gerät angelegt, aber nie gefüllt) ergeben keinen schwarzen Film mehr; das Protokoll nennt sie mit „übersprungen: kein Bildinhalt“.",
+    "PET-CT, PET-MR und SPECT-CT kommen in einen gemeinsamen Ordner (z. B. „PET-CT 07.02.2024 …“) statt in getrennte CT- und PT-Ordner; bei Schnittbildern gilt das Datum der Untersuchung, auch für später erstellte Auswertungen.",
+    "Beschädigte DICOM-Dateien (abgeschnitten, unvollständig übertragen) werden nicht mehr stillschweigend übersprungen, sondern als Fehler gemeldet (Exit 3).",
+    "Ergebnis auf einen Blick: Am Ende eines Laufs zeigt das Fortschrittsfenster in der Knopfzeile, das Programmfenster in der Statuszeile ein farbiges Rechteck – grün „fehlerfrei“, rot „mit Fehlern“ oder rot „mit Kontrollbedarf“ (etwa Ausgaben, die man ansehen sollte, oder nicht unterstützte Dateien). Nach einem Abbruch erscheint keins.",
+    "Mac: Das Rechtsklick-Menü kommt ohne Automator aus. Bisher blieb nach jedem Aufruf ein Automator-Prozess im Hintergrund liegen, bis der Mac neu gestartet wurde. Die Einträge heißen wie bisher und stehen wieder unten im Rechtsklick-Menü (bei manchen Macs im Untermenü „Dienste“ statt „Schnellaktionen“); das Update stellt von selbst um."
+   ]
+  },
   {
    "version": "3.1.757",
    "date": "22.12.2026",
@@ -375,19 +389,23 @@
     "Windows: Für PCs ohne Administratorrechte gibt es eine ZIP-Fassung zum Entpacken (auf der Webseite und im Release), mit „Rechtsklick einrichten.cmd“ für das Rechtsklick-Menü.",
     "Terminal: transcode --ask gibt es nur noch zusammen mit --all, also mit denselben Rückfragen wie „Filme – reparieren und in MP4 umwandeln“. Ohne Rückfragen wandelt transcode --mjpeg-only weiter nur die alten MJPEG-Filme um."
    ]
-  },
-  {
-   "version": "3.0.0.373",
-   "date": "10.11.2026",
-   "items": [
-    "Filme zusammenfügen: Hat eine Untersuchung nur einen Loop, wird er nicht mehr „zusammengefügt“, sondern bleibt ein normaler Film mit Uhrzeit im Namen. Zusammengefügte Filme nennen „CEUS“ bzw. „B-Bild“ nur noch einmal im Namen.",
-    "„Vortrag – in Präsentation einfügen“: Für eine neue Präsentation gibt es eine kleine Liste mit Themen – eigene Themes und Vorlagen, Schwarz mit weißer Schrift, Weiß und (Keynote) alle übrigen Themes. Die Wahl vom letzten Mal ist vorgewählt. Unter Windows ersetzt die Liste die bisherige Ja/Nein-Frage.",
-    "Ausgabe-Prüfung: Bearbeitet ein anderes Werkzeug (etwa „nachträglich anonymisieren“) Dateien schon während der Umwandlung, meldet die Prüfung das als „Inzwischen verändert“ mit der neuen Fassung statt als Fehler. Fehlt eine Datei wirklich, steht dabei, ob der Ordner oder nur die Datei fehlt. Doppelklick auf eine solche Zeile zeigt die Quelldatei.",
-    "Weniger Rückfragen: Beschneiden, Reparieren, nachträgliches Anonymisieren und Keynotes reparieren fragen nur noch einmal nach den Originalen, zusammen mit dem Überblick – „In ‚zum Löschen‘ aufheben“ oder „Originale löschen“, die letzte Wahl ist vorgewählt. Aufgehobene Originale liegen gesammelt in einem Ordner „zum Löschen“ im gewählten Ordner. Auch die übrigen Rückfragen nennen auf den Knöpfen, was passiert („Als ZIP packen“ / „Ohne ZIP“)."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.784",
+   "date": "27.12.2026",
+   "items": [
+    "Report suggestion from the measurements: with --report-suggestions (permanently for the receiver too) the DICOM-Converter writes a draft text for the report next to the measurements, for example for carotid Doppler or echocardiography. Thresholds and sentences are in the text file befundregeln.txt; after every change befundregeln – Prüfung.txt shows whether everything is correct and how the latest reports would then read.",
+    "Measurements from structured reports now also in the program window: switch “SR” (also applies to the receiver).",
+    "The program window now opens maximized (on the Mac it fills the area between the menu bar and the Dock, not full screen).",
+    "Cross-sectional series without any image content (e.g. created by the PET scanner but never filled) no longer produce a black movie; the log lists them as “skipped: no image content”.",
+    "PET-CT, PET-MR and SPECT-CT go into one common folder (e.g. “PET-CT 07.02.2024 …”) instead of separate CT and PT folders; for cross-sectional images the date of the examination applies, also to evaluations created later.",
+    "Damaged DICOM files (truncated, incompletely transferred) are no longer silently skipped but reported as errors (exit 3).",
+    "Result at a glance: at the end of a run the progress window shows a coloured rectangle in its button row, the program window in its status bar – green “no errors”, red “with errors” or red “needs checking” (for example output that should be looked at, or unsupported files). After a cancelled run there is none.",
+    "Mac: the right-click menu no longer needs Automator. Until now an Automator process stayed behind in the background after every call until the Mac was restarted. The entries keep their names and are again at the bottom of the right-click menu (on some Macs in the submenu “Services” instead of “Quick Actions”); the update switches over by itself."
+   ]
+  },
   {
    "version": "3.1.757",
    "date": "22.12.2026",
@@ -761,90 +779,80 @@
     "Windows: for PCs without administrator rights there is a ZIP version to unpack (on the website and in the release), with “Rechtsklick einrichten.cmd” for the context menu.",
     "Terminal: transcode --ask is now only available together with --all, i.e. with the same questions as “Filme – reparieren und in MP4 umwandeln”. Without questions, transcode --mjpeg-only still converts only the old MJPEG movies."
    ]
-  },
-  {
-   "version": "3.0.0.373",
-   "date": "10.11.2026",
-   "items": [
-    "Joining movies: if an examination has only one loop, it is no longer “joined” but stays a normal movie with the time in its name. Joined movies now mention “CEUS” or “B-Bild” only once in their name.",
-    "“Vortrag – in Präsentation einfügen” (insert into presentation): for a new presentation there is a short list of themes – your own themes and templates, black with white text, white and (Keynote) all other themes. The choice from last time is preselected. On Windows the list replaces the previous yes/no question.",
-    "Output check: if another tool (such as “nachträglich anonymisieren”, anonymize afterwards) edits files while the conversion is still running, the check reports this as “Inzwischen verändert” (changed in the meantime) with the new version instead of as an error. If a file really is missing, it says whether the folder or only the file is missing. Double-clicking such a line shows the source file.",
-    "Fewer questions: cropping, repairing, anonymizing afterwards and repairing Keynotes ask only once about the originals, together with the overview – “In ‚zum Löschen‘ aufheben” (keep in “to be deleted”) or “Originale löschen” (delete originals), the last choice is preselected. Kept originals are collected in one folder “zum Löschen” in the chosen folder. The other questions also say on their buttons what will happen (“Als ZIP packen” / “Ohne ZIP” – pack as ZIP / without ZIP)."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/changes.txt",
-   "size": 344921,
-   "sha256": "76a7d49b8b06539df6e28581668ba8b528419bb4d602e8b923d57c99b80386b5"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/changes.txt",
+   "size": 371443,
+   "sha256": "d83ede692e4e371af354e7266f70a63517fb460920565de95c6c8bdb712020e8"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Handbuch.pdf",
-   "size": 315498,
-   "sha256": "1f86481fcedf96ed2b7236fb0255dcf42dcfb886a845bf97b4a65cf12d4a324a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Handbuch.pdf",
+   "size": 327543,
+   "sha256": "d4c8919dcc19163093d55161596b8af90d26b80571e0ecb9de90028e1c7ee9fb"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84183,
-   "sha256": "9bb89fc2c659623d7b6e5c675d9161b0668a51a589676a19ccc4fbe3379acb16"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84308,
+   "sha256": "dae591a90b44321a39808b4924b972f0b7769bd6f4f8cd86e779e75ea3dfc228"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 61811208,
-   "sha256": "ced36d53e0ccf5510ab319e854417c4b3fc040120ecd353a4d01825d8bf7754a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 62114312,
+   "sha256": "9b1c807265c49653ffff5b4cc3f373c2d61ce58a9b0ab1c8efe361cea82fb07d"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 64096760,
-   "sha256": "7f236022bc6bfb1f43baffd4e2237a11f6e77fcdfcd0bf08838a66f9fa2457e6"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 64346616,
+   "sha256": "14af249a60bb7876734a65f76b5d6d549e13485422c3bd67fe7eb1eef19a8e46"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-macOS.pkg",
-   "size": 100531639,
-   "sha256": "db2786124c305a20a57aefe45c5f1bcc2ff338fba202780c79546fa8e4de0633"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-macOS.pkg",
+   "size": 101192228,
+   "sha256": "c5fec451ba34678d66fdfa82eea6b54f099038189d44c39a5b6611323b8b929a"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Manual.pdf",
-   "size": 308857,
-   "sha256": "c073f7da68485ff88e24940cb2cd49751724cc9b2d95cf1a060d7596170551d4"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Manual.pdf",
+   "size": 321445,
+   "sha256": "7c4942d2bfe73f505e636ac321cbf4139799d5bd914eb75bd4a05eff31a897cc"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Neuerungen.pdf",
-   "size": 71942,
-   "sha256": "00a9c33787f965db9c32948ee62afc0f24219fb91bf3ccca2b24602c81c98421"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Neuerungen.pdf",
+   "size": 73252,
+   "sha256": "dcef6f04bbfd50a3ea1a60cada81509d0d43f895819029f1b0312ca147fc5d71"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 82878,
-   "sha256": "9fdd7d2c75c88911399d7a236bc81967dcb269afcf76635d682f0679c0662fcd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 83009,
+   "sha256": "8e6be4ea8affa1c65d4d622d69364d7c7c11820f1856cb146457463f826d4b6c"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Whats-New.pdf",
-   "size": 70590,
-   "sha256": "3b01c300bdc3e77fd94dccd08511745a4917c333f77b7376c3350479b633e112"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Whats-New.pdf",
+   "size": 71894,
+   "sha256": "ec2029016bf4ffac489dc51773264a1344096464435702ae29b46a6b7b34196a"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 60179652,
-   "sha256": "3edfb3484bdf99c96293621ff1c8ae45468f7a161083501ced8a90190938a26c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 60517678,
+   "sha256": "44618dfeff1c1150509c8f5c0ba5954e6904b080ae9b43c42770f268ef3c49e6"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.757/DICOM-Converter-Windows-Setup.exe",
-   "size": 45815903,
-   "sha256": "17341bb64bcd3878f76d0a5f4ac700bc3a37536883ebf356751f5cbf8f72326b"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Windows-Setup.exe",
+   "size": 46058568,
+   "sha256": "58cdea6438c3a6b738baf5921f1f58e0bc83951d18a9478ab631b502d05ea2bd"
   }
  ]
 }

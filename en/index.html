@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.757 · as of 22.12.2026 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.1.784 · as of 27.12.2026 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#nas">On a NAS (Docker)</a> · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.1.757 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.1.784 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,17 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.1.784 <span class="muted">· 27.12.2026</span></h3>
+<ul>
+  <li>Report suggestion from the measurements: with <code>--report-suggestions</code> (permanently for the receiver too) the DICOM-Converter writes a draft text for the report next to the measurements, for example for carotid Doppler or echocardiography. Thresholds and sentences are in the text file <code>befundregeln.txt</code>; after every change <code>befundregeln – Prüfung.txt</code> shows whether everything is correct and how the latest reports would then read.</li>
+  <li>Measurements from structured reports now also in the program window: switch “SR” (also applies to the receiver).</li>
+  <li>The program window now opens maximized (on the Mac it fills the area between the menu bar and the Dock, not full screen).</li>
+  <li>Cross-sectional series without any image content (e.g. created by the PET scanner but never filled) no longer produce a black movie; the log lists them as “skipped: no image content”.</li>
+  <li>PET-CT, PET-MR and SPECT-CT go into one common folder (e.g. “PET-CT 07.02.2024 …”) instead of separate CT and PT folders; for cross-sectional images the date of the examination applies, also to evaluations created later.</li>
+  <li>Damaged DICOM files (truncated, incompletely transferred) are no longer silently skipped but reported as errors (exit 3).</li>
+  <li>Result at a glance: at the end of a run the progress window shows a coloured rectangle in its button row, the program window in its status bar – green “no errors”, red “with errors” or red “needs checking” (for example output that should be looked at, or unsupported files). After a cancelled run there is none.</li>
+  <li>Mac: the right-click menu no longer needs Automator. Until now an Automator process stayed behind in the background after every call until the Mac was restarted. The entries keep their names and are again at the bottom of the right-click menu (on some Macs in the submenu “Services” instead of “Quick Actions”); the update switches over by itself.</li>
+</ul>
 <h3>Version 3.1.757 <span class="muted">· 22.12.2026</span></h3>
 <ul>
   <li>Measurements from structured reports: with the terminal option <code>--sr-reports</code> the DICOM-Converter writes measurements that an ultrasound device stores as a structured report (DICOM SR) – such as the elastography of the Canon Aplio including ATI – as a JSON file into the examination folder – for further processing, for example in a reporting program. For the receiver (also on the NAS) it can be switched on in profiles.toml (<code>[receiver]</code>, <code>sr_reports = true</code>). Without the option everything stays as before.</li>
@@ -119,11 +130,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Receiver on the NAS: the DICOM-Converter is now also available as Docker image for NAS devices (e.g. Synology, Ugreen). The ultrasound device sends directly to the NAS, the movies and images are in the share right away – without a separate computer. The container updates itself at night. Instructions in the manual, section “Receiver on the NAS”.</li>
   <li>Receiver: no study gets lost any more. Whatever is not converted yet after a power failure, crash or restart is converted at the next start; the receiver also checks every 5 minutes. How long received DICOM data are kept can be set in profiles.toml (<code>[receiver]</code>, <code>keep_days</code>).</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.1.737 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>Target folder on a NAS: a network address like <code>smb://NAS/share/EXAMS</code> also works as target. The DICOM-Converter connects the share itself before every conversion – with the saved password, also after a restart. If it cannot be reached, nothing is converted and nothing is written to the local disk instead.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.1.735 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>CT: the contrast curve (“Bolus Tracking Ergebnis”) from Siemens scanners is no longer converted either.</li>
@@ -647,7 +658,7 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
 <p>Click the folder with the DICOM data (e.g. from a USB stick or CD) with the <b>right mouse button</b>:</p>
 <ul>
   <li><b>Windows:</b> <i>DICOM-Converter 3</i> → <i>DICOM – convert</i>. On Windows 11, first click <i>Show more options</i>.</li>
-  <li><b>Mac:</b> <i>DICOM-Converter 3 – DICOM – convert</i> at the very bottom of the menu (on some Macs in the submenu <i>Quick Actions</i>).</li>
+  <li><b>Mac:</b> <i>DICOM-Converter 3 – DICOM – convert</i> at the very bottom of the menu (on some Macs in the submenu <i>Services</i>).</li>
   <li><b>Linux:</b> <i>Scripts</i> → <i>DICOM-Converter 3</i> → <i>DICOM – convert</i> (file manager “Files”).</li>
 </ul>
 <figure><img src="../img/win-kontextmenue.jpg" alt="Windows context menu with the submenu DICOM-Converter 3"><figcaption>Windows: right-click the folder “DICOM” → DICOM-Converter 3</figcaption></figure>
@@ -786,7 +797,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.1.757 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.1.784 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
