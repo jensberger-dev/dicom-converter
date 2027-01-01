@@ -1,7 +1,14 @@
 {
- "version": "3.1.784",
+ "version": "3.1.789",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.789",
+   "date": "01.01.2027",
+   "items": [
+    "CT: Die Ergebnisbilder der Siemens-Lungenauswertung „Lung CAD“ werden nicht mehr umgewandelt."
+   ]
+  },
   {
    "version": "3.1.784",
    "date": "27.12.2026",
@@ -379,19 +386,16 @@
     "Noch schneller: MP4-Filme werden mit einer schnelleren Einstellung kodiert – gleich groß, ein Unterschied im Bild ist praktisch nicht zu sehen. Im Test mit 212 Ultraschall-Dateien 53 Sekunden statt 1½ Minuten (vor 3.0.0.385: 6 Minuten). Gründlich wie bisher: Terminal --encoding thorough.",
     "„Filme – reparieren und in MP4 umwandeln“: HEVC-Filme im MOV (z. B. vom iPhone) werden jetzt ohne Verlust in MP4 umgepackt statt neu kodiert – sie bleiben so groß wie vorher und behalten ihre Qualität. Filme mit Ton werden beim Umpacken wie alle anderen Bild für Bild auf Vollständigkeit geprüft, bevor das Original weggeräumt wird."
    ]
-  },
-  {
-   "version": "3.0.0.385",
-   "date": "11.11.2026",
-   "items": [
-    "Viel schneller: DICOM-Filme werden schneller gelesen, und auf Rechnern mit mehreren Kernen werden mehrere Dateien gleichzeitig umgewandelt – im Test mit 212 Ultraschall-Dateien auf einem Mac mit Apple-Chip 1½ statt 6 Minuten. Die Ergebnisse und das Protokoll sind dieselben wie bisher, Bild für Bild. Nacheinander wie bisher: Terminal --jobs 1.",
-    "Behoben (Mac): „Vortrag – in Präsentation einfügen“ brach im Rechtsklick-Menü seit 3.0.0.364 mit „Unbekanntes Token kann hier nicht verwendet werden“ ab. Jetzt merkt es sich dort auch die Wahl Keynote/PowerPoint wie im Programmfenster.",
-    "Windows: Für PCs ohne Administratorrechte gibt es eine ZIP-Fassung zum Entpacken (auf der Webseite und im Release), mit „Rechtsklick einrichten.cmd“ für das Rechtsklick-Menü.",
-    "Terminal: transcode --ask gibt es nur noch zusammen mit --all, also mit denselben Rückfragen wie „Filme – reparieren und in MP4 umwandeln“. Ohne Rückfragen wandelt transcode --mjpeg-only weiter nur die alten MJPEG-Filme um."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.789",
+   "date": "01.01.2027",
+   "items": [
+    "CT: The result images of the Siemens lung analysis “Lung CAD” are no longer converted."
+   ]
+  },
   {
    "version": "3.1.784",
    "date": "27.12.2026",
@@ -769,90 +773,80 @@
     "Even faster: MP4 movies are encoded with a faster setting – same size, a difference in the image is practically invisible. In the test with 212 ultrasound files 53 seconds instead of 1½ minutes (before 3.0.0.385: 6 minutes). Thorough as before: terminal --encoding thorough.",
     "“Filme – reparieren und in MP4 umwandeln” (repair and convert to MP4): HEVC movies in MOV (e.g. from the iPhone) are now repackaged into MP4 without loss instead of being re-encoded – they stay the same size and keep their quality. When repackaging, movies with sound are checked frame by frame for completeness like all others before the original is cleared away."
    ]
-  },
-  {
-   "version": "3.0.0.385",
-   "date": "11.11.2026",
-   "items": [
-    "Much faster: DICOM movies are read faster, and on computers with several cores several files are converted at the same time – in the test with 212 ultrasound files on a Mac with an Apple chip 1½ instead of 6 minutes. The results and the log are the same as before, frame for frame. One after the other as before: terminal --jobs 1.",
-    "Fixed (Mac): “Vortrag – in Präsentation einfügen” (insert into presentation) aborted in the context menu since 3.0.0.364 with “Unbekanntes Token kann hier nicht verwendet werden” (unknown token cannot be used here). It now also remembers the choice Keynote/PowerPoint there, as in the program window.",
-    "Windows: for PCs without administrator rights there is a ZIP version to unpack (on the website and in the release), with “Rechtsklick einrichten.cmd” for the context menu.",
-    "Terminal: transcode --ask is now only available together with --all, i.e. with the same questions as “Filme – reparieren und in MP4 umwandeln”. Without questions, transcode --mjpeg-only still converts only the old MJPEG movies."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/changes.txt",
-   "size": 371443,
-   "sha256": "d83ede692e4e371af354e7266f70a63517fb460920565de95c6c8bdb712020e8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/changes.txt",
+   "size": 373180,
+   "sha256": "28786ba863cd6fb3b1db961ab96da9ce8e07f8cfb5dc6335717ab0c6058d6c71"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Handbuch.pdf",
-   "size": 327543,
-   "sha256": "d4c8919dcc19163093d55161596b8af90d26b80571e0ecb9de90028e1c7ee9fb"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Handbuch.pdf",
+   "size": 327612,
+   "sha256": "29de6fd1b25bc06f0c29276a46415bb977acb51569fdcde055407ca09b61142a"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84308,
-   "sha256": "dae591a90b44321a39808b4924b972f0b7769bd6f4f8cd86e779e75ea3dfc228"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84453,
+   "sha256": "394093a5504591a27797ab85ab3804a6d9b9d923455e870ec268809fb16d0440"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 62114312,
-   "sha256": "9b1c807265c49653ffff5b4cc3f373c2d61ce58a9b0ab1c8efe361cea82fb07d"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 62110216,
+   "sha256": "8564d11f9bbbda2f8d34b2328f38994125aeec0e3552c2e9b187600cce2b84e0"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 64346616,
-   "sha256": "14af249a60bb7876734a65f76b5d6d549e13485422c3bd67fe7eb1eef19a8e46"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 64350712,
+   "sha256": "de1a9fa865db28d4ff7377dec70bd030d823f38e8b116ad37e03b4e8aed8ebfd"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-macOS.pkg",
-   "size": 101192228,
-   "sha256": "c5fec451ba34678d66fdfa82eea6b54f099038189d44c39a5b6611323b8b929a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-macOS.pkg",
+   "size": 101192319,
+   "sha256": "b657fb1c0edcd8b75c54a58adfea5bdbec5e37157d3e2426cf26e7bd702003b0"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Manual.pdf",
-   "size": 321445,
-   "sha256": "7c4942d2bfe73f505e636ac321cbf4139799d5bd914eb75bd4a05eff31a897cc"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Manual.pdf",
+   "size": 321496,
+   "sha256": "9551155756087153936e1c6fa4d47d716b67808e7e52198a51d29e23632a7bbd"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Neuerungen.pdf",
-   "size": 73252,
-   "sha256": "dcef6f04bbfd50a3ea1a60cada81509d0d43f895819029f1b0312ca147fc5d71"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Neuerungen.pdf",
+   "size": 73402,
+   "sha256": "a604453bfadacc87bdc938a37acf2abfc175a0ec09c3bc9ec0bf14cf1d894e0e"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 83009,
-   "sha256": "8e6be4ea8affa1c65d4d622d69364d7c7c11820f1856cb146457463f826d4b6c"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 83149,
+   "sha256": "05fa8dcc3b59df527a9b400d4d3ece8c8345e7dc2e7198737237a6460da31884"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Whats-New.pdf",
-   "size": 71894,
-   "sha256": "ec2029016bf4ffac489dc51773264a1344096464435702ae29b46a6b7b34196a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Whats-New.pdf",
+   "size": 72043,
+   "sha256": "fb995218d0fe23af21672de41e9efd07897be9bbf8623740e5b8189308c89faf"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 60517678,
-   "sha256": "44618dfeff1c1150509c8f5c0ba5954e6904b080ae9b43c42770f268ef3c49e6"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 60512244,
+   "sha256": "539534c9be02e28f8408e1b271ac9c2d3d7ff2c03d3f20c28d86e9ab47241e32"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.784/DICOM-Converter-Windows-Setup.exe",
-   "size": 46058568,
-   "sha256": "58cdea6438c3a6b738baf5921f1f58e0bc83951d18a9478ab631b502d05ea2bd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Windows-Setup.exe",
+   "size": 46061829,
+   "sha256": "4fe3a3b9c1bccd467e384bb050199f26eed53f1ef8566b7ca062cd25fbd62be8"
   }
  ]
 }
