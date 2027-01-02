@@ -1,7 +1,17 @@
 {
- "version": "3.1.789",
+ "version": "3.1.801",
  "page": "https://jensberger-dev.github.io/dicom-converter/",
  "changes": [
+  {
+   "version": "3.1.801",
+   "date": "02.01.2027",
+   "items": [
+    "NAS (Docker): Die Kennungsdatei „.dicomconverter-patient“ in den Patientenordnern ist jetzt auch im Windows-Explorer versteckt.",
+    "NAS (Docker): Der Container sucht jetzt täglich um 18 Uhr nach einer neuen Version statt nachts um 3 Uhr. Eine andere Uhrzeit geht mit UPDATE_TIME=03:00. Bestehende Container stellen sich nach diesem Update selbst um; bis das Image neu geladen wird, suchen sie zusätzlich weiter um 3 Uhr.",
+    "NAS (Docker): Empfangene DICOM-Rohdaten liegen bei neuen Containern nicht mehr im Einstellungsordner, sondern in einem eigenen Ordner rec (neue Zeile unter volumes:, siehe Handbuch). Bestehende Container laufen unverändert weiter.",
+    "NAS (Docker): Das Selbst-Update lässt sich mit AUTO_UPDATE=0 abschalten; die Vorlage der docker-compose.yml enthält die Zeile jetzt schon, und das Protokoll zeigt, wenn es abgeschaltet ist."
+   ]
+  },
   {
    "version": "3.1.789",
    "date": "01.01.2027",
@@ -378,17 +388,19 @@
    "items": [
     "Behoben: Liegen zwischen den DICOM-Dateien Textdateien, ZIP-Archive o. Ä. (z. B. eine LIESMICH-Datei), erscheint im Fortschrittsfenster keine unverständliche Meldung „E: DcmElement: Unknown Tag & Data …“ mehr. Solche Dateien werden wie bisher als „keine DICOM-Datei“ übersprungen."
    ]
-  },
-  {
-   "version": "3.0.0.389",
-   "date": "11.11.2026",
-   "items": [
-    "Noch schneller: MP4-Filme werden mit einer schnelleren Einstellung kodiert – gleich groß, ein Unterschied im Bild ist praktisch nicht zu sehen. Im Test mit 212 Ultraschall-Dateien 53 Sekunden statt 1½ Minuten (vor 3.0.0.385: 6 Minuten). Gründlich wie bisher: Terminal --encoding thorough.",
-    "„Filme – reparieren und in MP4 umwandeln“: HEVC-Filme im MOV (z. B. vom iPhone) werden jetzt ohne Verlust in MP4 umgepackt statt neu kodiert – sie bleiben so groß wie vorher und behalten ihre Qualität. Filme mit Ton werden beim Umpacken wie alle anderen Bild für Bild auf Vollständigkeit geprüft, bevor das Original weggeräumt wird."
-   ]
   }
  ],
  "changes_en": [
+  {
+   "version": "3.1.801",
+   "date": "02.01.2027",
+   "items": [
+    "NAS (Docker): The marker file “.dicomconverter-patient” in the patient folders is now hidden in Windows Explorer too.",
+    "NAS (Docker): The container now looks for a new version every day at 18:00 (6 pm) instead of 3 am. Another time can be set with UPDATE_TIME=03:00. Existing containers switch over by themselves after this update; until the image is downloaded again they also keep looking at 3 am.",
+    "NAS (Docker): In new containers the received DICOM raw data are no longer in the settings folder but in a folder rec of their own (new line under volumes:, see the manual). Existing containers keep running unchanged.",
+    "NAS (Docker): The self-update can be turned off with AUTO_UPDATE=0; the docker-compose.yml template now contains the line, and the log shows when it is turned off."
+   ]
+  },
   {
    "version": "3.1.789",
    "date": "01.01.2027",
@@ -765,88 +777,80 @@
    "items": [
     "Fixed: if there are text files, ZIP archives or similar between the DICOM files (e.g. a read-me file), the progress window no longer shows an incomprehensible message “E: DcmElement: Unknown Tag & Data …”. Such files are skipped as “keine DICOM-Datei” (not a DICOM file), as before."
    ]
-  },
-  {
-   "version": "3.0.0.389",
-   "date": "11.11.2026",
-   "items": [
-    "Even faster: MP4 movies are encoded with a faster setting – same size, a difference in the image is practically invisible. In the test with 212 ultrasound files 53 seconds instead of 1½ minutes (before 3.0.0.385: 6 minutes). Thorough as before: terminal --encoding thorough.",
-    "“Filme – reparieren und in MP4 umwandeln” (repair and convert to MP4): HEVC movies in MOV (e.g. from the iPhone) are now repackaged into MP4 without loss instead of being re-encoded – they stay the same size and keep their quality. When repackaging, movies with sound are checked frame by frame for completeness like all others before the original is cleared away."
-   ]
   }
  ],
  "files": [
   {
    "name": "changes.txt",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/changes.txt",
-   "size": 373180,
-   "sha256": "28786ba863cd6fb3b1db961ab96da9ce8e07f8cfb5dc6335717ab0c6058d6c71"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/changes.txt",
+   "size": 379359,
+   "sha256": "c231481220a06f85afa72c673dc5dfd9b2a1c9e99f1a0d6ea3dab2635eabafd9"
   },
   {
    "name": "DICOM-Converter-Handbuch.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Handbuch.pdf",
-   "size": 327612,
-   "sha256": "29de6fd1b25bc06f0c29276a46415bb977acb51569fdcde055407ca09b61142a"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Handbuch.pdf",
+   "size": 328161,
+   "sha256": "51950534163d43b8739b179bc014c649cf7c69f304372be81bcc50386e6b4087"
   },
   {
    "name": "DICOM-Converter-Kurzanleitung.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Kurzanleitung.pdf",
-   "size": 84453,
-   "sha256": "394093a5504591a27797ab85ab3804a6d9b9d923455e870ec268809fb16d0440"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Kurzanleitung.pdf",
+   "size": 84183,
+   "sha256": "78e06940adbaa56220f67c163a452d95ce20ec0544cd482b3b0e7f539b645e2c"
   },
   {
    "name": "DICOM-Converter-Linux-aarch64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Linux-aarch64.AppImage",
-   "size": 62110216,
-   "sha256": "8564d11f9bbbda2f8d34b2328f38994125aeec0e3552c2e9b187600cce2b84e0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Linux-aarch64.AppImage",
+   "size": 62122504,
+   "sha256": "80a40795d737be6246d5799f5a0053f706d24bda23bc3d5c8bf30136377639ed"
   },
   {
    "name": "DICOM-Converter-Linux-x86_64.AppImage",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Linux-x86_64.AppImage",
-   "size": 64350712,
-   "sha256": "de1a9fa865db28d4ff7377dec70bd030d823f38e8b116ad37e03b4e8aed8ebfd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Linux-x86_64.AppImage",
+   "size": 64367096,
+   "sha256": "08542e88a800361472fa83b708d16e3ddb6a4b26e8f57083323224f084e83f43"
   },
   {
    "name": "DICOM-Converter-macOS.pkg",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-macOS.pkg",
-   "size": 101192319,
-   "sha256": "b657fb1c0edcd8b75c54a58adfea5bdbec5e37157d3e2426cf26e7bd702003b0"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-macOS.pkg",
+   "size": 101213977,
+   "sha256": "ac1926e675a6776ef473178065ca1767e526f2cbcdb70f0c47ce2a9c39c7c25e"
   },
   {
    "name": "DICOM-Converter-Manual.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Manual.pdf",
-   "size": 321496,
-   "sha256": "9551155756087153936e1c6fa4d47d716b67808e7e52198a51d29e23632a7bbd"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Manual.pdf",
+   "size": 322240,
+   "sha256": "0bc0c2b20856102919bac4a34f26b18a10b7d0e35ee78bfcba73d81376913425"
   },
   {
    "name": "DICOM-Converter-Neuerungen.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Neuerungen.pdf",
-   "size": 73402,
-   "sha256": "a604453bfadacc87bdc938a37acf2abfc175a0ec09c3bc9ec0bf14cf1d894e0e"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Neuerungen.pdf",
+   "size": 73187,
+   "sha256": "839a6e9e099d79dfbda64bffaadeadd2a4b6ff435dafa8d2e51a3d772410b60b"
   },
   {
    "name": "DICOM-Converter-Quick-Start-Guide.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Quick-Start-Guide.pdf",
-   "size": 83149,
-   "sha256": "05fa8dcc3b59df527a9b400d4d3ece8c8345e7dc2e7198737237a6460da31884"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Quick-Start-Guide.pdf",
+   "size": 82880,
+   "sha256": "a306ef3b9df8c307607e4d15d953a233e69c0820f7738f2fd6310cdd325c3545"
   },
   {
    "name": "DICOM-Converter-Whats-New.pdf",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Whats-New.pdf",
-   "size": 72043,
-   "sha256": "fb995218d0fe23af21672de41e9efd07897be9bbf8623740e5b8189308c89faf"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Whats-New.pdf",
+   "size": 71826,
+   "sha256": "a26b0cfd5b039c4a5cd492c93ef4ad6b2c06ddf5687089939095c90b47b709ac"
   },
   {
    "name": "DICOM-Converter-Windows-ohne-Admin.zip",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Windows-ohne-Admin.zip",
-   "size": 60512244,
-   "sha256": "539534c9be02e28f8408e1b271ac9c2d3d7ff2c03d3f20c28d86e9ab47241e32"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Windows-ohne-Admin.zip",
+   "size": 60531006,
+   "sha256": "a3285f0ac05a23ff66fcd5867e635552cdd3c4fdbda755b2e4cfc042f2389fc6"
   },
   {
    "name": "DICOM-Converter-Windows-Setup.exe",
-   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.789/DICOM-Converter-Windows-Setup.exe",
-   "size": 46061829,
-   "sha256": "4fe3a3b9c1bccd467e384bb050199f26eed53f1ef8566b7ca062cd25fbd62be8"
+   "url": "https://github.com/jensberger-dev/dicom-converter/releases/download/v3.1.801/DICOM-Converter-Windows-Setup.exe",
+   "size": 46066928,
+   "sha256": "fa341778c92098db61fa968a22362bedefcc075341145e3d2f0cc595cfe4c89d"
   }
  ]
 }
