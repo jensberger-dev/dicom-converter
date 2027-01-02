@@ -644,7 +644,7 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
 <h3 id="nas">On a NAS (Docker)</h3>
 <p>The receiver can also run directly on a NAS. The ultrasound device then sends to the NAS, and the finished movies and images are in its share shortly afterwards – without a separate computer that has to stay switched on. Suitable are NAS devices that run Docker containers, e.g. <b>Synology “+” models with Container Manager</b> (such as the DS224+), <b>Ugreen NASync</b> or <b>QNAP with Container Station</b>. There is nothing to download: the NAS fetches the image <code>ghcr.io/jensberger-dev/dicom-converter</code> itself.</p>
 <ol>
-  <li>Create three folders: one for the results (e.g. <i>Ultrasound/EXAMS</i>), one for the settings (e.g. <i>docker/dicomconverter/config</i>) and one for the received DICOM raw data (e.g. <i>docker/dicomconverter/rec</i>).</li>
+  <li>Create two folders: one for the results (e.g. <i>Ultrasound/EXAMS</i>) and one for the settings (e.g. <i>docker/dicomconverter/config</i>).</li>
   <li>Synology: <i>Container Manager</i> → <i>Project</i> → <i>Create</i>, “Create docker-compose.yml” and paste this text (adjust the folders left of the colon):</li>
 </ol>
 <pre>services:
@@ -661,8 +661,7 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
       - "1111:1111"
     volumes:
       - /volume1/Ultrasound/EXAMS:/exams
-      - /volume1/docker/dicomconverter/config:/config
-      - /volume1/docker/dicomconverter/rec:/opt/dicomconverter/rec</pre>
+      - /volume1/docker/dicomconverter/config:/config</pre>
 <ol start="3">
   <li>Start the project and enter as DICOM destination on the ultrasound device: IP address of the NAS, port <b>1111</b>, AE title <b>MACH1</b>.</li>
 </ol>

@@ -645,7 +645,7 @@ umwandeln“).</p>
 <h3 id="nas">Auf dem NAS (Docker)</h3>
 <p>Der Empfänger kann auch direkt auf einem NAS laufen. Das Ultraschallgerät sendet dann an das NAS, und die fertigen Filme und Bilder liegen kurz danach in dessen Freigabe – ohne eigenen Rechner, der dafür eingeschaltet bleiben muss. Geeignet sind NAS-Geräte, die Docker-Container ausführen, z.&nbsp;B. <b>Synology „+“-Modelle mit Container Manager</b> (etwa DS224+), <b>Ugreen NASync</b> oder <b>QNAP mit Container Station</b>. Es gibt nichts herunterzuladen: Das NAS holt sich das Image <code>ghcr.io/jensberger-dev/dicom-converter</code> selbst.</p>
 <ol>
-  <li>Drei Ordner anlegen: einen für die Ergebnisse (z.&nbsp;B. <i>Ultraschall/EXAMS</i>), einen für die Einstellungen (z.&nbsp;B. <i>docker/dicomconverter/config</i>) und einen für die empfangenen DICOM-Rohdaten (z.&nbsp;B. <i>docker/dicomconverter/rec</i>).</li>
+  <li>Zwei Ordner anlegen: einen für die Ergebnisse (z.&nbsp;B. <i>Ultraschall/EXAMS</i>) und einen für die Einstellungen (z.&nbsp;B. <i>docker/dicomconverter/config</i>).</li>
   <li>Synology: <i>Container Manager</i> → <i>Projekt</i> → <i>Erstellen</i>, „docker-compose.yml erstellen“ und diesen Text einfügen (die Ordner links vom Doppelpunkt anpassen):</li>
 </ol>
 <pre>services:
@@ -661,8 +661,7 @@ umwandeln“).</p>
       - "1111:1111"
     volumes:
       - /volume1/Ultraschall/EXAMS:/exams
-      - /volume1/docker/dicomconverter/config:/config
-      - /volume1/docker/dicomconverter/rec:/opt/dicomconverter/rec</pre>
+      - /volume1/docker/dicomconverter/config:/config</pre>
 <ol start="3">
   <li>Projekt starten und am Ultraschallgerät als DICOM-Ziel eintragen: IP-Adresse des NAS, Port <b>1111</b>, AE-Titel <b>MACH1</b>.</li>
 </ol>
