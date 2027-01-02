@@ -65,7 +65,7 @@ s("view");document.addEventListener("click",function(e){var a=e.target.closest&&
 
 <p class="sprache"><a href="../" hreflang="de" lang="de">DE</a> | <b>EN</b></p>
 <h1>DICOM-Converter</h1>
-<p class="muted">Version 3.1.789 · as of 01.01.2027 · for macOS, Windows and Linux</p>
+<p class="muted">Version 3.1.806 · as of 02.01.2027 · for macOS, Windows and Linux</p>
 
 <p class="lead">The DICOM-Converter turns ultrasound examinations – and also CT, MRI, X-ray and other DICOM data – into
 ordinary <b>movies and images</b> that you can view with any program, put into PowerPoint or Keynote, or pass on –
@@ -102,7 +102,7 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   
 </div>
 <p class="muted">Mac with macOS 11 or later (Apple silicon and Intel), signed by Apple · Windows 10 or 11 (64-bit) · Linux (x64; for ARM computers: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Linux-aarch64.AppImage" data-klick="download-linux-aarch64">AppImage for ARM</a>) · <a href="#nas">On a NAS (Docker)</a> · <a href="#voraussetzungen">System requirements</a></p>
-<p class="muted">Version 3.1.789 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
+<p class="muted">Version 3.1.806 · <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Whats-New.pdf" data-klick="download-neuerungen">What’s new compared with 2.0.8 (PDF)</a></p>
 <div class="support">
   <span>The DICOM-Converter is free of charge. Developing it further does cost money, though – for the Apple Developer Program (so that the Mac starts the program without a warning) and for the AI assistant Claude, with which it is developed. I would be very grateful for your support.</span>
   <a class="button secondary" href="https://www.paypal.com/paypalme/DicomConverter" data-klick="paypal">Support with PayPal</a>
@@ -110,6 +110,12 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
 
 
 <h2 id="neu">New in the latest versions</h2>
+<h3>Version 3.1.806 <span class="muted">· 02.01.2027</span></h3>
+<ul>
+  <li>NAS (Docker): The marker file “.dicomconverter-patient” in the patient folders is now hidden in Windows Explorer too.</li>
+  <li>NAS (Docker): The container now looks for a new version every day at 18:00 (6 pm) instead of 3 am. Another time can be set with <code>UPDATE_TIME=03:00</code>. Existing containers switch over by themselves after this update; until the image is downloaded again they also keep looking at 3 am.</li>
+  <li>NAS (Docker): The self-update can be turned off with <code>AUTO_UPDATE=0</code>; the docker-compose.yml template now contains the line, and the log shows when it is turned off.</li>
+</ul>
 <h3>Version 3.1.789 <span class="muted">· 01.01.2027</span></h3>
 <ul>
   <li>CT: The result images of the Siemens lung analysis “Lung CAD” are no longer converted.</li>
@@ -125,11 +131,11 @@ You do not need to set anything. <a href="#schneller">More about this</a></p>
   <li>Result at a glance: at the end of a run the progress window shows a coloured rectangle in its button row, the program window in its status bar – green “no errors”, red “with errors” or red “needs checking” (for example output that should be looked at, or unsupported files). After a cancelled run there is none.</li>
   <li>Mac: the right-click menu no longer needs Automator. Until now an Automator process stayed behind in the background after every call until the Mac was restarted. The entries keep their names and are again at the bottom of the right-click menu (on some Macs in the submenu “Services” instead of “Quick Actions”); the update switches over by itself.</li>
 </ul>
+<details><summary>Older versions</summary>
 <h3>Version 3.1.757 <span class="muted">· 22.12.2026</span></h3>
 <ul>
   <li>Measurements from structured reports: with the terminal option <code>--sr-reports</code> the DICOM-Converter writes measurements that an ultrasound device stores as a structured report (DICOM SR) – such as the elastography of the Canon Aplio including ATI – as a JSON file into the examination folder – for further processing, for example in a reporting program. For the receiver (also on the NAS) it can be switched on in profiles.toml (<code>[receiver]</code>, <code>sr_reports = true</code>). Without the option everything stays as before.</li>
 </ul>
-<details><summary>Older versions</summary>
 <h3>Version 3.1.748 <span class="muted">· 19.12.2026</span></h3>
 <ul>
   <li>Receiver on the NAS: the DICOM-Converter is now also available as Docker image for NAS devices (e.g. Synology, Ugreen). The ultrasound device sends directly to the NAS, the movies and images are in the share right away – without a separate computer. The container updates itself at night. Instructions in the manual, section “Receiver on the NAS”.</li>
@@ -648,6 +654,8 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
     stop_grace_period: 10m
     environment:
       - DCMCONV_LANG=en
+      # No self-update: delete the “# ” in the next line
+      # - AUTO_UPDATE=0
     ports:
       - "1111:1111"
     volumes:
@@ -656,7 +664,7 @@ the settings in the <a href="https://github.com/jensberger-dev/dicom-converter/r
 <ol start="3">
   <li>Start the project and enter as DICOM destination on the ultrasound device: IP address of the NAS, port <b>1111</b>, AE title <b>MACH1</b>.</li>
 </ol>
-<p class="muted">Every night the container looks for a new version itself and updates – never during a transfer. Settings, further AE titles and file permissions: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Manual.pdf">manual</a>, section “Receiver on the NAS (Docker)”.</p>
+<p class="muted">Every day at 18:00 (6 pm) the container looks for a new version itself and updates – never during a transfer. <code>AUTO_UPDATE=0</code> turns this off. Settings, further AE titles and file permissions: <a href="https://github.com/jensberger-dev/dicom-converter/releases/latest/download/DICOM-Converter-Manual.pdf">manual</a>, section “Receiver on the NAS (Docker)”.</p>
 <h2 id="rechtsklick">Quickest: right-click the folder</h2>
 <p class="muted">The screenshots show the German interface; in English, the entries are named as given here.</p>
 <p>Click the folder with the DICOM data (e.g. from a USB stick or CD) with the <b>right mouse button</b>:</p>
@@ -801,7 +809,7 @@ support further development, you are welcome to do so via
 
 
 <p class="muted" style="margin-top:3em">All images on this page show test patients (“Mustermann”), no real patient data. The screenshots show the German interface.<br>
-DICOM-Converter 3.1.789 · Copyright Dr. Jens Berger (2012-2026)</p>
+DICOM-Converter 3.1.806 · Copyright Dr. Jens Berger (2012-2026)</p>
 
 </main>
 </body>
